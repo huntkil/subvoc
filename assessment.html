@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>속발음 독해 기준선 평가 양식 - Subvocalization Toolkit</title>
+  <meta name="description" content="기준선 평가와 세션 판정 양식." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+          },
+          colors: {
+            accent: { 50: "#f0fdfa", 100: "#ccfbf1", 200: "#99f6e4", 300: "#5eead4", 400: "#2dd4bf", 500: "#14b8a6", 600: "#0f766e", 700: "#115e59", 800: "#134e4a", 900: "#042f2e" },
+            ink: { 50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155", 800: "#1e293b", 900: "#0f172a" },
+          },
+          boxShadow: { soft: "0 18px 50px -30px rgba(15, 23, 42, 0.25)" },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .prose-lite h1 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 700; margin: 1.5rem 0 1rem; color: #0f172a; }
+    .prose-lite h2 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; margin: 1.25rem 0 0.75rem; color: #0f172a; }
+    .prose-lite h3 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 700; margin: 1rem 0 0.5rem; color: #0f172a; }
+    .prose-lite p { margin: 0 0 0.9rem; color: #334155; line-height: 1.85; }
+    .prose-lite ul { list-style: disc; padding-left: 1.4rem; margin: 0.75rem 0 1rem; color: #334155; }
+    .prose-lite ol { list-style: decimal; padding-left: 1.4rem; margin: 0.75rem 0 1rem; color: #334155; }
+    .prose-lite li { margin: 0.25rem 0; }
+    .prose-lite table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.925rem; }
+    .prose-lite th, .prose-lite td { border: 1px solid #cbd5e1; padding: 0.55rem 0.7rem; vertical-align: top; }
+    .prose-lite th { background: #f8fafc; text-align: left; }
+    .prose-lite blockquote { border-left: 4px solid #bae6fd; padding-left: 1rem; margin: 1rem 0; color: #475569; }
+    .prose-lite code { background: #e2e8f0; padding: 0.15rem 0.35rem; border-radius: 0.35rem; font-size: 0.9em; }
+    .prose-lite pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 1rem; overflow: auto; margin: 1rem 0; }
+    .prose-lite pre code { background: transparent; padding: 0; color: inherit; }
+    .doc-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  </style>
+</head>
+<body class="bg-ink-50 text-ink-900 antialiased">
+  <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-accent-200 bg-accent-50 text-accent-800 shadow-sm"><span class="text-sm font-bold">W</span></div>
+          <div>
+            <p class="text-sm font-semibold tracking-tight">Subvocalization Reading Toolkit</p>
+            <p class="text-xs text-ink-500">각 문서를 별도 HTML 페이지로 제공</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="index.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">허브</a>
+          <a href="app.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">앱</a>
+          <a href="library.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">라이브러리</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <section class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Document</p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">속발음 독해 기준선 평가 양식</h1>
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-ink-500">기준선 평가와 세션 판정 양식.</p>
+      <div class="mt-4 flex flex-wrap gap-2"><a href="README.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Reading Toolkit</a>
+        <a href="guide.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 7일 시작 가이드</a>
+        <a href="assessment.html" class="doc-chip doc-chip active rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 기준선 평가 양식</a>
+        <a href="sample-materials.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 샘플 자료</a>
+        <a href="worksheet-pack.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 평가 워크시트 팩</a>
+        <a href="first-week-flow.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">첫 7일 흐름</a>
+        <a href="genre-practice.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">장르 전이 연습</a>
+        <a href="interventions.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 조절 훈련 카드</a>
+        <a href="evidence.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 연구 근거 요약</a>
+        <a href="release-checklist.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Release Checklist</a>
+        <a href="plan.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Project Plan</a>
+        <a href="agents.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Reading Research Agents</a>
+        <a href="note.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Research Notes</a></div>
+    </section>
+    <article id="content" class="prose-lite mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft"></article>
+  </main>
+  <script>
+    marked.setOptions({ breaks: false, gfm: true });
+    const source = "# 속발음 독해 기준선 평가 양식\n\n이 평가는 진단 도구가 아니다. 속발음, 독해 속도, 이해도, 피로, 재독 패턴을 함께 관찰하기 위한 출발점이다. ADHD, 난독증, 불안, 시각 문제, 언어처리 문제를 판별하지 않는다.\n\n## 원칙\n\n- 속도만 보지 않는다.\n- 이해도와 요약 품질을 반드시 함께 기록한다.\n- 첫 평가는 평소처럼 읽는다.\n- 속발음을 억제하거나 빨리 읽으려 하지 않는다.\n- 한국어는 공백 제외 글자/분과 어절/분을 함께 기록한다.\n- 글자/분과 어절/분은 개인 안에서 변화를 추적하기 위한 지표다. 표준 점수나 타인 비교 기준으로 쓰지 않는다.\n- 1-5 점수는 1=거의 없음, 3=보통, 5=세션을 계속하기 어려울 정도로 강함으로 쓴다.\n- 같은 조건의 점수는 한 번의 값보다 2회 평균이나 같은 방향의 반복을 우선 본다.\n\n## 텍스트 선정\n\n| 글 종류 | 길이 | 조건 | 목적 |\n| --- | --- | --- | --- |\n| 쉬운 설명문 | 600-900자 | 낯선 전문용어가 거의 없음 | 쉬운 글에서도 병목이 있는지 확인 |\n| 어려운 논증문 | 900-1,400자 | 추상어, 주장, 근거, 반론 포함 | 정확한 이해가 필요한 글에서 균형 확인 |\n| 선택: 업무/학습 글 | 700-1,200자 | 실제 자주 읽는 글 | 실전 전이 확인 |\n\n피할 글:\n\n- 이미 잘 아는 글\n- 지나치게 흥미롭거나 배경지식이 많은 주제\n- 표, 수식, 이미지 의존도가 큰 글\n- 법률, 의료, 계약 등 고위험 문서\n\n바로 사용할 글과 문항이 필요하면 `sample-materials.html`의 쉬운 설명문 A/B와 어려운 논증문을 사용한다. 별도 글을 고를 때도 같은 사람 안에서의 변화만 비교하고, 다른 사람의 평균이나 규준처럼 해석하지 않는다.\n이메일, 지시문, 표가 있는 글, 기술 문서, 논증문을 비교하려면 `genre-practice.html`를 사용하고 같은 장르끼리만 본다.\n\n## 10분 기준선 평가\n\n### 준비\n\n- 오늘 컨디션: 1-5\n- 주제 친숙도: 1-5\n- 예상 난이도: 1-5\n- 타이머 준비\n\n### 절차\n\n1. 쉬운 글을 평소처럼 읽는다.\n2. 읽은 시간을 초 단위로 기록한다.\n3. 글을 덮고 2문장 이내로 요약한다.\n4. 이해도 질문 5개에 답한다.\n5. 피로도, 속발음 강도, 자신감, 재독 횟수, 불안/압박을 기록한다.\n6. 어려운 글도 같은 방식으로 반복한다.\n\n### 계산\n\n- 글자/분 = 공백 제외 글자 수 / 읽은 초 * 60. 여기서 글자는 한글 음절 블록과 숫자/문자 단위를 센다.\n- 어절/분 = 띄어쓰기 기준 어절 수 / 읽은 초 * 60. 띄어쓰기와 토큰화 차이 때문에 글마다 흔들릴 수 있다.\n- 이해도 = 정답 수 / 5 * 100\n- 총 비용은 따로 계산하지 않는다. 피로, 불안, 속발음 강도, 재독 횟수를 함께 본다.\n\n### 기록표\n\n| 항목 | 쉬운 글 | 어려운 글 |\n| --- | --- | --- |\n| 글 제목/출처 |  |  |\n| 공백 제외 글자 수 |  |  |\n| 어절 수 |  |  |\n| 읽은 시간 |  |  |\n| 글자/분 |  |  |\n| 어절/분 |  |  |\n| 이해도 0-5 |  |  |\n| 이해도 % |  |  |\n| 요약 0-3 |  |  |\n| 피로 1-5 |  |  |\n| 속발음 강도 1-5 |  |  |\n| 재독 횟수 |  |  |\n| 자신감 1-5 |  |  |\n| 불안/압박 1-5 |  |  |\n| 주제 친숙도 1-5 |  |  |\n| 메모 |  |  |\n\n## 20분 비교 평가\n\n목적: 쉬운 글에서만 약한 속도 조절을 비교하고, 어려운 글에서는 정확도와 비용을 확인한다.\n\n준비물:\n\n- 쉬운 설명문 2개\n- 어려운 논증문 1개\n\n절차:\n\n1. 쉬운 글 A는 평소 방식으로 읽는다.\n2. 쉬운 글 B는 \"조금 더 빠르게, 그러나 이해를 유지한다\"는 목표로 읽는다.\n3. 어려운 논증문은 빠르게 읽지 않고 정확히 이해하는 방식으로 읽는다.\n4. 각 글마다 시간, 이해도, 요약, 피로도, 속발음 강도, 재독 횟수를 기록한다.\n5. 쉬운 글의 평소 방식과 빠른 방식을 비교하고, 어려운 글은 기준선으로만 해석한다.\n\n| 항목 | 쉬운 글 평소 | 쉬운 글 약간 빠르게 | 어려운 글 정확히 |\n| --- | --- | --- | --- |\n| 글자/분 |  |  |  |\n| 어절/분 |  |  |  |\n| 이해도 % |  |  |  |\n| 요약 0-3 |  |  |  |\n| 피로 1-5 |  |  |  |\n| 속발음 1-5 |  |  |  |\n| 재독 횟수 |  |  |  |\n| 불안/압박 1-5 |  |  |  |\n\n해석:\n\n- 쉬운 글의 약간 빠른 방식에서 이해도와 요약 품질이 기준선과 비슷하고 피로, 불안, 자기감시가 늘지 않을 때만 쉬운 글에 한해 속도 조절 실험 가능성을 검토한다.\n- 쉬운 글의 약간 빠른 방식에서 이해도나 요약 품질이 분명히 떨어지면 속도 실험을 중단한다. 점수 하락이 작아 보여도 피로, 불안, 자기감시가 함께 늘면 중단 신호로 본다.\n- 어려운 글에서 점수가 급락하면 속도 문제가 아니라 난이도, 배경지식, 문장 구조, 읽기 모드 문제를 먼저 본다.\n\n## 요약 품질 기준\n\n| 점수 | 기준 |\n| --- | --- |\n| 0 | 거의 기억하지 못함 |\n| 1 | 단어 몇 개만 회수 |\n| 2 | 핵심 주장 또는 정보는 회수하지만 근거/관계가 약함 |\n| 3 | 핵심 주장, 근거, 관계를 간단히 설명 가능 |\n\n## 시작 패턴 해석\n\n아래 표는 진단이나 고정된 유형 분류가 아니다. 이번 평가에서 보인 패턴을 바탕으로 다음 실험 방향을 정하기 위한 작업 가설이다. 여러 패턴이 동시에 나타날 수 있다.\n\n이 수치는 표준화된 규준이 아니라 보수적 내부 기준이다. 점수보다 기준선 대비 변화와 비용을 우선해서 본다. 같은 사람도 날짜나 장르가 바뀌면 다르게 보일 수 있다.\n\n| 평가 패턴 | 가능 시작 패턴 | 첫 해석 |\n| --- | --- | --- |\n| 이해도와 요약이 안정적이고 속도만 낮음 | 느리지만 정확함 | 목적별 읽기 모드 전환이 우선 |\n| 쉬운 글에서도 속도 낮고 요약 0-1점 | 단어별 처리 경향 | 의미 단위 통합이 약할 수 있음 |\n| 빠른 방식에서 속도는 오르지만 이해도나 요약이 하락 | 억제/속도 시도 후 부담 증가 | 억제보다 기준선 회복 필요 |\n| 재독 높고 자신감 낮으며 피로/불안 높음 | 재독-부담 동시 상승 | 주의나 불안이 원인이라는 뜻이 아니라 함께 기록할 신호 |\n| 모국어는 양호하나 외국어에서 급락 | 외국어/언어 친숙도 영향 | 어휘, 구문, 번역 의존도 분리 필요 |\n| 눈 피로, 두통, 줄 놓침이 높음 | 시각 환경 점검 필요 | 훈련보다 시각 환경 점검 우선 |\n\n## 주간 추적표\n\n| 날짜 | 글 종류 | 주제 친숙도 | 모드 | 글자/분 | 어절/분 | 이해도 % | 요약 0-3 | 피로 1-5 | 속발음 1-5 | 재독 | 불안 1-5 | 목적 적합도 1-5 | 메모 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| YYYY-MM-DD | easy/difficult/work/L2 | 1-5 | scan/skim/read/study |  |  |  |  |  |  |  |  |  |  |\n\n주간 점검 질문:\n\n- 속도는 올랐지만 이해도나 요약 품질이 떨어졌는가?\n- 쉬운 글과 어려운 글의 차이가 큰가?\n- 피로도 또는 재독률이 줄었는가?\n- 속발음 강도보다 읽기 목적 달성이 좋아졌는가?\n- 특정 상황, 시간대, 주제에서만 문제가 심해지는가?\n\n## 중단 기준\n\n다음이 있으면 속발음 훈련보다 평가, 환경 조정, 전문가 상담 권고를 우선한다.\n\n- 눈 통증, 두통, 복시, 줄 놓침이 반복된다.\n- 읽기 어려움이 어릴 때부터 지속되어 학업/업무 기능에 큰 영향을 준다.\n- 문장을 읽어도 단어 인식 자체가 자주 무너진다.\n- 불안이나 완벽주의 때문에 읽기 회피가 심하다.\n- 속발음 억제 시도 후 이해도, 집중, 수면, 불안이 악화된다.\n- 평가 자체가 불안을 크게 높이면 기록을 중단하고 평소 읽기로 돌아간다.\n\n## 세션 판정\n\n평가나 훈련 한 번이 끝나면 바로 다음 행동을 정한다.\n\n| 판정 | 의미 | 다음 행동 |\n| --- | --- | --- |\n| `continue` | 이해도와 요약 품질이 유지되고 비용이 크지 않음 | 같은 카드나 같은 평가를 한 번 더 반복 |\n| `switch` | 이해도는 유지되지만 카드가 맞지 않음 | 다른 시작 패턴 카드로 교체 |\n| `stop and reassess` | 이해도 하락, 눈 증상, 피로/불안 악화, 줄 놓침 반복 | 훈련 중단, 환경 점검, 필요 시 전문가 평가 |\n\n판정은 표준 규준이 아니라 실전용 보수 기준이다. 점수가 애매하면 더 어려운 훈련으로 가지 말고 한 단계 낮춘다.\n\n## 운영 기준\n\n- `stable`은 이해도와 요약 품질이 기준선과 비슷하고, 피로/불안/자기감시가 1점 이상 오르지 않은 상태를 뜻한다.\n- `worse`는 이해도나 요약 품질이 1점 이상 떨어지거나, 피로/불안/자기감시가 1점 이상 오른 상태를 뜻한다.\n- `switch`는 `stable`이지만 카드가 안 맞을 때 쓰고, `stop and reassess`는 `worse`이거나 눈 증상이 있을 때 쓴다.\n\n## 장르 전이\n\n이 글에서 좋아진 것이 다른 장르로 그대로 옮겨가지는 않는다. 이메일, 지시문, 표가 있는 글, 기술 문서, 논증문은 따로 기록한다.\n\n- 이메일과 지시문은 빠른 정보 찾기나 절차 확인을 본다.\n- 표가 있는 글은 정보 추출 정확도를 본다.\n- 기술 문서는 정의와 조건을 놓치지 않는지 본다.\n- 논증문은 주장과 근거, 관계를 설명할 수 있는지 본다.\n";
+    document.getElementById('content').innerHTML = marked.parse(source);
+  </script>
+</body>
+</html>

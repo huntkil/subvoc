@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>속발음 독해 툴킷 - Library</title>
+  <meta name="description" content="속발음 독해 툴킷의 모든 HTML 문서를 한곳에서 읽는 라이브러리." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+          },
+          colors: {
+            accent: { 50: "#f0fdfa", 100: "#ccfbf1", 200: "#99f6e4", 300: "#5eead4", 400: "#2dd4bf", 500: "#14b8a6", 600: "#0f766e", 700: "#115e59", 800: "#134e4a", 900: "#042f2e" },
+            ink: { 50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155", 800: "#1e293b", 900: "#0f172a" },
+          },
+          boxShadow: { soft: "0 18px 50px -30px rgba(15, 23, 42, 0.25)" },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .doc-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    iframe { background: #fff; }
+  </style>
+</head>
+<body class="bg-ink-50 text-ink-900 antialiased">
+  <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-accent-200 bg-accent-50 text-accent-800 shadow-sm">
+          <span class="text-sm font-bold">L</span>
+        </div>
+        <div>
+          <p class="text-sm font-semibold tracking-tight">Subvocalization Reading Toolkit Library</p>
+          <p class="text-xs text-ink-500">모든 문서를 HTML 페이지로 읽는 전용 뷰</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="index.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">허브</a>
+        <a href="app.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">앱</a>
+        <a href="README.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">문서 시작</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:px-8">
+    <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+      <section class="rounded-3xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-sm font-semibold text-ink-900">Search</p>
+        <input id="search" type="search" placeholder="문서 검색" class="mt-3 w-full rounded-2xl border border-ink-200 bg-ink-50 px-4 py-3 text-sm outline-none transition placeholder:text-ink-400 focus:border-accent-400 focus:bg-white focus:ring-4 focus:ring-accent-100" />
+      </section>
+      <section class="rounded-3xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-sm font-semibold text-ink-900">Documents</p>
+        <div id="docList" class="mt-4 grid gap-2"></div>
+      </section>
+      <section class="rounded-3xl border border-accent-200 bg-accent-50 p-5 shadow-soft">
+        <p class="text-sm font-semibold text-accent-900">Use</p>
+        <ul class="mt-3 space-y-2 text-sm leading-6 text-accent-900/90">
+          <li>• 왼쪽에서 문서를 고른다.</li>
+          <li>• 오른쪽에서 HTML 본문을 읽는다.</li>
+          <li>• 필요하면 새 창으로 바로 연다.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="space-y-4">
+      <section class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Library</p>
+        <h1 id="docTitle" class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">문서를 선택하세요</h1>
+        <p id="docMeta" class="mt-2 text-sm leading-6 text-ink-500">모든 HTML 문서가 여기에 표시됩니다.</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a id="docOpen" href="README.html" target="_blank" rel="noreferrer" class="rounded-xl bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink-800">새 창에서 열기</a>
+          <a href="index.html" class="rounded-xl border border-ink-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">허브로 이동</a>
+        </div>
+      </section>
+      <section class="overflow-hidden rounded-[2rem] border border-ink-200 bg-white shadow-soft">
+        <iframe id="frame" title="Document preview" class="h-[78vh] w-full border-0"></iframe>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const docs = [
+      { id: 'README.html', file: 'README.html', title: 'README.html', meta: '진입점과 사용 순서' },
+      { id: 'guide.html', file: 'guide.html', title: 'guide.html', meta: '7일 시작 가이드' },
+      { id: 'basic-training.html', file: 'basic-training.html', title: 'basic-training.html', meta: '가장 기본 훈련' },
+      { id: 'assessment.html', file: 'assessment.html', title: 'assessment.html', meta: '기준선 평가와 판정' },
+      { id: 'sample-materials.html', file: 'sample-materials.html', title: 'sample-materials.html', meta: '샘플 글과 문항' },
+      { id: 'worksheet-pack.html', file: 'worksheet-pack.html', title: 'worksheet-pack.html', meta: '인쇄용 워크시트 팩' },
+      { id: 'first-week-flow.html', file: 'first-week-flow.html', title: 'first-week-flow.html', meta: '첫 7일 흐름' },
+      { id: 'genre-practice.html', file: 'genre-practice.html', title: 'genre-practice.html', meta: '장르 전이 연습' },
+      { id: 'interventions.html', file: 'interventions.html', title: 'interventions.html', meta: '훈련 카드 라이브러리' },
+      { id: 'evidence.html', file: 'evidence.html', title: 'evidence.html', meta: '근거 요약과 검증 필요 항목' },
+      { id: 'release-checklist.html', file: 'release-checklist.html', title: 'release-checklist.html', meta: '외부 공유 전 점검' },
+      { id: 'plan.html', file: 'plan.html', title: 'plan.html', meta: '마일스톤과 다음 작업' },
+      { id: 'agents.html', file: 'agents.html', title: 'agents.html', meta: '장기 작업과 subagent 운영' },
+      { id: 'note.html', file: 'note.html', title: 'note.html', meta: '연구 메모리와 결정 로그' },
+    ];
+
+    const docList = document.getElementById('docList');
+    const docTitle = document.getElementById('docTitle');
+    const docMeta = document.getElementById('docMeta');
+    const docOpen = document.getElementById('docOpen');
+    const search = document.getElementById('search');
+    const frame = document.getElementById('frame');
+    let activeDoc = docs[0];
+
+    function renderNavItem(doc) {
+      const button = document.createElement('button');
+      button.className = 'doc-btn rounded-2xl border border-ink-200 bg-white px-4 py-3 text-left transition hover:border-ink-400 hover:bg-ink-50';
+      button.dataset.doc = doc.id;
+      button.innerHTML = `<div class="text-sm font-semibold">${doc.title}</div><div class="mt-1 text-xs text-ink-500">${doc.meta}</div>`;
+      button.addEventListener('click', () => selectDoc(doc.id));
+      return button;
+    }
+
+    function setActiveNav() {
+      Array.from(docList.children).forEach((el) => {
+        const active = el.dataset.doc === activeDoc.id;
+        el.classList.toggle('active', active);
+      });
+    }
+
+    function filterList(query) {
+      const q = query.trim().toLowerCase();
+      Array.from(docList.children).forEach((el) => {
+        const doc = docs.find((d) => d.id === el.dataset.doc);
+        const match = !q || (doc.title + ' ' + doc.meta + ' ' + doc.file).toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+      });
+    }
+
+    function selectDoc(id) {
+      const doc = docs.find((d) => d.id === id);
+      if (!doc) return;
+      activeDoc = doc;
+      setActiveNav();
+      docTitle.textContent = doc.title;
+      docMeta.textContent = doc.meta;
+      docOpen.href = doc.file;
+      frame.src = doc.file;
+    }
+
+    docs.forEach((doc) => docList.appendChild(renderNavItem(doc)));
+    search.addEventListener('input', (e) => filterList(e.target.value));
+    selectDoc(activeDoc.id);
+  </script>
+</body>
+</html>

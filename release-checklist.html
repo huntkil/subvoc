@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Release Checklist - Subvocalization Toolkit</title>
+  <meta name="description" content="외부 공유 전 마지막 점검 항목." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+          },
+          colors: {
+            accent: { 50: "#f0fdfa", 100: "#ccfbf1", 200: "#99f6e4", 300: "#5eead4", 400: "#2dd4bf", 500: "#14b8a6", 600: "#0f766e", 700: "#115e59", 800: "#134e4a", 900: "#042f2e" },
+            ink: { 50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155", 800: "#1e293b", 900: "#0f172a" },
+          },
+          boxShadow: { soft: "0 18px 50px -30px rgba(15, 23, 42, 0.25)" },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .prose-lite h1 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 700; margin: 1.5rem 0 1rem; color: #0f172a; }
+    .prose-lite h2 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; margin: 1.25rem 0 0.75rem; color: #0f172a; }
+    .prose-lite h3 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 700; margin: 1rem 0 0.5rem; color: #0f172a; }
+    .prose-lite p { margin: 0 0 0.9rem; color: #334155; line-height: 1.85; }
+    .prose-lite ul { list-style: disc; padding-left: 1.4rem; margin: 0.75rem 0 1rem; color: #334155; }
+    .prose-lite ol { list-style: decimal; padding-left: 1.4rem; margin: 0.75rem 0 1rem; color: #334155; }
+    .prose-lite li { margin: 0.25rem 0; }
+    .prose-lite table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.925rem; }
+    .prose-lite th, .prose-lite td { border: 1px solid #cbd5e1; padding: 0.55rem 0.7rem; vertical-align: top; }
+    .prose-lite th { background: #f8fafc; text-align: left; }
+    .prose-lite blockquote { border-left: 4px solid #bae6fd; padding-left: 1rem; margin: 1rem 0; color: #475569; }
+    .prose-lite code { background: #e2e8f0; padding: 0.15rem 0.35rem; border-radius: 0.35rem; font-size: 0.9em; }
+    .prose-lite pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 1rem; overflow: auto; margin: 1rem 0; }
+    .prose-lite pre code { background: transparent; padding: 0; color: inherit; }
+    .doc-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  </style>
+</head>
+<body class="bg-ink-50 text-ink-900 antialiased">
+  <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-accent-200 bg-accent-50 text-accent-800 shadow-sm"><span class="text-sm font-bold">W</span></div>
+          <div>
+            <p class="text-sm font-semibold tracking-tight">Subvocalization Reading Toolkit</p>
+            <p class="text-xs text-ink-500">각 문서를 별도 HTML 페이지로 제공</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="index.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">허브</a>
+          <a href="app.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">앱</a>
+          <a href="library.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">라이브러리</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <section class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Document</p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">Release Checklist</h1>
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-ink-500">외부 공유 전 마지막 점검 항목.</p>
+      <div class="mt-4 flex flex-wrap gap-2"><a href="README.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Reading Toolkit</a>
+        <a href="guide.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 7일 시작 가이드</a>
+        <a href="assessment.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 기준선 평가 양식</a>
+        <a href="sample-materials.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 샘플 자료</a>
+        <a href="worksheet-pack.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 평가 워크시트 팩</a>
+        <a href="first-week-flow.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">첫 7일 흐름</a>
+        <a href="genre-practice.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">장르 전이 연습</a>
+        <a href="interventions.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 조절 훈련 카드</a>
+        <a href="evidence.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 연구 근거 요약</a>
+        <a href="release-checklist.html" class="doc-chip doc-chip active rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Release Checklist</a>
+        <a href="plan.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Project Plan</a>
+        <a href="agents.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Reading Research Agents</a>
+        <a href="note.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Research Notes</a></div>
+    </section>
+    <article id="content" class="prose-lite mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft"></article>
+  </main>
+  <script>
+    marked.setOptions({ breaks: false, gfm: true });
+    const source = "# Release Checklist\n\n이 문서는 외부 공유 전 마지막 점검용이다. `README.html`가 진입점이고, `guide.html`, `assessment.html`, `sample-materials.html`, `worksheet-pack.html`, `first-week-flow.html`, `genre-practice.html`, `interventions.html`, `evidence.html`가 사용자-facing 핵심 파일이다.\n\n## Link Check\n\n- `README.html`에서 `guide.html`, `assessment.html`, `sample-materials.html`, `worksheet-pack.html`, `first-week-flow.html`, `genre-practice.html`, `interventions.html`, `evidence.html`로 가는 순서가 맞는가.\n- `guide.html`의 참조가 `assessment.html`, `sample-materials.html`, `interventions.html`, `evidence.html`와 일치하는가.\n- `assessment.html`와 `worksheet-pack.html`의 평가 기준이 서로 충돌하지 않는가.\n- `interventions.html`의 카드 이름과 `plan.html`의 카드 이름이 일치하는가.\n\n## Safety Check\n\n- 속발음을 제거해야 한다는 메시지가 남아 있지 않은가.\n- 진단처럼 보이는 유형명이나 심리 원인 단정이 남아 있지 않은가.\n- 억제 실험이 기본 훈련처럼 읽히는 문장이 없는가.\n- 눈 통증, 두통, 복시, 줄 놓침, 수면/집중 악화가 중단 신호로 분명히 적혀 있는가.\n\n## Export Check\n\n- 인쇄해서 쓸 필요가 있으면 `worksheet-pack.html`를 우선한다.\n- 웹 공유용이면 `index.html`, `app.html`, `library.html`, `README.html`, `guide.html`, `assessment.html`, `sample-materials.html`, `first-week-flow.html`, `genre-practice.html`, `interventions.html`, `evidence.html`를 묶어도 된다.\n- 필요하면 Markdown to PDF 변환기를 사용해 `README.html`와 `worksheet-pack.html`만 먼저 PDF로 검토한다.\n\n## Final Review\n\n- 최종 공유 전에는 한 번만 더 사람이 읽고, 의료/교육/심리 조언처럼 보일 수 있는 부분을 확인한다.\n- 새 주장이나 새로운 훈련 카드를 추가했다면 `evidence.html`를 먼저 갱신한다.\n";
+    document.getElementById('content').innerHTML = marked.parse(source);
+  </script>
+</body>
+</html>

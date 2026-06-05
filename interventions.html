@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>속발음 조절 훈련 카드 - Subvocalization Toolkit</title>
+  <meta name="description" content="목적 질문, 모드 전환, 의미 단위 읽기, 재독 게이트 카드." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+          },
+          colors: {
+            accent: { 50: "#f0fdfa", 100: "#ccfbf1", 200: "#99f6e4", 300: "#5eead4", 400: "#2dd4bf", 500: "#14b8a6", 600: "#0f766e", 700: "#115e59", 800: "#134e4a", 900: "#042f2e" },
+            ink: { 50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155", 800: "#1e293b", 900: "#0f172a" },
+          },
+          boxShadow: { soft: "0 18px 50px -30px rgba(15, 23, 42, 0.25)" },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .prose-lite h1 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 700; margin: 1.5rem 0 1rem; color: #0f172a; }
+    .prose-lite h2 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; margin: 1.25rem 0 0.75rem; color: #0f172a; }
+    .prose-lite h3 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 700; margin: 1rem 0 0.5rem; color: #0f172a; }
+    .prose-lite p { margin: 0 0 0.9rem; color: #334155; line-height: 1.85; }
+    .prose-lite ul { list-style: disc; padding-left: 1.4rem; margin: 0.75rem 0 1rem; color: #334155; }
+    .prose-lite ol { list-style: decimal; padding-left: 1.4rem; margin: 0.75rem 0 1rem; color: #334155; }
+    .prose-lite li { margin: 0.25rem 0; }
+    .prose-lite table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.925rem; }
+    .prose-lite th, .prose-lite td { border: 1px solid #cbd5e1; padding: 0.55rem 0.7rem; vertical-align: top; }
+    .prose-lite th { background: #f8fafc; text-align: left; }
+    .prose-lite blockquote { border-left: 4px solid #bae6fd; padding-left: 1rem; margin: 1rem 0; color: #475569; }
+    .prose-lite code { background: #e2e8f0; padding: 0.15rem 0.35rem; border-radius: 0.35rem; font-size: 0.9em; }
+    .prose-lite pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 1rem; overflow: auto; margin: 1rem 0; }
+    .prose-lite pre code { background: transparent; padding: 0; color: inherit; }
+    .doc-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  </style>
+</head>
+<body class="bg-ink-50 text-ink-900 antialiased">
+  <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-accent-200 bg-accent-50 text-accent-800 shadow-sm"><span class="text-sm font-bold">W</span></div>
+          <div>
+            <p class="text-sm font-semibold tracking-tight">Subvocalization Reading Toolkit</p>
+            <p class="text-xs text-ink-500">각 문서를 별도 HTML 페이지로 제공</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="index.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">허브</a>
+          <a href="app.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">앱</a>
+          <a href="library.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">라이브러리</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <section class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Document</p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">속발음 조절 훈련 카드</h1>
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-ink-500">목적 질문, 모드 전환, 의미 단위 읽기, 재독 게이트 카드.</p>
+      <div class="mt-4 flex flex-wrap gap-2"><a href="README.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Reading Toolkit</a>
+        <a href="guide.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 7일 시작 가이드</a>
+        <a href="assessment.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 기준선 평가 양식</a>
+        <a href="sample-materials.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 샘플 자료</a>
+        <a href="worksheet-pack.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 평가 워크시트 팩</a>
+        <a href="first-week-flow.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">첫 7일 흐름</a>
+        <a href="genre-practice.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">장르 전이 연습</a>
+        <a href="interventions.html" class="doc-chip doc-chip active rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 조절 훈련 카드</a>
+        <a href="evidence.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 연구 근거 요약</a>
+        <a href="release-checklist.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Release Checklist</a>
+        <a href="plan.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Project Plan</a>
+        <a href="agents.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Reading Research Agents</a>
+        <a href="note.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Research Notes</a></div>
+    </section>
+    <article id="content" class="prose-lite mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft"></article>
+  </main>
+  <script>
+    marked.setOptions({ breaks: false, gfm: true });
+    const source = "# 속발음 조절 훈련 카드\n\n## 사용 원칙\n\n이 문서는 훈련 카드 모음이며 진단 도구가 아니다. 읽기 어려움의 원인을 확정하지 않고, 이해도를 지키는 범위에서 작은 실험을 설계하기 위한 자료다.\n\n훈련의 목표는 속발음을 없애는 것이 아니다. 목표는 읽기 목적에 맞게 주의, 속도, 의미 단위 처리, 재독을 조절하면서 이해도를 보존하는 것이다.\n각 카드는 속발음 자체의 변화가 아니라, 이해도, 재독, 피로, 불안이 실제로 어떻게 바뀌는지 보는 관찰용 실험으로만 쓴다.\n\n모든 훈련은 다음 조건을 만족해야 한다.\n\n- 쉬운 글에서 먼저 시도한다.\n- 기준선보다 이해도와 요약 품질이 떨어지면 성공으로 보지 않는다.\n- 속도, 이해도, 요약, 피로, 재독, 속발음 강도를 함께 기록한다.\n- 어려운 논증문, 시험 지문, 법률/의료/계약 문서에는 속도 실험을 시작 전략으로 적용하지 않는다.\n- 억제 훈련은 일반 처방이 아니라 제한적 실험으로만 둔다.\n- 눈 통증, 두통, 복시, 줄 놓침, 심한 불안이 있으면 훈련보다 환경 점검이나 전문가 상담을 우선한다.\n\n## 빠른 선택표\n\n아래 표는 진단이나 고정된 유형 분류가 아니다. 이번 평가에서 보인 시작 패턴을 고르는 도구이며, 여러 패턴이 동시에 나타날 수 있다.\n\n| 시작 패턴 | 먼저 할 것 | 처음엔 피할 것 |\n| --- | --- | --- |\n| 느리지만 정확함 | Purpose Question, Mode Switching | 억제 실험 |\n| 단어별 처리 경향 | Meaning-Unit Chunking, Paragraph Keyword Recall | 이해 안정 전 Pacing |\n| 억제/속도 시도 후 부담 증가 | Mode Switching, 기준선 회복 | 억제 실험 |\n| 재독-부담 동시 상승 | Purpose Question, Reread Gate | 속도 압박, 억제 실험 |\n| 외국어/언어 친숙도 영향 | Chunking, vocabulary/context separation | 음운 지원 제거 |\n\n## Card 1. Purpose Question\n\n### Target Starting Patterns\n\n- 느리지만 정확함: 모든 글을 정독하는 경향\n- 재독-부담 동시 상승: 부담이 커져 같은 문장을 반복하는 경향\n- 업무/시험 독자: 제한 시간 안에 정보 우선순위가 필요한 경우\n\n### Do Not Use When\n\n- 글의 세부 문구를 정확히 외워야 하는 경우\n- 법률, 의료, 계약처럼 누락 위험이 큰 글\n- 처음 배우는 개념이라 전체 구조를 천천히 익혀야 하는 경우\n\n### Expected Mechanism\n\nEvidence: Low-Moderate; mechanism uncertain.\n\n- 단어별 내적 낭독보다 \"무엇을 찾아야 하는가\"를 먼저 활성화하도록 도울 수 있다.\n- 정독할 부분과 넘길 부분을 구분해 불필요한 속발음 부담을 줄이려는 훈련이다.\n\n### Procedure\n\n1. 읽기 전 30초 동안 질문 1개를 고른다.\n2. 질문 유형을 표시한다: 정보 찾기, 요지 파악, 주장 평가, 기억/학습.\n3. 글을 읽는 동안 질문과 관련 없는 세부는 표시만 하고 멈추지 않는다.\n4. 읽은 뒤 질문에 1-2문장으로 답한다.\n\nGood examples:\n\n- \"이 글의 핵심 주장은 무엇인가?\"\n- \"지금 필요한 정보는 날짜, 조건, 순서 중 무엇인가?\"\n\nBad examples:\n\n- \"모든 문장을 완벽히 외울 수 있는가?\"\n- \"이 글을 100% 정확히 다시 말할 수 있는가?\"\n\n### Session Length\n\n- 5-8분\n- 쉬운 설명문 1개 또는 업무 문서 일부\n\n### Metrics\n\n- 목적 적합도 1-5\n- 이해도 0-5\n- 요약 품질 0-3\n- 재독 횟수\n- 피로도 1-5\n\n### Stop Criteria\n\n- 목적 질문 때문에 글의 핵심을 과도하게 놓친다.\n- 이해도나 요약 품질이 분명히 하락한다.\n- 불안이 올라가서 질문을 계속 바꾸게 된다.\n\n## Card 2. Mode Switching\n\n### Target Starting Patterns\n\n- 느리지만 정확함: 모든 글을 `read`/`study` 모드로 읽는 경향\n- 억제/속도 시도 후 부담 증가: 속발음 제거와 빠른 읽기를 혼동하는 경향\n- 재독-부담 동시 상승: 시간 제한에서 읽기 방식이 무너지는 경향\n\n### Modes\n\n| Mode | Goal | Acceptable Comprehension |\n| --- | --- | --- |\n| Scan | 특정 정보 찾기 | 찾은 정보의 정확성 |\n| Skim | 구조와 요지 파악 | 요지와 큰 흐름 |\n| Read | 일반 이해 | 핵심 주장과 근거 |\n| Study | 기억과 적용 | 세부, 구조, 회상 |\n\n### Do Not Use When\n\n- `skim`이나 `scan`을 정독 대체로 쓰려는 경우\n- 정확한 문구, 정의, 법률/의료/계약 문서를 읽는 경우\n- 낯선 외국어 문법이나 매우 어려운 개념을 처음 배우는 경우\n\n### Expected Mechanism\n\nEvidence: Moderate for mode distinction; direct subvocalization effect uncertain.\n\n- \"빠르게 읽기\"를 하나의 기술로 보지 않고 목적별 읽기 방식으로 분리하려는 훈련이다.\n- 속발음 강도를 직접 줄이기보다 필요한 곳에만 내적 발화를 배분하도록 도울 수 있다.\n\n### Procedure\n\n1. 글을 읽기 전에 mode를 하나 고른다.\n2. mode별 성공 기준을 정한다.\n3. 같은 글을 다시 읽지 않고, 정해진 mode로 한 번 읽는다.\n4. 읽은 뒤 성공 기준만 평가한다.\n\nExamples:\n\n- Scan: 일정표에서 시간만 찾는다.\n- Skim: 회의 메일에서 결정 사항만 본다.\n- Read: 설명문에서 주장과 이유를 파악한다.\n- Study: 개념을 나중에 다시 설명할 수 있게 익힌다.\n\n### Session Length\n\n- 10분\n- 쉬운 글 2개를 서로 다른 mode로 읽는다.\n\n### Metrics\n\n- mode 선택 적합도 1-5\n- 목적 적합도 1-5\n- 이해도 또는 정보 찾기 정확도\n- 피로도\n- 속발음 강도\n\n### Stop Criteria\n\n- skim/scan을 full comprehension 실패로 오해한다.\n- study가 필요한 글을 scan으로 처리하려 한다.\n- mode 전환이 불안이나 자기감시를 키운다.\n\n## Card 3. Meaning-Unit Chunking\n\n### Target Starting Patterns\n\n- 단어별 처리 경향: 단어별로 끊어 읽고 문단 의미가 약한 경우\n- 느리지만 정확함: 정확하지만 처리량이 낮은 경우\n- 외국어 중급 독자: 단어는 알지만 구문 단위 처리가 느린 경우\n\n### Do Not Use When\n\n- 단어 인식 자체가 불안정한 초보 독자\n- 매우 어려운 외국어 문장\n- 속도를 올리려는 압박이 큰 시험 직전\n\n### Expected Mechanism\n\nEvidence: Low-Moderate; direct subvocalization effect uncertain.\n\n- 내적 발화 단위를 단어 하나에서 의미 덩어리로 넓히도록 도울 수 있다.\n- 문장 구조와 핵심 관계를 먼저 잡게 하려는 훈련이다.\n\n### Procedure\n\n1. 쉬운 설명문에서 4-6문장을 고른다.\n2. 각 문장을 2-4개의 의미 단위로 슬래시(`/`) 표시한다.\n3. 표시한 단위별로 마음속에서 짧게 읽는다.\n4. 문장 전체를 다시 보고 핵심 관계를 말한다: 원인, 대조, 예시, 결론.\n5. 다음 문단은 표시 없이 같은 방식으로 읽어본다.\n\nGood chunk examples:\n\n- `속발음은 / 모든 경우에 제거할 대상이 아니라 / 읽기 목적과 난이도에 따라 / 조절할 수 있는 과정이다.`\n- 원인-결과, 조건-결론, 문제-해결 기준으로 묶는 것\n\nBad chunk examples:\n\n- 단어마다 지나치게 쪼개는 것\n- 의미 관계와 상관없이 시각적으로만 자르는 것\n\nExample:\n\n```text\n속발음은 / 모든 경우에 제거할 대상이 아니라 / 읽기 목적과 난이도에 따라 / 조절할 수 있는 과정이다.\n```\n\n### Session Length\n\n- 8-12분\n- 1회 1문단\n\n### Metrics\n\n- 문장별 chunk 수\n- 요약 품질 0-3\n- 이해도 0-5\n- 속발음 강도 1-5\n- 피로도 1-5\n\n### Stop Criteria\n\n- slash 표시 자체에 집착해 읽기 흐름이 깨진다.\n- 표시 후에도 요약 품질이 개선되지 않는다.\n- 어려운 글에서 피로가 급격히 올라간다.\n\n## Card 4. Paragraph Keyword Recall\n\n### Target Starting Patterns\n\n- 단어별 처리 경향: 단어는 읽었지만 문단 요지가 흐릿한 경우\n- 재독-부담 동시 상승: 재독이 많고 읽은 내용이 남지 않는 경우\n- 느리지만 정확함: 세부는 기억하지만 핵심 압축이 느린 경우\n\n### Do Not Use When\n\n- 문학 감상처럼 문체와 분위기가 핵심인 경우\n- 세부 암기가 목표인 study mode\n\n### Expected Mechanism\n\nEvidence: Low-Moderate; mechanism uncertain.\n\n- 문장별 내적 낭독보다 문단 단위 의미 회수를 강화하려는 훈련이다.\n- 읽은 뒤 남는 정보가 단어열이 아니라 핵심어와 관계가 되도록 도울 수 있다.\n\n### Procedure\n\n1. 한 문단을 평소처럼 읽는다.\n2. 글을 보지 않고 핵심어 2-3개를 적는다.\n3. 핵심어 사이 관계를 하나 고른다: 원인, 비교, 문제-해결, 주장-근거.\n4. 한 문장으로 문단 기능을 말한다.\n5. 원문을 다시 보고 빠진 핵심어가 있는지 확인한다.\n\n### Session Length\n\n- 10분\n- 3-4문단\n\n### Metrics\n\n- 핵심어 회수 0-3\n- 문단 기능 설명 0-3\n- 재독 횟수\n- 요약 품질\n- 피로도\n\n### Stop Criteria\n\n- 핵심어를 너무 많이 적어 사실상 필사를 한다.\n- 정확한 세부를 요구하는 글에서 핵심어만 보고 판단한다.\n- 회수 훈련이 불안을 키워 매 문장마다 멈춘다.\n\n## Card 5. Gentle Pacing\n\n### Target Starting Patterns\n\n- 재독-부담 동시 상승: 시각 증상 없이 주의 이탈로 줄 위치를 가끔 놓치는 경우\n- 느리지만 정확함 또는 단어별 처리 경향: 쉬운 글에서 시선 정체가 긴 경우\n\n### Do Not Use When\n\n- 이해도 하락이 이미 큰 독자\n- 눈 통증, 복시, 두통이 있는 경우\n- 줄 놓침이 반복되거나 눈 통증, 두통, 복시와 함께 나타나는 경우\n- 어려운 논증문이나 세부 정확성이 중요한 글\n\n### Expected Mechanism\n\nEvidence: Low for direct subvocalization effect.\n\n- 속발음 자체를 직접 줄이는 훈련이 아니라 시선 정체와 불필요한 재독을 줄이는 주의 보조 도구다.\n\n### Procedure\n\n1. 쉬운 설명문을 고른다.\n2. 손가락, 펜, 커서 중 하나로 줄 아래를 천천히 따라간다.\n3. 목표는 빠르게 미는 것이 아니라 시각 증상 없이 생기는 불필요한 재독을 줄이는 것이다.\n4. 이해가 흔들리거나 눈 피로가 생기면 즉시 멈춘다.\n5. 읽은 뒤 이해도와 요약 품질을 확인한다.\n\n### Session Length\n\n- 5-7분\n- 하루 1회 이상 반복하지 않는다.\n\n### Metrics\n\n- 글자/분, 어절/분\n- 이해도 0-5\n- 재독 횟수\n- 피로도\n- 눈 피로 여부\n\n### Stop Criteria\n\n- 이해도나 요약 품질이 분명히 하락\n- 눈 피로, 두통, 초조함 증가\n- 포인터를 따라가는 데 주의가 빼앗김\n\n## Card 6. Suppression Cost Check\n\n### Target Starting Patterns\n\n- 기준선 이해도가 안정적인 성인 독자 중, 억제 악화 경험이 없고 쉬운 글에서 비용 확인만 하려는 경우\n- 아주 약한 억제 의도를 둘 때 이해도 비용이 생기는지 확인하고 싶은 독자\n\n### Do Not Use When\n\n- 어려운 글, 외국어 글, 시험 지문, 학습용 글\n- 이전 억제 시도로 부담이 늘어난 경우\n- 억제 시도 후 이해도나 불안이 악화된 경험이 있는 경우\n- 재독-부담 동시 상승이 큰 경우\n- 아동, 난독증 의심, ADHD/불안 증상이 강한 경우\n- 첫 7일 루틴을 아직 마치지 않은 경우\n\n### Expected Mechanism\n\nEvidence: Low as training; research manipulation, not a default intervention.\n\n- 훈련법이라기보다 안전성 확인 실험이다.\n- 속발음 억제가 본인에게 도움이 되는지보다, 이해도 비용이 얼마나 큰지 확인한다.\n- 결과가 나쁘면 실패가 아니라 \"억제가 맞지 않는다\"는 유용한 정보로 본다.\n\n### Procedure\n\n1. 쉬운 설명문 두 개를 준비한다.\n2. 글 A는 평소처럼 읽고 기준선 지표를 기록한다.\n3. 글 B는 속발음을 줄이려는 의도를 아주 약하게만 둔다. 구체적인 방해 과제를 추가하지 않는다.\n4. 숫자 세기, 혀 고정, 강한 음악, 반복 발성은 실험으로도 권하지 않는다.\n5. 두 조건의 이해도, 요약, 피로, 불안을 비교한다.\n\n### Session Length\n\n- 10분\n- 주 1회 이하\n\n### Metrics\n\n- 이해도 차이\n- 요약 품질 차이\n- 속도 차이\n- 피로도 차이\n- 불안/압박 차이\n\n### Stop Criteria\n\n- 이해도나 요약 품질이 조금이라도 분명히 하락\n- 피로, 불안, 자기감시가 상승\n- 실험 뒤 평소 읽기에서도 속발음 감시가 생김\n- 이 실험으로 속발음 자체가 바뀌었다고 해석하지 않는다. 관찰되는 것은 이해도와 비용 변화뿐이다.\n\n## Card 7. Reread Gate\n\n### Target Starting Patterns\n\n- 재독-부담 동시 상승: 같은 문장을 자동으로 반복하는 경우\n- 느리지만 정확함: 완벽히 이해하려고 과도하게 되돌아가는 경우\n\n### Do Not Use When\n\n- 문장의 정확한 해석이 필수인 법률/계약/의료 문서\n- 실제로 이해 실패가 잦은 어려운 학습 글\n\n### Expected Mechanism\n\nEvidence: Low-Moderate; mechanism uncertain.\n\n- 모든 재독을 금지하지 않고, 재독 조건을 명시해 자동 회귀를 줄이려는 훈련이다.\n- 재독을 불안 반응이 아니라 이해 회복 전략으로 제한하도록 도울 수 있다.\n\n### Procedure\n\n1. 읽기 전 재독 허용 조건을 정한다.\n2. 허용 조건: 지시어가 불명확함, 논리 연결을 놓침, 핵심 용어 정의를 놓침.\n3. 허용되지 않는 조건: 찜찜함, 완벽히 기억하고 싶은 느낌, 속발음이 약했다는 감시.\n4. 재독하고 싶을 때 표시만 하고 문단 끝까지 간다.\n5. 문단 끝에서 필요한 표시만 다시 확인한다.\n\n### Session Length\n\n- 10분\n\n### Metrics\n\n- 표시한 재독 후보 수\n- 실제 재독 수\n- 이해도\n- 불안/압박 1-5\n- 목적 적합도\n\n### Stop Criteria\n\n- 재독 제한 때문에 이해도나 불안이 악화된다.\n- 중요한 글에서 필요한 재독까지 억제한다.\n\n## 7일 루틴\n\n| Day | Task | Duration |\n| --- | --- | --- |\n| 1 | 10-minute baseline | 10 min |\n| 2 | Purpose Question on easy text | 5-8 min |\n| 3 | Meaning-Unit Chunking on 1 paragraph | 8-12 min |\n| 4 | Rest or normal reading log only | 3 min |\n| 5 | Paragraph Keyword Recall | 10 min |\n| 6 | Mode Switching with scan/skim/read comparison | 10 min |\n| 7 | Repeat short baseline and compare with Day 1 | 10 min |\n\nRules:\n\n- If comprehension drops, repeat the previous stable day instead of increasing difficulty.\n- Do not add suppression cost checks during the first 7 days.\n\n## 14일 확장 루틴\n\n| Days | Focus |\n| --- | --- |\n| 1-3 | Baseline, Purpose Question, Chunking |\n| 4-6 | Paragraph Keyword Recall and Mode Switching |\n| 7 | Short reassessment |\n| 8-10 | Add Reread Gate or Gentle Pacing only if baseline shows need |\n| 11-13 | Apply best card to real work/study text |\n| 14 | Reassess and choose next two-week focus |\n\nProgress rules:\n\n- Improve only one variable at a time: speed, reread count, fatigue, or summary quality.\n- 이해도나 요약 품질이 기준선보다 분명히 떨어지면 속도 목표를 버리고 난이도 또는 전략을 조정한다.\n\n## Two-Week Decision\n\nAfter day 14, choose one:\n\n- `continue` if comprehension held and the current card clearly helps.\n- `switch` if comprehension held but rereading, fatigue, or anxiety still dominates.\n- `stop and reassess` if comprehension dropped, eye symptoms appeared, or the task still feels like forced monitoring.\n\nIf the result is mixed, lower the difficulty and keep the same card for one more short block before changing strategy.\n";
+    document.getElementById('content').innerHTML = marked.parse(source);
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>속발음 독해 연구 근거 요약 - Subvocalization Toolkit</title>
+  <meta name="description" content="근거의 강도와 검증 필요 항목." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+          },
+          colors: {
+            accent: { 50: "#f0fdfa", 100: "#ccfbf1", 200: "#99f6e4", 300: "#5eead4", 400: "#2dd4bf", 500: "#14b8a6", 600: "#0f766e", 700: "#115e59", 800: "#134e4a", 900: "#042f2e" },
+            ink: { 50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155", 800: "#1e293b", 900: "#0f172a" },
+          },
+          boxShadow: { soft: "0 18px 50px -30px rgba(15, 23, 42, 0.25)" },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .prose-lite h1 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 700; margin: 1.5rem 0 1rem; color: #0f172a; }
+    .prose-lite h2 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; margin: 1.25rem 0 0.75rem; color: #0f172a; }
+    .prose-lite h3 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 700; margin: 1rem 0 0.5rem; color: #0f172a; }
+    .prose-lite p { margin: 0 0 0.9rem; color: #334155; line-height: 1.85; }
+    .prose-lite ul { list-style: disc; padding-left: 1.4rem; margin: 0.75rem 0 1rem; color: #334155; }
+    .prose-lite ol { list-style: decimal; padding-left: 1.4rem; margin: 0.75rem 0 1rem; color: #334155; }
+    .prose-lite li { margin: 0.25rem 0; }
+    .prose-lite table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.925rem; }
+    .prose-lite th, .prose-lite td { border: 1px solid #cbd5e1; padding: 0.55rem 0.7rem; vertical-align: top; }
+    .prose-lite th { background: #f8fafc; text-align: left; }
+    .prose-lite blockquote { border-left: 4px solid #bae6fd; padding-left: 1rem; margin: 1rem 0; color: #475569; }
+    .prose-lite code { background: #e2e8f0; padding: 0.15rem 0.35rem; border-radius: 0.35rem; font-size: 0.9em; }
+    .prose-lite pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 1rem; overflow: auto; margin: 1rem 0; }
+    .prose-lite pre code { background: transparent; padding: 0; color: inherit; }
+    .doc-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  </style>
+</head>
+<body class="bg-ink-50 text-ink-900 antialiased">
+  <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-accent-200 bg-accent-50 text-accent-800 shadow-sm"><span class="text-sm font-bold">W</span></div>
+          <div>
+            <p class="text-sm font-semibold tracking-tight">Subvocalization Reading Toolkit</p>
+            <p class="text-xs text-ink-500">각 문서를 별도 HTML 페이지로 제공</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="index.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">허브</a>
+          <a href="app.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">앱</a>
+          <a href="library.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">라이브러리</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <section class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Document</p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">속발음 독해 연구 근거 요약</h1>
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-ink-500">근거의 강도와 검증 필요 항목.</p>
+      <div class="mt-4 flex flex-wrap gap-2"><a href="README.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Reading Toolkit</a>
+        <a href="guide.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 7일 시작 가이드</a>
+        <a href="assessment.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 기준선 평가 양식</a>
+        <a href="sample-materials.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 샘플 자료</a>
+        <a href="worksheet-pack.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 평가 워크시트 팩</a>
+        <a href="first-week-flow.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">첫 7일 흐름</a>
+        <a href="genre-practice.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">장르 전이 연습</a>
+        <a href="interventions.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 조절 훈련 카드</a>
+        <a href="evidence.html" class="doc-chip doc-chip active rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 연구 근거 요약</a>
+        <a href="release-checklist.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Release Checklist</a>
+        <a href="plan.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Project Plan</a>
+        <a href="agents.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Reading Research Agents</a>
+        <a href="note.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Research Notes</a></div>
+    </section>
+    <article id="content" class="prose-lite mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft"></article>
+  </main>
+  <script>
+    marked.setOptions({ breaks: false, gfm: true });
+    const source = "# 속발음 독해 연구 근거 요약\n\n## 결론\n\n현재 근거가 지지하는 방향은 \"속발음 제거\"가 아니라 \"읽기 목적과 텍스트 난이도에 맞춘 내적 발화 조절\"이다. 다만 실전 훈련법의 효과는 연구 조작보다 근거가 약하므로, 이 문서는 권고문이 아니라 가설 정리로 읽어야 한다.\n\n강한 근거로 볼 수 있는 것:\n\n- 음운 처리와 내적 발화는 숙련 독해에서도 사라지는 단순한 나쁜 습관이 아니다.\n- 속독 훈련이나 RSVP 앱처럼 읽기 속도를 크게 올리면서 이해도를 그대로 유지한다는 주장은 강한 근거가 부족하다.\n- 내적 발화 억제는 어려운 글, 문장 통합, 추론, 정확한 문구 기억에서는 이해를 해칠 수 있다.\n- skimming은 유용한 읽기 모드지만, full comprehension을 유지하는 reading과 같은 것이 아니다.\n\n조건부/제한적 근거:\n\n- 쉬운 글에서는 내적 발화 억제의 영향이 작을 수 있지만, 오래된 연구와 조건부 근거가 중심이므로 훈련 권고로 일반화하지 않는다.\n- 이 항목들은 모두 검증 필요 상태로 두고, 실제 사용에서는 이해도와 비용 변화가 먼저 나와야 한다.\n\n## 핵심 개념\n\n- Subvocalization: 겉으로 소리 내지 않지만 단어를 마음속으로 발음하거나 조음 움직임과 연결해 처리하는 현상\n- Inner speech: 머릿속 말, 자기 대화, 문장화된 사고\n- Phonological loop: 작업기억에서 음운 정보를 잠시 유지하고 반복하는 체계\n- Reading comprehension: 단어 해독이 아니라 의미 구성, 추론, 기억, 적용까지 포함하는 이해\n\n## 주장별 근거 등급\n\n| 주장 | 근거 등급 | 현재 판단 |\n| --- | --- | --- |\n| 속발음/음운 코딩은 숙련 묵독에서도 정상적으로 나타날 수 있다. | High | 정상 독해의 일부로 본다. 문제 여부는 비용과 목적 적합성으로 판단한다. |\n| 속발음은 항상 나쁜 습관이며 제거해야 한다. | Strong evidence against | 프로젝트 금지 프레임. \"제거\" 대신 \"조절\"을 쓴다. |\n| 내적 발화 억제는 이해를 해칠 수 있다. | Moderate-High | 특히 어려운 글, 문장 통합, 추론, 정확한 단어 순서 기억에서 주의한다. |\n| 쉬운 글에서는 속발음을 일부 줄여도 이해도 손실이 작을 수 있다. | Moderate, conditional | 오래된 연구와 조건부 근거가 중심이다. 텍스트 난이도와 독자 수준에 따라 달라진다. 훈련 권고로 일반화하지 않는다. 검증 필요 |\n| phonological loop는 독해 관련 verbal memory를 지지한다. | High for verbal memory, Moderate for comprehension | 독해는 어휘, 문법, 배경지식, 주의, 시선 운동도 함께 작동한다. |\n| 속독은 속도 2-3배 증가와 완전한 이해도 유지를 동시에 달성한다. | Strong evidence against | 고속 처리는 대개 skimming에 가깝고 세부 이해와 추론은 손실될 수 있다. |\n| skimming은 목적에 따라 유용하다. | Moderate-High | 핵심 정보 탐색과 요지 파악에는 유용하지만 정독을 대체하지 않는다. |\n| articulatory suppression은 일반 독자에게 좋은 훈련법이다. | Low | 연구 조작에 가깝다. 실전 훈련으로 쓰려면 제한적 실험과 중단 기준이 필요하다. |\n| chunking/meaning-unit reading은 word-by-word 독자에게 도움이 될 수 있다. | Low-Moderate | 읽기 유창성 관점에서는 그럴듯하지만 속발음 자체를 줄인다는 직접 근거는 약하다. 검증 필요 |\n| pointer pacing은 주의 유지나 재독 감소에는 도움이 될 수 있지만, 속발음 감소 효과는 불확실하다. | Low | 속발음 자체를 줄인다는 직접 근거는 약하다. 검증 필요 |\n| visual-span training은 일반 독자의 속발음 문제 해결책이다. | Low | 저시력/주변시 읽기 근거를 일반 속독으로 일반화하지 않는다. 검증 필요 |\n| 외국어 독자는 속발음을 대체로 보존해야 한다. | Moderate-Low | 낯선 단어와 음운 학습에는 도움이 될 수 있으나 숙련도, 문자 체계, 목적에 따라 다르다. 검증 필요 |\n| 한국어 독해 속도는 WPM만으로 충분히 평가된다. | Low | 한국어 연구에서도 WPM을 쓰지만, 사용자 평가에서는 어절/분, 글자/분, 이해도 문항을 병행한다. 검증 필요 |\n\n## 버릴 통념\n\n| 통념 | 대체 관점 |\n| --- | --- |\n| 속발음을 없애면 누구나 빠르고 정확하게 읽는다. | 속발음은 목적과 난이도에 맞춰 조절한다. |\n| 이해도 손실 없는 극단적 속독이 가능하다. | 속도와 이해도 사이에는 trade-off가 있다. |\n| 되돌아읽기는 항상 나쁜 습관이다. | 일부 회귀는 오해를 고치고 이해를 회복하는 기능을 한다. |\n| RSVP나 한 단어씩 빠르게 보여주는 앱은 눈 움직임 낭비를 제거한다. | 시선 운동 중에도 인지 처리가 계속되며, 문맥과 되돌아읽기 기회가 사라질 수 있다. |\n| 속발음 억제 훈련은 곧 독해력 향상 훈련이다. | 억제는 실험 조작에 가깝고, 실전 훈련은 이해도 기준선과 중단 기준이 필요하다. |\n| 한국어도 영어 WPM 기준만 쓰면 된다. | 한국어는 어절, 글자, 문장 난이도, 이해도를 함께 기록한다. |\n\n## 핵심 자료\n\n| 자료 | 유형 | 프로젝트에서의 쓰임 |\n| --- | --- | --- |\n| Leinenger, 2014, Phonological coding during reading | Review | phonological coding, inner speech, subvocalization을 같은 개념으로 뭉뚱그리지 않기 위한 핵심 배경 |\n| Rayner et al., 2016, So Much to Read, So Little Time | Review | 속독, RSVP, skimming, 시선 운동, 이해도 손실에 대한 핵심 검토 |\n| Coltheart, Avons & Trollope, 1990 | Experimental study | articulatory suppression이 문장 이해의 음운 코드 사용에 영향을 줄 수 있다는 근거 |\n| Slowiaczek & Clifton, 1980 | Experimental study | subvocalization 차단이 문장 내/문장 간 의미 통합을 요구하는 이해에 손상을 줄 수 있다는 근거 |\n| Daneman & Newson, 1992 | Experimental study | 정상 묵독에서 concurrent speaking이 이해를 떨어뜨릴 수 있고 개인차가 있다는 근거 |\n| Hardyck & Petrinovich, 1970 | Older biofeedback study | 쉬운 글에서는 speech-muscle activity 감소가 큰 손실 없이 가능할 수 있으나 어려운 글에서는 손상이 생길 수 있다는 조건부 근거 |\n| Baddeley, Gathercole & Papagno, 1998 | Review/theory | phonological loop가 낯선 음운 형태와 새로운 단어 학습에 중요하다는 배경 |\n| Alderson-Day & Fernyhough, 2015 | Review | inner speech가 단일 현상이 아니라 다양한 형태라는 배경 |\n| Norris et al., 2018 | Experimental study/review context | articulatory suppression이 모든 phonological processing을 단순히 제거하지 않는다는 주의점 |\n| Korean reading speed app / Korean MNREAD studies | Measurement studies | 한국어 읽기 속도 측정은 WPM을 쓰는 연구도 있으나 글자/어절/이해도 병행 필요성을 남김 |\n\n## 남은 불확실성\n\n- 어떤 독자가 word-by-word inner speech를 줄여도 이해도 손실이 없는가?\n- pacing, chunking, purpose-setting이 실제로 속발음을 줄이는가, 아니면 주의와 전략 사용을 개선하는가?\n- EMG나 실험실 suppression 없이 속발음을 신뢰도 있게 측정할 방법은 무엇인가?\n- 한국어에서는 어절/분, 글자/분, WPM 중 무엇이 실용 평가에 가장 좋은가?\n- L2 독자, 난독증, ADHD, 불안성 재독, 시각 피로 독자는 어떻게 분리 평가해야 하는가?\n\n## 해석 규칙\n\n- `Low`와 `Low-Moderate`는 권고가 아니라 검증 필요 표시로 본다.\n- 이 문서만으로 훈련 카드를 정당화하지 않는다.\n- 훈련 카드는 `assessment.html`의 기준선 변화와 함께 봐야 한다.\n\n## 참고 링크\n\n- Leinenger, Phonological coding during reading: https://pmc.ncbi.nlm.nih.gov/articles/PMC4211933/\n- Leinenger, Phonological recoding under articulatory suppression: https://pmc.ncbi.nlm.nih.gov/articles/PMC5809545/\n- Rayner et al., So Much to Read, So Little Time: https://journals.sagepub.com/doi/10.1177/1529100615623267\n- Coltheart et al., Articulatory Suppression and Phonological Codes in Reading for Meaning: https://journals.sagepub.com/doi/10.1080/14640749008401227\n- Slowiaczek & Clifton, Subvocalization and Reading for Meaning: https://colab.ws/articles/10.1016%2FS0022-5371%2880%2990628-3\n- Daneman & Newson, Assessing the Importance of Subvocalization during Normal Silent Reading: https://eric.ed.gov/?id=EJ481168\n- Baddeley, Gathercole & Papagno, The phonological loop as a language learning device: https://pubmed.ncbi.nlm.nih.gov/9450375/\n- Alderson-Day & Fernyhough, Inner Speech: https://pmc.ncbi.nlm.nih.gov/articles/PMC4538954/\n- Korean Version Self-testing Application for Reading Speed: https://pubmed.ncbi.nlm.nih.gov/28534345/\n- Korean version of the MNREAD acuity chart: https://pubmed.ncbi.nlm.nih.gov/38548804/\n";
+    document.getElementById('content').innerHTML = marked.parse(source);
+  </script>
+</body>
+</html>

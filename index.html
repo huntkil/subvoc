@@ -3,584 +3,203 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>속발음 독해 툴킷</title>
-  <meta
-    name="description"
-    content="속발음과 독해를 함께 다루는 실습형 툴킷. 기준선 평가, 첫 주 흐름, 훈련 카드, 장르 전이, 안전 점검을 한 페이지에서 확인한다."
-  />
+  <title>속발음 독해 훈련 홈</title>
+  <meta name="description" content="속발음 독해 툴킷의 모바일 훈련 홈. 가이드, 훈련 자료, 평가, 다음 행동을 한 흐름으로 연결한다." />
   <script>
     window.tailwind = window.tailwind || {};
     window.tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: [
-              "Inter",
-              "ui-sans-serif",
-              "system-ui",
-              "-apple-system",
-              "BlinkMacSystemFont",
-              "Segoe UI",
-              "sans-serif",
-            ],
-          },
+          fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"] },
           colors: {
-            accent: {
-              50: "#f0fdfa",
-              100: "#ccfbf1",
-              200: "#99f6e4",
-              300: "#5eead4",
-              400: "#2dd4bf",
-              500: "#14b8a6",
-              600: "#0f766e",
-              700: "#115e59",
-              800: "#134e4a",
-              900: "#042f2e",
-            },
+            accent: { 50: "#f0fdfa", 100: "#ccfbf1", 200: "#99f6e4", 300: "#5eead4", 400: "#2dd4bf", 500: "#14b8a6", 600: "#0f766e", 700: "#115e59", 800: "#134e4a", 900: "#042f2e" },
+            ink: { 50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155", 800: "#1e293b", 900: "#0f172a" },
           },
-          boxShadow: {
-            soft: "0 18px 50px -28px rgba(15, 23, 42, 0.28)",
-          },
+          boxShadow: { soft: "0 18px 50px -30px rgba(15, 23, 42, 0.28)" },
         },
       },
     };
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    html { scroll-behavior: smooth; }
-  </style>
+  <style>html { scroll-behavior: smooth; }</style>
 </head>
-<body id="top" class="bg-slate-50 text-slate-900 antialiased">
-  <div class="min-h-screen">
-    <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-        <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-accent-200 bg-accent-50 text-accent-700 shadow-sm">
-            <span class="text-sm font-bold">S</span>
-          </div>
-          <div>
-            <p class="text-sm font-semibold tracking-tight">Subvocalization Reading Toolkit</p>
-            <p class="text-xs text-slate-500">기준선 평가 · 훈련 카드 · 장르 전이 · 안전 점검</p>
-          </div>
-        </div>
-        <nav class="hidden items-center gap-5 text-sm text-slate-600 md:flex">
-          <a href="#overview" class="transition hover:text-slate-900">개요</a>
-          <a href="#images" class="transition hover:text-slate-900">이미지</a>
-          <a href="#start" class="transition hover:text-slate-900">시작</a>
-          <a href="#rules" class="transition hover:text-slate-900">판정</a>
-          <a href="#cards" class="transition hover:text-slate-900">카드</a>
-          <a href="#genres" class="transition hover:text-slate-900">전이</a>
-          <a href="#content" class="transition hover:text-slate-900">본문</a>
-          <a href="#docs" class="transition hover:text-slate-900">문서</a>
-          <a href="#safety" class="transition hover:text-slate-900">안전</a>
+<body id="top" class="bg-ink-50 text-ink-900 antialiased">
+  <div class="min-h-screen pb-20 md:pb-0">
+    <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <a href="#top" class="flex min-w-0 items-center gap-3">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent-200 bg-accent-50 text-sm font-bold text-accent-800">S</span>
+          <span class="min-w-0">
+            <span class="block truncate text-sm font-semibold tracking-tight">속발음 독해 훈련 홈</span>
+            <span class="block truncate text-xs text-ink-500">가이드 -> 자료 -> 평가</span>
+          </span>
+        </a>
+        <nav class="hidden items-center gap-4 text-sm font-medium text-ink-600 md:flex">
+          <a href="#session" class="transition hover:text-ink-950">오늘</a>
+          <a href="#flow" class="transition hover:text-ink-950">흐름</a>
+          <a href="#tools" class="transition hover:text-ink-950">도구</a>
+          <a href="#safety" class="transition hover:text-ink-950">안전</a>
         </nav>
+        <a href="library.html" class="hidden rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-950 sm:inline-flex">전체 문서</a>
       </div>
     </header>
 
-    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <section class="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <div class="space-y-6">
-          <div class="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-3 py-1 text-xs font-semibold text-accent-700">
+    <main class="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
+      <section class="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.95fr)] lg:items-stretch">
+        <div class="rounded-lg border border-ink-200 bg-white p-5 shadow-soft sm:p-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-3 py-1 text-xs font-semibold text-accent-800">
             <span class="h-2 w-2 rounded-full bg-accent-500"></span>
-            디자인 우선 · Tailwind CSS · 정적 웹페이지
+            모바일 훈련용 첫 화면
           </div>
-
-          <div class="space-y-4">
-            <h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
-              속발음 독해 툴킷
-            </h1>
-            <p class="max-w-2xl text-lg leading-8 text-slate-600">
-              속발음을 없애는 페이지가 아니라, 읽기 목적에 맞게 속도·이해도·재독·피로를 조절하는
-              실전형 문서 허브다. 기준선 평가, 첫 주 흐름, 훈련 카드, 장르 전이, 안전 기준을 한 화면에서
-              바로 따라갈 수 있게 정리했다.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap gap-3">
-            <a href="#start" class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-slate-800">
-              빠른 시작
-              <span aria-hidden="true">→</span>
+          <h1 class="mt-4 text-3xl font-semibold tracking-tight text-ink-950 sm:text-5xl">오늘은 한 세션만 한다</h1>
+          <p class="mt-4 max-w-2xl text-base leading-7 text-ink-600 sm:text-lg sm:leading-8">
+            이 홈은 문서 허브가 아니라 훈련 시작 화면이다. 처음이면 가이드를 짧게 보고, 훈련 자료 한 세트를 실행한 뒤,
+            평가 기록으로 넘어간다. 속발음을 없애려 하지 않고 이해도와 비용을 같이 본다.
+          </p>
+          <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            <a href="guide.html" class="rounded-lg bg-ink-900 px-4 py-4 text-sm font-semibold text-white shadow-soft transition hover:bg-ink-800">
+              1. 가이드 읽기
+              <span class="mt-1 block text-xs font-medium text-white/70">처음 7일 원칙 확인</span>
             </a>
-            <a href="app.html" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:text-slate-900">
-              앱 버전
-              <span aria-hidden="true">↗</span>
+            <a href="training-materials.html" class="rounded-lg border border-accent-300 bg-accent-50 px-4 py-4 text-sm font-semibold text-accent-900 transition hover:border-accent-500">
+              2. 훈련 자료
+              <span class="mt-1 block text-xs font-medium text-accent-800/80">읽고 답하는 자료</span>
             </a>
-            <a href="library.html" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:text-slate-900">
-              전체 본문
-              <span aria-hidden="true">↗</span>
+            <a href="assessment.html" class="rounded-lg border border-ink-300 bg-white px-4 py-4 text-sm font-semibold text-ink-800 transition hover:border-ink-500">
+              3. 평가 기록
+              <span class="mt-1 block text-xs font-medium text-ink-500">속도, 이해도, 피로 기록</span>
             </a>
-            <a href="#docs" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:text-slate-900">
-              문서 보기
-              <span aria-hidden="true">⌄</span>
+            <a href="#next" class="rounded-lg border border-ink-300 bg-white px-4 py-4 text-sm font-semibold text-ink-800 transition hover:border-ink-500">
+              4. 다음 행동
+              <span class="mt-1 block text-xs font-medium text-ink-500">계속, 변경, 중단 판단</span>
             </a>
-          </div>
-
-          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
-              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">시작 흐름</p>
-              <p class="mt-2 text-2xl font-semibold tracking-tight">7일</p>
-              <p class="mt-1 text-sm leading-6 text-slate-600">기준선을 잰 뒤, 첫 주는 억제 실험 없이 관찰한다.</p>
-            </div>
-            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
-              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">확장 흐름</p>
-              <p class="mt-2 text-2xl font-semibold tracking-tight">14일</p>
-              <p class="mt-1 text-sm leading-6 text-slate-600">좋은 카드만 실전 글에 붙여 본 뒤 다시 판정한다.</p>
-            </div>
-            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
-              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">판정 규칙</p>
-              <p class="mt-2 text-2xl font-semibold tracking-tight">3개</p>
-              <p class="mt-1 text-sm leading-6 text-slate-600">continue, switch, stop and reassess.</p>
-            </div>
-            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
-              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">핵심 원칙</p>
-              <p class="mt-2 text-2xl font-semibold tracking-tight">조절</p>
-              <p class="mt-1 text-sm leading-6 text-slate-600">제거가 아니라 목적과 난이도에 맞춘 조절을 다룬다.</p>
-            </div>
           </div>
         </div>
 
-        <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">문서 맵</p>
-            <div class="mt-4 grid gap-2 text-sm text-slate-600">
-              <a href="#start" class="rounded-xl px-3 py-2 transition hover:bg-slate-50 hover:text-slate-900">시작 순서</a>
-              <a href="#rules" class="rounded-xl px-3 py-2 transition hover:bg-slate-50 hover:text-slate-900">판정 기준</a>
-              <a href="#cards" class="rounded-xl px-3 py-2 transition hover:bg-slate-50 hover:text-slate-900">훈련 카드</a>
-              <a href="#genres" class="rounded-xl px-3 py-2 transition hover:bg-slate-50 hover:text-slate-900">장르 전이</a>
-              <a href="#docs" class="rounded-xl px-3 py-2 transition hover:bg-slate-50 hover:text-slate-900">문서 구성</a>
-              <a href="#safety" class="rounded-xl px-3 py-2 transition hover:bg-slate-50 hover:text-slate-900">안전 기준</a>
+        <aside id="session" class="rounded-lg border border-ink-200 bg-white p-5 shadow-soft sm:p-6">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent-700">Today Session</p>
+          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">10분 실행표</h2>
+          <div class="mt-5 space-y-3">
+            <div class="flex gap-3 rounded-lg border border-ink-200 bg-ink-50 p-4">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-semibold text-ink-900">1</span>
+              <div><p class="text-sm font-semibold text-ink-950">질문 하나 정하기</p><p class="mt-1 text-sm leading-6 text-ink-600">이 글에서 무엇을 알아야 하나?</p></div>
             </div>
-          </div>
-
-          <div class="rounded-3xl border border-amber-200 bg-amber-50 p-5 shadow-soft">
-            <p class="text-sm font-semibold text-amber-900">공유 전 점검</p>
-            <ul class="mt-4 space-y-2 text-sm leading-6 text-amber-900/90">
-              <li>• 링크가 맞는지 확인한다.</li>
-              <li>• 억제 실험이 기본 훈련처럼 보이지 않는지 본다.</li>
-              <li>• 눈 통증, 두통, 복시, 줄 놓침이 중단 신호로 적혀 있는지 확인한다.</li>
-            </ul>
-            <a href="release-checklist.html" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-amber-900 underline decoration-amber-300 underline-offset-4 transition hover:decoration-amber-500">
-              release-checklist.html 열기
-            </a>
+            <div class="flex gap-3 rounded-lg border border-ink-200 bg-ink-50 p-4">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-semibold text-ink-900">2</span>
+              <div><p class="text-sm font-semibold text-ink-950">쉬운 글 읽기</p><p class="mt-1 text-sm leading-6 text-ink-600">첫 주에는 억제 실험 없이 평소처럼 읽는다.</p></div>
+            </div>
+            <div class="flex gap-3 rounded-lg border border-ink-200 bg-ink-50 p-4">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-semibold text-ink-900">3</span>
+              <div><p class="text-sm font-semibold text-ink-950">한 문장으로 답하기</p><p class="mt-1 text-sm leading-6 text-ink-600">요약 품질이 떨어지면 속도 실험은 실패다.</p></div>
+            </div>
+            <div class="flex gap-3 rounded-lg border border-ink-200 bg-ink-50 p-4">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-semibold text-ink-900">4</span>
+              <div><p class="text-sm font-semibold text-ink-950">기록하고 판정하기</p><p class="mt-1 text-sm leading-6 text-ink-600">이해도, 피로, 불안, 재독을 같이 적는다.</p></div>
+            </div>
           </div>
         </aside>
       </section>
 
-      <section id="overview" class="mt-14 scroll-mt-24">
-        <div class="mb-5">
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Overview</p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-950">무엇을 먼저 하고, 어디서 판정하는가</h2>
+      <section id="flow" class="mt-6 scroll-mt-24 rounded-lg border border-ink-200 bg-white p-5 shadow-soft sm:p-6">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div><p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent-700">Main Flow</p><h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">가이드에서 평가까지 한 방향으로</h2></div>
+          <p class="max-w-xl text-sm leading-6 text-ink-500">모바일에서는 문서 목록을 탐색하지 말고, 아래 순서대로만 이동한다.</p>
         </div>
-
-        <div class="grid gap-4 lg:grid-cols-3">
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">1. Guide</p>
-            <p class="mt-3 text-sm leading-6 text-slate-600">처음 7일은 가이드로 시작한다. 목표는 억제를 먼저 배우는 게 아니라 기준선을 잡는 것이다.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">2. Measure</p>
-            <p class="mt-3 text-sm leading-6 text-slate-600">assessment.html에서 속도, 이해도, 요약, 피로, 불안, 재독을 함께 본다. 점수는 1회값보다 반복을 우선한다.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">3. Choose a card</p>
-            <p class="mt-3 text-sm leading-6 text-slate-600">interventions.html에서 카드 1개만 고른다. 효과를 확인하려는 항목은 이해도와 비용 변화이지, 속발음 자체가 아니다.</p>
-          </article>
-        </div>
-
-        <div class="mt-4 grid gap-4 lg:grid-cols-[1fr_0.95fr]">
-          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">What this page is for</p>
-            <ul class="mt-3 space-y-2 text-sm leading-6 text-slate-600">
-              <li>• 읽기 목적에 맞게 속도와 이해를 같이 본다.</li>
-              <li>• 같은 사람 안에서의 변화만 기록한다.</li>
-              <li>• 쉬운 글, 장르 전이, 안전 기준을 먼저 확인한다.</li>
-            </ul>
-          </div>
-          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">What this page is not for</p>
-            <ul class="mt-3 space-y-2 text-sm leading-6 text-slate-600">
-              <li>• 진단 이름 붙이기</li>
-              <li>• 속발음 제거를 강제하기</li>
-              <li>• 어려운 글에서 억제 실험을 바로 시작하기</li>
-            </ul>
-          </div>
+        <div class="mt-5 grid gap-3 md:grid-cols-4">
+          <a href="guide.html" class="group rounded-lg border border-ink-200 bg-ink-50 p-4 transition hover:border-accent-300 hover:bg-accent-50"><p class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-500">Step 1</p><h3 class="mt-2 text-base font-semibold text-ink-950 group-hover:text-accent-800">7일 원칙</h3><p class="mt-2 text-sm leading-6 text-ink-600">억제하지 않고 기준선을 잡는다.</p></a>
+          <a href="training-materials.html" class="group rounded-lg border border-ink-200 bg-ink-50 p-4 transition hover:border-accent-300 hover:bg-accent-50"><p class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-500">Step 2</p><h3 class="mt-2 text-base font-semibold text-ink-950 group-hover:text-accent-800">훈련 자료</h3><p class="mt-2 text-sm leading-6 text-ink-600">자료를 읽고 답한 뒤 기록한다.</p></a>
+          <a href="assessment.html" class="group rounded-lg border border-ink-200 bg-ink-50 p-4 transition hover:border-accent-300 hover:bg-accent-50"><p class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-500">Step 3</p><h3 class="mt-2 text-base font-semibold text-ink-950 group-hover:text-accent-800">평가</h3><p class="mt-2 text-sm leading-6 text-ink-600">속도보다 이해도와 비용을 먼저 본다.</p></a>
+          <a href="first-week-flow.html" class="group rounded-lg border border-ink-200 bg-ink-50 p-4 transition hover:border-accent-300 hover:bg-accent-50"><p class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-500">Step 4</p><h3 class="mt-2 text-base font-semibold text-ink-950 group-hover:text-accent-800">첫 주 흐름</h3><p class="mt-2 text-sm leading-6 text-ink-600">다음 날 무엇을 할지 결정한다.</p></a>
         </div>
       </section>
 
-      <section id="images" class="mt-14 scroll-mt-24">
-        <div class="mb-5">
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Stage Images</p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-950">단계별 이미지</h2>
-          <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500">각 단계의 역할을 한눈에 보여주는 배너형 이미지다. 문서형 페이지 위에 두면 빠르게 상황을 파악할 수 있다.</p>
+      <section id="next" class="mt-6 scroll-mt-24 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
+        <div class="rounded-lg border border-ink-200 bg-white p-5 shadow-soft sm:p-6">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent-700">Decision</p>
+          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">훈련 후 바로 판정</h2>
+          <p class="mt-3 text-sm leading-6 text-ink-600">세션 뒤에는 아래 셋 중 하나만 고른다. 애매하면 속도보다 이해도와 피로를 우선한다.</p>
         </div>
-
-        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
-            <img src="assets/step-start.png" alt="Start baseline reading illustration" class="h-64 w-full object-cover" />
-            <figcaption class="border-t border-slate-200 px-5 py-4">
-              <p class="text-sm font-semibold text-slate-900">Start</p>
-              <p class="mt-1 text-sm text-slate-600">기준선 읽기와 첫 세션.</p>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
-            <img src="assets/step-assessment.png" alt="Assessment scoring illustration" class="h-64 w-full object-cover" />
-            <figcaption class="border-t border-slate-200 px-5 py-4">
-              <p class="text-sm font-semibold text-slate-900">Assessment</p>
-              <p class="mt-1 text-sm text-slate-600">비교와 판정.</p>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
-            <img src="assets/step-cards.png" alt="Strategy card selection illustration" class="h-64 w-full object-cover" />
-            <figcaption class="border-t border-slate-200 px-5 py-4">
-              <p class="text-sm font-semibold text-slate-900">Cards</p>
-              <p class="mt-1 text-sm text-slate-600">훈련 카드 선택.</p>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
-            <img src="assets/step-transfer.png" alt="Transfer across genres illustration" class="h-64 w-full object-cover" />
-            <figcaption class="border-t border-slate-200 px-5 py-4">
-              <p class="text-sm font-semibold text-slate-900">Transfer</p>
-              <p class="mt-1 text-sm text-slate-600">장르 전이 확인.</p>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft md:col-span-2 xl:col-span-1">
-            <img src="assets/step-safety.png" alt="Safety stop and caution illustration" class="h-64 w-full object-cover" />
-            <figcaption class="border-t border-slate-200 px-5 py-4">
-              <p class="text-sm font-semibold text-slate-900">Safety</p>
-              <p class="mt-1 text-sm text-slate-600">중단 신호와 안전 기준.</p>
-            </figcaption>
-          </figure>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-lg border border-emerald-200 bg-emerald-50 p-4"><p class="text-sm font-semibold text-emerald-950">continue</p><p class="mt-2 text-sm leading-6 text-emerald-900/80">이해도와 요약이 유지되고 비용이 오르지 않았다.</p></div>
+          <div class="rounded-lg border border-sky-200 bg-sky-50 p-4"><p class="text-sm font-semibold text-sky-950">switch</p><p class="mt-2 text-sm leading-6 text-sky-900/80">이해는 유지되지만 카드나 글 난이도가 맞지 않는다.</p></div>
+          <div class="rounded-lg border border-amber-200 bg-amber-50 p-4"><p class="text-sm font-semibold text-amber-950">stop</p><p class="mt-2 text-sm leading-6 text-amber-900/80">이해도 하락, 피로/불안 상승, 눈 증상이 있다.</p></div>
         </div>
       </section>
 
-      <section id="start" class="mt-14 scroll-mt-24">
-        <div class="mb-5 flex items-end justify-between gap-4">
-          <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Start</p>
-            <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-950">첫 화면에서 바로 실행되는 순서</h2>
-          </div>
-          <p class="max-w-xl text-sm leading-6 text-slate-500">
-            이 페이지는 설명보다 실행 순서를 먼저 보여준다. 사용자는 한 번에 한 단계씩만 따라가면 된다.
-          </p>
+      <section id="tools" class="mt-6 scroll-mt-24">
+        <div class="mb-3 flex items-end justify-between gap-3">
+          <div><p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent-700">Tools</p><h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">훈련 중 자주 여는 것</h2></div>
+          <a href="app.html" class="hidden rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-950 sm:inline-flex">앱 화면</a>
         </div>
-
-        <div class="grid gap-4 lg:grid-cols-4">
-          <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
-            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent-50 text-sm font-semibold text-accent-700">1</div>
-            <h3 class="mt-4 text-base font-semibold">기준선 측정</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">평소처럼 읽고, 속도·이해도·요약·피로·재독을 함께 적는다.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
-            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent-50 text-sm font-semibold text-accent-700">2</div>
-            <h3 class="mt-4 text-base font-semibold">쉬운 글 우선</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">첫 주에는 속발음 억제 실험을 하지 않고, 쉬운 글부터 관찰한다.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
-            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent-50 text-sm font-semibold text-accent-700">3</div>
-            <h3 class="mt-4 text-base font-semibold">판정 적용</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">stable, worse, continue, switch, stop and reassess를 바로 적용한다.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
-            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent-50 text-sm font-semibold text-accent-700">4</div>
-            <h3 class="mt-4 text-base font-semibold">전이 확인</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">email, instruction, table, technical text로 옮겨서 다시 본다.</p>
-          </article>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="training-materials.html" class="rounded-lg border border-ink-200 bg-white p-4 shadow-soft transition hover:border-accent-300"><p class="text-sm font-semibold text-ink-950">훈련 자료</p><p class="mt-2 text-sm leading-6 text-ink-600">읽고 답하는 훈련 세트.</p></a>
+          <a href="worksheet-pack.html" class="rounded-lg border border-ink-200 bg-white p-4 shadow-soft transition hover:border-accent-300"><p class="text-sm font-semibold text-ink-950">워크시트</p><p class="mt-2 text-sm leading-6 text-ink-600">출력하거나 종이에 기록할 때.</p></a>
+          <a href="interventions.html" class="rounded-lg border border-ink-200 bg-white p-4 shadow-soft transition hover:border-accent-300"><p class="text-sm font-semibold text-ink-950">훈련 카드</p><p class="mt-2 text-sm leading-6 text-ink-600">자료 훈련 뒤 카드 선택.</p></a>
+          <a href="genre-practice.html" class="rounded-lg border border-ink-200 bg-white p-4 shadow-soft transition hover:border-accent-300"><p class="text-sm font-semibold text-ink-950">장르 전이</p><p class="mt-2 text-sm leading-6 text-ink-600">이메일, 지시문, 표, 기술문.</p></a>
         </div>
       </section>
 
-      <section id="rules" class="mt-14 scroll-mt-24">
-        <div class="mb-5">
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Decision Rules</p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-950">판정은 단순하고 보수적으로</h2>
-        </div>
-
-        <div class="grid gap-4 lg:grid-cols-3">
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">stable</p>
-            <p class="mt-3 text-sm leading-6 text-slate-600">이해도와 요약 품질이 유지되고, 피로·불안·자기감시가 1점 이상 오르지 않은 상태.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">worse</p>
-            <p class="mt-3 text-sm leading-6 text-slate-600">이해도나 요약 품질이 1점 이상 떨어지거나, 피로·불안·자기감시가 1점 이상 오른 상태.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">stop and reassess</p>
-            <p class="mt-3 text-sm leading-6 text-slate-600">눈 통증, 두통, 복시, 줄 놓침, 수면/집중 악화, 평가 불안이 나빠지는 경우.</p>
-          </article>
-        </div>
-
-        <div class="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
-          <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead class="bg-slate-50 text-slate-600">
-              <tr>
-                <th class="px-5 py-4 font-semibold">판정</th>
-                <th class="px-5 py-4 font-semibold">의미</th>
-                <th class="px-5 py-4 font-semibold">다음 행동</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 text-slate-700">
-              <tr>
-                <td class="px-5 py-4 font-semibold">continue</td>
-                <td class="px-5 py-4">유지되고 비용이 크지 않음</td>
-                <td class="px-5 py-4">같은 카드나 같은 평가를 한 번 더 반복</td>
-              </tr>
-              <tr>
-                <td class="px-5 py-4 font-semibold">switch</td>
-                <td class="px-5 py-4">이해는 유지되지만 카드가 안 맞음</td>
-                <td class="px-5 py-4">다른 시작 패턴 카드로 교체</td>
-              </tr>
-              <tr>
-                <td class="px-5 py-4 font-semibold">stop and reassess</td>
-                <td class="px-5 py-4">이해도 하락, 눈 증상, 피로/불안 악화</td>
-                <td class="px-5 py-4">훈련 중단, 환경 점검, 필요 시 전문가 평가</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="cards" class="mt-14 scroll-mt-24">
-        <div class="mb-5">
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Interventions</p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-950">실전에서 쓰는 훈련 카드</h2>
-        </div>
-
-        <div class="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <h3 class="text-base font-semibold">Purpose Question</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">읽기 전에 무엇을 찾는지 먼저 정한다. 정독과 정보 찾기를 분리한다.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <h3 class="text-base font-semibold">Mode Switching</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">scan, skim, read, study를 목적별로 고르고 같은 기준으로 평가한다.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <h3 class="text-base font-semibold">Meaning-Unit Chunking</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">단어보다 의미 덩어리로 묶어 문장 관계를 먼저 잡는다.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <h3 class="text-base font-semibold">Paragraph Keyword Recall</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">읽고 나서 핵심어와 관계를 회수해 문단 요지를 남긴다.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <h3 class="text-base font-semibold">Reread Gate</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">모든 되돌아읽기를 막지 않고, 허용 조건을 먼저 정한다.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <h3 class="text-base font-semibold">Gentle Pacing</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">속도보다 시선 정체와 불필요한 재독을 줄이는 주의 보조 도구다.</p>
-          </article>
-        </div>
-
-        <div class="mt-4 rounded-3xl border border-amber-200 bg-amber-50 p-5">
-          <p class="text-sm font-semibold text-amber-900">제한적 실험</p>
-          <p class="mt-2 text-sm leading-6 text-amber-900/90">
-            Suppression Cost Check는 기본 훈련이 아니라 안전성 확인용이다. 쉬운 글, 낮은 빈도, 중단 기준이 명확할 때만 사용한다.
-          </p>
-        </div>
-      </section>
-
-      <section id="genres" class="mt-14 scroll-mt-24">
-        <div class="mb-5">
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Transfer</p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-950">장르 전이는 따로 본다</h2>
-        </div>
-
-        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <h3 class="text-base font-semibold">Email</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">회의 시간, 장소, 요청 사항 같은 핵심 정보 회수.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <h3 class="text-base font-semibold">Instructions</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">첫 단계와 예외 조건을 놓치지 않는지 확인.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <h3 class="text-base font-semibold">Table-heavy text</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">일정, 순서, 조건, 우선순위의 정확한 추출.</p>
-          </article>
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <h3 class="text-base font-semibold">Technical text</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">정의와 조건, 예외를 분리해서 읽는지 확인.</p>
-          </article>
-        </div>
-
-        <div class="mt-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
-          <p class="text-sm font-semibold text-slate-900">전이 규칙</p>
-          <ul class="mt-3 grid gap-2 text-sm leading-6 text-slate-600 md:grid-cols-2">
-            <li>• 같은 장르에서만 전후 비교한다.</li>
-            <li>• 고정 질문을 외워 맞히는 것은 전이로 보지 않는다.</li>
-            <li>• 반복 세션은 같은 장르의 새 글로 비교한다.</li>
-            <li>• 각 장르는 핵심 정보 2개 이상 정확 회수를 최소 성공으로 본다.</li>
+      <section id="safety" class="mt-6 scroll-mt-24 grid gap-4 lg:grid-cols-[1fr_0.9fr]">
+        <div class="rounded-lg border border-ink-200 bg-white p-5 shadow-soft sm:p-6">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent-700">Safety</p>
+          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">첫 주에는 억제 실험을 하지 않는다</h2>
+          <ul class="mt-4 space-y-2 text-sm leading-6 text-ink-600">
+            <li>속발음은 제거 대상이 아니라 조절 대상이다.</li>
+            <li>어려운 글, 시험 지문, 법률/의료/계약 문서에는 속도 실험을 시작 전략으로 쓰지 않는다.</li>
+            <li>숫자 세기, 혀 고정, 강한 음악, 반복 발성으로 막는 방식은 권하지 않는다.</li>
+            <li>이해도, 요약 품질, 피로, 불안, 자기감시가 나빠지면 중단한다.</li>
           </ul>
         </div>
-      </section>
-
-      <section id="docs" class="mt-14 scroll-mt-24">
-        <div class="mb-5">
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Documents</p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-950">파일 구성과 역할</h2>
-        </div>
-
-        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <a href="README.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">README.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">진입점. 사용 순서와 현재 상태를 보여준다.</p>
-          </a>
-          <a href="guide.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">guide.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">7일 시작 가이드. 처음 보는 사람이 바로 따라가는 문서.</p>
-          </a>
-          <a href="basic-training.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">basic-training.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">가장 기본 훈련. 목적 질문으로 시작한다.</p>
-          </a>
-          <a href="assessment.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">assessment.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">기준선 평가와 세션 판정. 시작 패턴과 주간 추적을 담는다.</p>
-          </a>
-          <a href="sample-materials.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">sample-materials.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">쉬운 글 A/B와 어려운 논증문, 문항, 정답 기준.</p>
-          </a>
-          <a href="worksheet-pack.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">worksheet-pack.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">인쇄용 팩. 종이 기반 평가와 기록에 맞춘 버전.</p>
-          </a>
-          <a href="first-week-flow.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">first-week-flow.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">첫 7일 흐름. 무엇을 하고 무엇을 멈출지 한 장으로 정리.</p>
-          </a>
-          <a href="genre-practice.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">genre-practice.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">email, instruction, table, technical 연습 세트.</p>
-          </a>
-          <a href="interventions.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">interventions.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">목적 질문, 모드 전환, chunking, 재독 게이트, 억제 실험.</p>
-          </a>
-          <a href="evidence.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">evidence.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">근거 요약과 검증 필요 주장. 해석 규칙이 붙어 있다.</p>
-          </a>
-          <a href="release-checklist.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">release-checklist.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">외부 공유 전 마지막 점검 항목.</p>
-          </a>
-          <a href="plan.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">plan.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">마일스톤과 다음 작업. 프로젝트 진행 기준을 남긴다.</p>
-          </a>
-          <a href="note.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">note.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">연구 메모리와 결정 로그. 과거 초안 기록을 보관한다.</p>
-          </a>
-          <a href="agents.html" class="group rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-accent-200">
-            <p class="text-sm font-semibold text-slate-900 group-hover:text-accent-700">agents.html</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">장기 작업과 subagent 운영 방식.</p>
-          </a>
+        <div class="rounded-lg border border-amber-200 bg-amber-50 p-5 shadow-soft sm:p-6">
+          <p class="text-sm font-semibold text-amber-950">즉시 중단 신호</p>
+          <ul class="mt-4 space-y-2 text-sm leading-6 text-amber-900/90">
+            <li>눈 통증 또는 복시</li>
+            <li>반복되는 두통</li>
+            <li>줄 놓침이 계속됨</li>
+            <li>수면이나 집중 악화</li>
+            <li>읽는 동안 자기감시가 커짐</li>
+          </ul>
+          <a href="release-checklist.html" class="mt-4 inline-flex text-sm font-semibold text-amber-950 underline decoration-amber-300 underline-offset-4 transition hover:decoration-amber-600">공유 전 점검 보기</a>
         </div>
       </section>
 
-      <section id="content" class="mt-14 scroll-mt-24">
-        <div class="mb-5">
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Actual Content</p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-950">웹에서 바로 읽는 실제 본문</h2>
+      <section id="docs" class="mt-6 scroll-mt-24 rounded-lg border border-ink-200 bg-white p-5 shadow-soft sm:p-6">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div><p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent-700">Documents</p><h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">전체 문서</h2></div>
+          <a href="library.html" class="rounded-lg bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink-800">라이브러리 열기</a>
         </div>
-
-        <div class="grid gap-4 lg:grid-cols-2">
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">guide.html</p>
-            <div class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
-              <p>속발음은 글을 읽을 때 단어를 마음속 목소리로 따라 읽는 현상이다. 이것은 무조건 나쁜 습관이 아니다. 어려운 글, 외국어, 시험 개념, 정확한 문구를 기억해야 하는 글에서는 이해와 기억을 도울 수 있다.</p>
-              <p>이 가이드의 목표는 속발음을 없애는 것이 아니라, 읽기 목적에 맞게 내적 발화, 속도, 재독, 이해도를 조절하는 것이다.</p>
-              <p>첫 7일에는 속발음 억제 실험을 하지 않는다. 매번 이해도, 요약 품질, 피로, 불안, 재독을 함께 본다.</p>
-            </div>
-            <a href="guide.html" class="mt-4 inline-flex text-sm font-semibold text-accent-700 underline decoration-accent-200 underline-offset-4 hover:decoration-accent-500">guide.html 전체 보기</a>
-          </article>
-
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">assessment.html</p>
-            <div class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
-              <p>이 평가는 진단 도구가 아니다. 속발음, 독해 속도, 이해도, 피로, 재독 패턴을 함께 관찰하기 위한 출발점이다.</p>
-              <p>쉬운 설명문, 어려운 논증문, 선택적 업무/학습 글을 구분해 보고, 같은 사람 안에서의 변화만 비교한다.</p>
-              <p>판정은 `continue`, `switch`, `stop and reassess` 세 가지를 기본으로 쓴다.</p>
-            </div>
-            <a href="assessment.html" class="mt-4 inline-flex text-sm font-semibold text-accent-700 underline decoration-accent-200 underline-offset-4 hover:decoration-accent-500">assessment.html 전체 보기</a>
-          </article>
-
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">first-week-flow.html</p>
-            <div class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
-              <p>첫 7일 동안 무엇을 할지 한 장으로 정리한 흐름이다. 목표는 속발음을 없애는 것이 아니라, 읽기 목적에 맞게 이해도와 비용을 먼저 맞추는 것이다.</p>
-              <p>Day 1은 기준선 평가, Day 6은 쉬운 글 2개를 각각 `skim`과 `read`로 비교한다.</p>
-              <p>눈 통증, 두통, 복시, 줄 놓침이 나오면 점수와 상관없이 `stop and reassess`다.</p>
-            </div>
-            <a href="first-week-flow.html" class="mt-4 inline-flex text-sm font-semibold text-accent-700 underline decoration-accent-200 underline-offset-4 hover:decoration-accent-500">first-week-flow.html 전체 보기</a>
-          </article>
-
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <p class="text-sm font-semibold text-slate-900">genre-practice.html</p>
-            <div class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
-              <p>이 문서는 실전 전이를 확인하기 위한 짧은 장르별 연습 세트다. 비교는 같은 사람 안에서, 같은 장르끼리만 한다.</p>
-              <p>이메일은 이메일끼리, 지시문은 지시문끼리 비교한다. 반복 세션에서는 같은 장르의 새 글을 써서 비교한다.</p>
-              <p>각 장르는 핵심 정보 2개 이상을 정확히 회수하면 최소 성공으로 본다.</p>
-            </div>
-            <a href="genre-practice.html" class="mt-4 inline-flex text-sm font-semibold text-accent-700 underline decoration-accent-200 underline-offset-4 hover:decoration-accent-500">genre-practice.html 전체 보기</a>
-          </article>
-
-          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft lg:col-span-2">
-            <p class="text-sm font-semibold text-slate-900">evidence.html</p>
-            <div class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
-              <p>현재 근거가 지지하는 방향은 "속발음 제거"가 아니라 "읽기 목적과 텍스트 난이도에 맞춘 내적 발화 조절"이다.</p>
-              <p>속독 훈련이나 RSVP 앱처럼 읽기 속도를 크게 올리면서 이해도를 그대로 유지한다는 주장은 강한 근거가 부족하다.</p>
-              <p>이 문서는 권고문이 아니라 가설 정리로 읽어야 하며, Low와 Low-Moderate 항목은 검증 필요 표시로 본다.</p>
-            </div>
-            <a href="evidence.html" class="mt-4 inline-flex text-sm font-semibold text-accent-700 underline decoration-accent-200 underline-offset-4 hover:decoration-accent-500">evidence.html 전체 보기</a>
-          </article>
+        <div class="mt-5 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          <a href="README.html" class="rounded-lg border border-ink-200 px-3 py-3 font-medium text-ink-700 transition hover:border-accent-300 hover:text-accent-800">README.html</a>
+          <a href="guide.html" class="rounded-lg border border-ink-200 px-3 py-3 font-medium text-ink-700 transition hover:border-accent-300 hover:text-accent-800">guide.html</a>
+          <a href="training-materials.html" class="rounded-lg border border-ink-200 px-3 py-3 font-medium text-ink-700 transition hover:border-accent-300 hover:text-accent-800">training-materials.html</a>
+          <a href="assessment.html" class="rounded-lg border border-ink-200 px-3 py-3 font-medium text-ink-700 transition hover:border-accent-300 hover:text-accent-800">assessment.html</a>
+          <a href="sample-materials.html" class="rounded-lg border border-ink-200 px-3 py-3 font-medium text-ink-700 transition hover:border-accent-300 hover:text-accent-800">sample-materials.html</a>
+          <a href="worksheet-pack.html" class="rounded-lg border border-ink-200 px-3 py-3 font-medium text-ink-700 transition hover:border-accent-300 hover:text-accent-800">worksheet-pack.html</a>
+          <a href="first-week-flow.html" class="rounded-lg border border-ink-200 px-3 py-3 font-medium text-ink-700 transition hover:border-accent-300 hover:text-accent-800">first-week-flow.html</a>
+          <a href="genre-practice.html" class="rounded-lg border border-ink-200 px-3 py-3 font-medium text-ink-700 transition hover:border-accent-300 hover:text-accent-800">genre-practice.html</a>
+          <a href="interventions.html" class="rounded-lg border border-ink-200 px-3 py-3 font-medium text-ink-700 transition hover:border-accent-300 hover:text-accent-800">interventions.html</a>
+          <a href="evidence.html" class="rounded-lg border border-ink-200 px-3 py-3 font-medium text-ink-700 transition hover:border-accent-300 hover:text-accent-800">evidence.html</a>
+          <a href="app.html" class="rounded-lg border border-ink-200 px-3 py-3 font-medium text-ink-700 transition hover:border-accent-300 hover:text-accent-800">app.html</a>
+          <a href="library.html" class="rounded-lg border border-ink-200 px-3 py-3 font-medium text-ink-700 transition hover:border-accent-300 hover:text-accent-800">library.html</a>
         </div>
       </section>
 
-      <section id="safety" class="mt-14 scroll-mt-24">
-        <div class="mb-5">
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Safety</p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-950">안전 기준과 중단 신호</h2>
-        </div>
-
-        <div class="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <ul class="space-y-3 text-sm leading-6 text-slate-600">
-              <li>• 속발음은 제거 대상이 아니라 조절 대상이다.</li>
-              <li>• 어려운 글, 시험 지문, 법률/의료/계약 문서에는 속도 실험을 시작 전략으로 쓰지 않는다.</li>
-              <li>• 첫 7일에는 억제 실험을 하지 않는다.</li>
-              <li>• 숫자 세기, 혀 고정, 강한 음악, 반복 발성은 권하지 않는다.</li>
-              <li>• 이해도, 요약 품질, 피로, 불안, 자기감시가 나빠지면 중단한다.</li>
-            </ul>
-          </div>
-          <div class="rounded-3xl border border-amber-200 bg-amber-50 p-6 shadow-soft">
-            <p class="text-sm font-semibold text-amber-900">즉시 중단</p>
-            <ul class="mt-3 space-y-2 text-sm leading-6 text-amber-900/90">
-              <li>• 눈 통증</li>
-              <li>• 복시</li>
-              <li>• 반복되는 두통</li>
-              <li>• 줄 놓침이 계속됨</li>
-              <li>• 수면/집중 악화</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <footer class="mt-16 border-t border-slate-200 py-8 text-sm text-slate-500">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p>속발음 독해 툴킷 · Tailwind CSS static page</p>
-          <div class="flex flex-wrap gap-3">
-            <a href="release-checklist.html" class="transition hover:text-slate-900">release checklist</a>
-            <a href="README.html" class="transition hover:text-slate-900">README</a>
-            <a href="#top" class="transition hover:text-slate-900">top</a>
-          </div>
+      <footer class="mt-8 border-t border-ink-200 py-8 text-sm text-ink-500">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p>속발음 독해 훈련 홈</p>
+          <div class="flex flex-wrap gap-3"><a href="release-checklist.html" class="transition hover:text-ink-950">release checklist</a><a href="#top" class="transition hover:text-ink-950">top</a></div>
         </div>
       </footer>
     </main>
+
+    <nav class="fixed inset-x-0 bottom-0 z-50 border-t border-ink-200 bg-white/95 px-3 py-2 shadow-[0_-12px_30px_-24px_rgba(15,23,42,0.6)] backdrop-blur md:hidden">
+      <div class="mx-auto grid max-w-md grid-cols-4 gap-2 text-center text-xs font-semibold">
+        <a href="guide.html" class="rounded-lg px-2 py-2 text-ink-700">가이드</a>
+        <a href="training-materials.html" class="rounded-lg bg-accent-50 px-2 py-2 text-accent-800">훈련</a>
+        <a href="assessment.html" class="rounded-lg px-2 py-2 text-ink-700">평가</a>
+        <a href="#safety" class="rounded-lg px-2 py-2 text-ink-700">안전</a>
+      </div>
+    </nav>
   </div>
 </body>
 </html>

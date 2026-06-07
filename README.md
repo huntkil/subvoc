@@ -8,6 +8,7 @@
 
 0. 웹페이지로 볼 때는 `index.html`을 연다.
 0. 앱형 인터랙션이 필요하면 `app.html`을 연다.
+0. 모바일에서 바로 훈련하려면 `training-materials.html`을 연다.
 0. 전체 문서를 웹에서 읽으려면 `library.html`을 연다.
 1. `guide.html`를 먼저 읽는다.
 2. `assessment.html`로 기준선을 기록한다.

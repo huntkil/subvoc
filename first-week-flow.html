@@ -42,6 +42,7 @@
     .prose-lite pre code { background: transparent; padding: 0; color: inherit; }
     .doc-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
   </style>
+  <script src="subvoc-common.js"></script>
 </head>
 <body class="bg-ink-50 text-ink-900 antialiased">
   <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur">
@@ -86,8 +87,72 @@
   </main>
   <script>
     marked.setOptions({ breaks: false, gfm: true });
+    const STORAGE_KEY = "subvoc-first-week-flow-state-v1";
     const source = "# First Week Flow\n\n이 문서는 첫 7일 동안 무엇을 할지 한 장으로 정리한 흐름이다. 목표는 속발음을 없애는 것이 아니라, 읽기 목적에 맞게 이해도와 비용을 먼저 맞추는 것이다.\n\n## Start\n\n1. `assessment.html`로 기준선을 잰다.\n2. 쉬운 글 1개와 어려운 글 1개를 평소처럼 읽는다.\n3. `sample-materials.html` 또는 `worksheet-pack.html`를 써도 된다.\n4. 첫 주에는 속발음 억제 실험을 하지 않는다.\n\n## If This, Then That\n\n| 지금 보이는 패턴 | 먼저 할 것 | 피할 것 |\n| --- | --- | --- |\n| 이해는 좋은데 너무 느림 | 목적 질문, 모드 전환 | 억제 훈련, 속도 압박 |\n| 단어는 읽는데 요지가 흐림 | 의미 단위 나누기, 문단 핵심어 회수 | 빠르게 밀어붙이기 |\n| 같은 문장을 반복해서 읽음 | 재독 게이트, 목적 질문 | 속도 압박 |\n| 외국어에서만 심함 | 어휘/구문 분리 | 발음 지원 제거 |\n| 눈 통증, 두통, 복시, 줄 놓침 | 평가 중단, 환경 조정, 전문가 확인 | 훈련 지속 |\n\n## 7 Days\n\n- Day 1: 기준선 평가\n- Day 2: 쉬운 글에 질문 1개를 먼저 둔다\n- Day 3: 쉬운 문단을 의미 단위로 나눈다\n- Day 4: 쉬거나 평소 읽기만 기록한다\n- Day 5: 문단 핵심어 2-3개를 회수한다\n- Day 6: 쉬운 글 2개를 각각 `skim`과 `read`로 비교한다\n- Day 7: Day 1과 같은 방식으로 짧게 다시 평가한다\n\n## Decide What Counts\n\n- `stable`: 이해도와 요약 품질이 유지되고, 피로/불안/자기감시가 1점 이상 오르지 않음\n- `worse`: 이해도나 요약 품질이 1점 이상 떨어지거나, 피로/불안/자기감시가 1점 이상 오름\n- 눈 통증, 두통, 복시, 줄 놓침이 나오면 점수와 상관없이 `stop and reassess`\n\n## End Of Week Decision\n\nUse this simple rule:\n\n- `continue` if comprehension and summary quality held, and fatigue/anxiety did not rise.\n- `switch` if comprehension held but the current card feels like the wrong fit.\n- `stop and reassess` if comprehension dropped, eye pain/headache/blur/line loss appeared, or self-monitoring got worse.\n\nIf you need more detail, open `assessment.html` for scoring and `interventions.html` for the next card.\n";
-    document.getElementById('content').innerHTML = marked.parse(source);
-  </script>
+    const content = document.getElementById("content");
+    const chips = Array.from(document.querySelectorAll(".doc-chip"));
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        // ignore storage failures
+      }
+    }
+
+    function setActiveChip(href) {
+      chips.forEach((chip) => {
+        const active = chip.getAttribute("href") === href;
+        chip.classList.toggle("active", active);
+      });
+    }
+
+    content.innerHTML = marked.parse(source);
+    content.querySelectorAll("h2").forEach((node) => {
+      const text = node.textContent.toLowerCase();
+      if (text.includes("start")) node.id = "start";
+      if (text.includes("if this")) node.id = "if-this-then-that";
+      if (text.includes("7 days")) node.id = "7-days";
+      if (text.includes("decide what counts")) node.id = "decide-what-counts";
+      if (text.includes("end of week decision")) node.id = "end-of-week-decision";
+    });
+
+    const saved = loadState();
+    if (saved && typeof saved.activeHref === "string") {
+      setActiveChip(saved.activeHref);
+    }
+    if (saved && Number.isFinite(saved.scrollY)) {
+      window.scrollTo({ top: saved.scrollY, behavior: "auto" });
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        saveState({
+          activeHref: chip.getAttribute("href"),
+          scrollY: window.scrollY,
+        });
+      });
+    });
+
+    let scrollTimer = null;
+    window.addEventListener("scroll", () => {
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        const active = chips.find((chip) => chip.classList.contains("active")) || chips[0];
+        saveState({
+          activeHref: active ? active.getAttribute("href") : "README.html",
+          scrollY: window.scrollY,
+        });
+      }, 120);
+    });  </script>
 </body>
 </html>

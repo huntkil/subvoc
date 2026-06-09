@@ -42,6 +42,7 @@
     .prose-lite pre code { background: transparent; padding: 0; color: inherit; }
     .doc-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
   </style>
+  <script src="subvoc-common.js"></script>
 </head>
 <body class="bg-ink-50 text-ink-900 antialiased">
   <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur">
@@ -51,7 +52,7 @@
           <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-accent-200 bg-accent-50 text-accent-800 shadow-sm"><span class="text-sm font-bold">W</span></div>
           <div>
             <p class="text-sm font-semibold tracking-tight">Subvocalization Reading Toolkit</p>
-            <p class="text-xs text-ink-500">각 문서를 별도 HTML 페이지로 제공</p>
+          <p class="text-xs text-ink-500">학습자 시작 문서가 먼저 보이는 뷰</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -67,29 +68,117 @@
     <section class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
       <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Document</p>
       <h1 class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">Subvocalization Reading Toolkit</h1>
-      <p class="mt-2 max-w-3xl text-sm leading-6 text-ink-500">속발음과 독해를 함께 다루는 툴킷의 진입점.</p>
-      <div class="mt-4 flex flex-wrap gap-2"><a href="README.html" class="doc-chip doc-chip active rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Reading Toolkit</a>
-        <a href="guide.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 7일 시작 가이드</a>
-        <a href="basic-training.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">기본 훈련</a>
-        <a href="training-materials.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">훈련 자료</a>
-        <a href="assessment.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 기준선 평가 양식</a>
-        <a href="sample-materials.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 샘플 자료</a>
-        <a href="worksheet-pack.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 평가 워크시트 팩</a>
-        <a href="first-week-flow.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">첫 7일 흐름</a>
-        <a href="genre-practice.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">장르 전이 연습</a>
-        <a href="interventions.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 조절 훈련 카드</a>
-        <a href="evidence.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">속발음 독해 연구 근거 요약</a>
-        <a href="release-checklist.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Release Checklist</a>
-        <a href="plan.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Project Plan</a>
-        <a href="agents.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Reading Research Agents</a>
-        <a href="note.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Subvocalization Research Notes</a></div>
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-ink-500">시작 문서부터 바로 연다.</p>
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <span class="rounded-full border border-ink-200 bg-ink-50 px-4 py-2 text-sm font-semibold text-ink-500">Subvocalization Reading Toolkit</span>
+        <a href="basic-training.html" class="doc-chip rounded-full border border-ink-900 bg-ink-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink-800">기본 훈련 열기</a>
+      </div>
+      <p class="mt-2 text-sm text-ink-500">
+        <a href="guide.html" class="doc-chip font-semibold text-ink-700 underline decoration-ink-300 decoration-2 underline-offset-4 transition hover:text-ink-950">시작 가이드</a>
+        를 먼저 읽어도 된다.
+      </p>
+      <details class="mt-4 rounded-2xl border border-ink-200 bg-ink-50 p-4">
+        <summary class="cursor-pointer list-none text-sm font-semibold text-ink-900">추가 학습</summary>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <a href="assessment.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">평가 기록</a>
+          <a href="training-materials.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">훈련 자료</a>
+          <a href="first-week-flow.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">첫 7일 흐름</a>
+          <a href="genre-practice.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">장르 전이 연습</a>
+          <a href="sample-materials.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">샘플 자료</a>
+          <a href="worksheet-pack.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">워크시트 팩</a>
+          <a href="interventions.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">훈련 카드</a>
+          <a href="evidence.html" class="doc-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">근거 요약</a>
+        </div>
+      </details>
+      <details class="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+        <summary class="cursor-pointer list-none text-sm font-semibold text-amber-950">관리 / 실험</summary>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <a href="harness-index.html" class="doc-chip rounded-full border border-amber-200 bg-white px-4 py-2 text-sm font-semibold text-amber-900 transition hover:border-amber-300 hover:text-amber-950">하네스</a>
+          <a href="harness-manifest.json" class="doc-chip rounded-full border border-amber-200 bg-white px-4 py-2 text-sm font-semibold text-amber-900 transition hover:border-amber-300 hover:text-amber-950">매니페스트</a>
+          <a href="harness-checklist.html" class="doc-chip rounded-full border border-amber-200 bg-white px-4 py-2 text-sm font-semibold text-amber-900 transition hover:border-amber-300 hover:text-amber-950">체크리스트</a>
+          <a href="harness-smoke.html" class="doc-chip rounded-full border border-amber-200 bg-white px-4 py-2 text-sm font-semibold text-amber-900 transition hover:border-amber-300 hover:text-amber-950">스모크</a>
+          <a href="harness-status.html" class="doc-chip rounded-full border border-amber-200 bg-white px-4 py-2 text-sm font-semibold text-amber-900 transition hover:border-amber-300 hover:text-amber-950">상태판</a>
+          <a href="release-checklist.html" class="doc-chip rounded-full border border-amber-200 bg-white px-4 py-2 text-sm font-semibold text-amber-900 transition hover:border-amber-300 hover:text-amber-950">공유 점검</a>
+          <a href="plan.html" class="doc-chip rounded-full border border-amber-200 bg-white px-4 py-2 text-sm font-semibold text-amber-900 transition hover:border-amber-300 hover:text-amber-950">플랜</a>
+          <a href="agents.html" class="doc-chip rounded-full border border-amber-200 bg-white px-4 py-2 text-sm font-semibold text-amber-900 transition hover:border-amber-300 hover:text-amber-950">에이전트</a>
+          <a href="note.html" class="doc-chip rounded-full border border-amber-200 bg-white px-4 py-2 text-sm font-semibold text-amber-900 transition hover:border-amber-300 hover:text-amber-950">노트</a>
+        </div>
+      </details>
+      <a id="resumeCard" href="#" class="mt-4 hidden rounded-2xl border border-accent-200 bg-accent-50 px-4 py-4 text-sm font-semibold text-accent-900 transition hover:border-accent-300 hover:bg-accent-100">
+        이어하기
+        <span id="resumeMeta" class="mt-1 block text-xs font-medium text-accent-800/75"></span>
+      </a>
     </section>
     <article id="content" class="prose-lite mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft"></article>
   </main>
   <script>
     marked.setOptions({ breaks: false, gfm: true });
-    const source = "# Subvocalization Reading Toolkit\n\n속발음 때문에 읽기가 느리거나 독해가 부담스러운 사람을 위한 실습형 문서 묶음이다. 목표는 속발음을 없애는 것이 아니라, 이해도를 지키면서 읽기 목적에 맞게 속도, 내적 발화, 재독, 피로를 조절하는 것이다.\n\n이 문서들은 진단 도구가 아니다. 눈 통증, 복시, 반복되는 두통, 오래 지속된 큰 읽기 어려움, 심한 읽기 회피나 불안, 억제 시도 뒤 수면/집중 악화가 있으면 훈련보다 환경 조정과 적절한 전문가 평가를 우선한다.\n\n## 사용 순서\n\n0. 웹페이지로 볼 때는 `index.html`을 연다.\n0. 앱형 인터랙션이 필요하면 `app.html`을 연다.\n0. 모바일에서 바로 훈련하려면 `training-materials.html`을 연다.\n0. 전체 문서를 웹에서 읽으려면 `library.html`을 연다.\n1. `guide.html`를 먼저 읽는다.\n2. `training-materials.html`에서 훈련 자료 한 세트를 실행한다.\n3. `assessment.html`로 훈련 결과를 기록한다.\n4. 추가 기준선 글이 필요하면 `sample-materials.html`를 사용한다.\n5. 출력해서 쓰려면 `worksheet-pack.html`를 사용한다.\n6. 첫 주 흐름이 필요하면 `first-week-flow.html`를 본다.\n7. 실전 장르 전이를 보려면 `genre-practice.html`를 본다.\n8. 평가 결과에 맞춰 `interventions.html`에서 훈련 카드를 1-2개만 고른다.\n9. 주장 근거나 한계를 확인하려면 `evidence.html`를 본다.\n\n## 파일 안내\n\n| 파일 | 용도 |\n| --- | --- |\n| `guide.html` | 처음 시작하는 사용자를 위한 7일 실행 가이드 |\n| `basic-training.html` | 읽기 전에 목적 질문을 세우는 가장 기본 훈련 |\n| `training-materials.html` | 모바일에서 바로 읽고 답하는 훈련 자료 |\n| `assessment.html` | 기준선 평가, 20분 비교 평가, 주간 기록 양식 |\n| `sample-materials.html` | 쉬운 설명문 A/B, 어려운 논증문, 문항, 정답 기준 |\n| `worksheet-pack.html` | 인쇄용 기록지, 글, 문항, 채점 기준 |\n| `first-week-flow.html` | 첫 7일을 한 장으로 따라가는 흐름 |\n| `genre-practice.html` | 이메일, 지시문, 표, 기술문 연습 세트 |\n| `interventions.html` | 목적 질문, 모드 전환, 의미 단위 읽기, 재독 게이트 등 훈련 카드 |\n| `evidence.html` | 속발음, 속독, 억제 실험, 한국어 속도 지표에 대한 근거 요약 |\n| `agents.html` | 장기 작업과 subagent 운영 방식 |\n| `plan.html` | 현재 마일스톤과 다음 작업 |\n| `release-checklist.html` | 외부 공유 전 마지막 점검 항목 |\n| `index.html` | Tailwind CSS 웹페이지 진입점 |\n| `app.html` | Tailwind CSS 앱형 인터랙티브 버전 |\n| `library.html` | 전체 문서를 웹에서 읽는 라이브러리 |\n| `note.html` | 연구 메모리, 결정 로그, 과거 초안 기록 |\n\n## 빠른 시작\n\n첫날에는 고치려 하지 말고 현재 상태만 잰다.\n\n- 쉬운 글 1개와 어려운 글 1개를 평소처럼 읽는다.\n- 읽은 시간, 이해도, 요약 품질, 피로, 불안, 재독 횟수, 속발음 강도를 기록한다.\n- 속도를 올리거나 속발음을 억제하지 않는다.\n- 결과 해석은 `assessment.html`의 \"시작 패턴 해석\"을 따른다.\n\n## 핵심 안전 기준\n\n- 속도만 빨라지고 이해가 떨어지면 개선이 아니다.\n- 어려운 글, 외국어 글, 시험 지문, 법률/의료/계약 문서에는 속도 실험을 시작 전략으로 적용하지 않는다.\n- 첫 7일에는 속발음 억제 실험을 하지 않는다.\n- 숫자 세기, 혀 고정, 반복 발성, 강한 음악으로 속발음을 막는 방식은 권하지 않는다.\n- 이해도, 요약 품질, 피로, 불안, 자기감시가 나빠지면 중단한다.\n\n## 현재 상태\n\n- M1 Problem Definition: draft complete\n- M2 Evidence Review: draft complete\n- M3 Assessment Design: draft complete\n- M4 Intervention Library: draft complete\n- M5 Practical Guide: draft complete\n- M6 Document Cleanup: complete\n- M7 Intervention Card Pack: complete\n- M8 Sample Materials: complete\n- M9 Review And Risk Audit: second pass complete\n- M10 Packaging And Handoff: complete\n- M11 Printable Worksheet Pack: complete\n- M12 First Week Flow: complete\n- M13 Genre Practice: complete\n\n## Handoff\n\nCurrent user-facing files are `README.html`, `guide.html`, `basic-training.html`, `training-materials.html`, `assessment.html`, `sample-materials.html`, `worksheet-pack.html`, `first-week-flow.html`, `genre-practice.html`, `interventions.html`, `evidence.html`, `index.html`, `app.html`, and `library.html`.\n\nCurrent safety baseline:\n\n- Treat subvocalization as often normal, not as a defect to remove.\n- Use \"starting patterns,\" not diagnostic types.\n- Keep suppression as a limited safety check, not a default training method.\n- Stop on clear worsening of comprehension, summary quality, fatigue, anxiety, self-monitoring, eye pain, or sleep/concentration.\n\nRecommended next work:\n\n- Use `worksheet-pack.html` for paper-based trials.\n- Use `index.html` for the web version.\n- Use `app.html` for the interactive app version.\n- Use `library.html` for the full-document web library.\n- Before any external sharing, run `release-checklist.html`.\n- Run a final human review before publishing outside this workspace.\n- Ask a literature-reviewer subagent to update `evidence.html` if adding new claims.\n";
-    document.getElementById('content').innerHTML = marked.parse(source);
-  </script>
+    const STORAGE_KEY = "subvoc-readme-state-v1";
+    const chips = Array.from(document.querySelectorAll(".doc-chip"));
+    const content = document.getElementById("content");
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        // ignore storage failures
+      }
+    }
+
+    function setActiveChip(href) {
+      chips.forEach((chip) => {
+        const active = chip.getAttribute("href") === href;
+        chip.classList.toggle("active", active);
+      });
+    }
+
+    (async () => {
+      const res = await fetch('README.md');
+      const source = await res.text();
+      content.innerHTML = marked.parse(source);
+
+      const saved = loadState();
+      if (saved && typeof saved.activeHref === "string") {
+        setActiveChip(saved.activeHref);
+      }
+      if (saved && Number.isFinite(saved.scrollY)) {
+        window.scrollTo({ top: saved.scrollY, behavior: "auto" });
+      }
+      SubvocCommon.wireResumeCard("resumeCard", "resumeMeta");
+    })().catch((error) => {
+      content.innerHTML = `<pre>${String(error)}</pre>`;
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        saveState({
+          activeHref: chip.getAttribute("href"),
+          scrollY: window.scrollY,
+        });
+      });
+    });
+
+    let scrollTimer = null;
+    window.addEventListener("scroll", () => {
+      if (scrollTimer) {
+        clearTimeout(scrollTimer);
+      }
+      scrollTimer = window.setTimeout(() => {
+        const active = chips.find((chip) => chip.classList.contains("active")) || chips[0];
+        saveState({
+          activeHref: active ? active.getAttribute("href") : "README.html",
+          scrollY: window.scrollY,
+        });
+      }, 120);
+    });  </script>
 </body>
 </html>

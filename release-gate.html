@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공유 준비 - Subvocalization Toolkit</title>
+  <meta name="description" content="하네스 스모크와 공유 점검으로 이어지는 준비 페이지." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+          },
+          colors: {
+            accent: { 50: "#f0fdfa", 100: "#ccfbf1", 200: "#99f6e4", 300: "#5eead4", 400: "#2dd4bf", 500: "#14b8a6", 600: "#0f766e", 700: "#115e59", 800: "#134e4a", 900: "#042f2e" },
+            ink: { 50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155", 800: "#1e293b", 900: "#0f172a" },
+          },
+          boxShadow: { soft: "0 18px 50px -30px rgba(15, 23, 42, 0.25)" },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="subvoc-common.js"></script>
+</head>
+<body class="bg-ink-50 text-ink-900 antialiased">
+  <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">공유 준비</p>
+        <h1 class="text-xl font-semibold tracking-tight text-ink-950">공유 준비</h1>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="harness-smoke.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">스모크</a>
+        <a href="release-checklist.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">체크리스트</a>
+        <a href="README.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">README</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <section class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Overview</p>
+      <h2 class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">구조 확인 뒤 승인</h2>
+      <p class="mt-4 max-w-3xl text-sm leading-7 text-ink-600">
+        먼저 `harness-smoke.html`에서 구조와 릴리스 비교를 확인하고, 그 다음 `release-checklist.html`로 공유 점검을 마친다.
+      </p>
+    </section>
+
+    <section class="mt-6 grid gap-4 md:grid-cols-3">
+      <a href="harness-smoke.html" class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft transition hover:border-accent-300 hover:bg-accent-50">
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent-700">Step 1</p>
+        <h3 class="mt-2 text-lg font-semibold text-ink-950">Structure smoke</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-600">홈, 상태판, 이력, 릴리스 비교, 표면 맵을 먼저 확인한다.</p>
+      </a>
+      <a href="release-checklist.html" class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft transition hover:border-accent-300 hover:bg-accent-50">
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent-700">Step 2</p>
+        <h3 class="mt-2 text-lg font-semibold text-ink-950">Release checklist</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-600">링크, 안전, 내보내기, 최종 검토를 통해 공유 여부를 정한다.</p>
+      </a>
+      <a href="library.html" class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft transition hover:border-accent-300 hover:bg-accent-50">
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent-700">Step 3</p>
+        <h3 class="mt-2 text-lg font-semibold text-ink-950">Share bundle</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-600">웹 라이브러리에서 필요한 HTML만 골라 공유 묶음을 만든다.</p>
+      </a>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Decision rule</p>
+      <h3 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">한 줄 판정</h3>
+      <p class="mt-4 max-w-3xl text-sm leading-7 text-ink-600">
+        구조가 맞지 않으면 공유하지 말고 `harness-smoke.html`로 돌아간다. 구조가 맞더라도 `release-checklist.html`을 통과하기 전에는 외부로 내보내지 않는다.
+      </p>
+    </section>
+</main>
+  <script>
+    const STORAGE_KEY = "subvoc-release-gate-state-v1";
+    try {
+      const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      if (typeof state.scrollY === "number") window.scrollTo(0, state.scrollY);
+    } catch {}
+    let saveTimer = null;
+    window.addEventListener("scroll", () => {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ scrollY: window.scrollY })); } catch {}
+      }, 120);
+    }, { passive: true });  </script>
+</body>
+</html>

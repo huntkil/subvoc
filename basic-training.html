@@ -26,6 +26,7 @@
   <style>
     html { scroll-behavior: smooth; }
   </style>
+  <script src="subvoc-common.js"></script>
 </head>
 <body class="bg-ink-50 text-ink-900 antialiased">
   <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur">
@@ -816,8 +817,10 @@
       const labelEl = document.getElementById("shuffle-label");
       const nowBtn = document.getElementById("shuffle-now");
       const toggleBtn = document.getElementById("shuffle-toggle");
+      const STORAGE_KEY = "subvoc-basic-training-state-v1";
       let auto = true;
       let timer = null;
+      let currentOrder = [];
 
       function shuffle(items) {
         const copy = items.slice();
@@ -828,8 +831,40 @@
         return copy;
       }
 
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              auto,
+              order: currentOrder.map((item) => item.word),
+            }),
+          );
+        } catch (error) {
+          // ignore storage errors in restricted browser modes
+        }
+      }
+
+      function restoreOrder(savedOrder) {
+        if (!Array.isArray(savedOrder) || savedOrder.length === 0) {
+          return shuffle(deck);
+        }
+        const mapped = savedOrder.map((word) => deck.find((item) => item.word === word)).filter(Boolean);
+        return mapped.length === deck.length ? mapped : shuffle(deck);
+      }
+
       function render() {
-        const order = shuffle(deck);
+        const order = currentOrder.length ? currentOrder : shuffle(deck);
+        currentOrder = order.slice();
         deckEl.innerHTML = "";
         order.forEach((item, index) => {
           const node = document.createElement("article");
@@ -849,11 +884,17 @@
         });
         const sampleLabel = labels[Math.floor(Math.random() * labels.length)];
         labelEl.textContent = sampleLabel;
+        saveState();
+      }
+
+      function shuffleCurrent() {
+        currentOrder = shuffle(deck);
+        render();
       }
 
       function start() {
         stop();
-        timer = window.setInterval(render, 6000);
+        timer = window.setInterval(shuffleCurrent, 6000);
       }
 
       function stop() {
@@ -863,16 +904,27 @@
         }
       }
 
-      nowBtn.addEventListener("click", render);
       toggleBtn.addEventListener("click", () => {
         auto = !auto;
         toggleBtn.textContent = auto ? "자동 중지" : "자동 시작";
         if (auto) start(); else stop();
+        saveState();
       });
 
+      const saved = loadState();
+      if (saved && Array.isArray(saved.order)) {
+        currentOrder = restoreOrder(saved.order);
+        auto = Boolean(saved.auto);
+      } else {
+        currentOrder = shuffle(deck);
+      }
+      toggleBtn.textContent = auto ? "자동 중지" : "자동 시작";
       render();
-      start();
-    })();
-  </script>
+      if (auto) start();
+      nowBtn.addEventListener("click", () => {
+        shuffleCurrent();
+        if (auto) start();
+      });
+    })();  </script>
 </body>
 </html>

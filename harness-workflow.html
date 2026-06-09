@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harness Redesign - Workflow</title>
+  <meta name="description" content="하네스 브랜치에서 편집, 검증, 기록을 반복하는 운영 루프." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+          },
+          colors: {
+            accent: { 50: "#eff6ff", 100: "#dbeafe", 200: "#bfdbfe", 300: "#93c5fd", 400: "#60a5fa", 500: "#3b82f6", 600: "#2563eb", 700: "#1d4ed8", 800: "#1e40af", 900: "#1e3a8a" },
+            ink: { 50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155", 800: "#1e293b", 900: "#0f172a" },
+            mint: { 50: "#ecfeff", 100: "#cffafe", 200: "#a5f3fc", 300: "#67e8f9", 400: "#22d3ee", 500: "#06b6d4", 600: "#0891b2", 700: "#0e7490", 800: "#155e75", 900: "#164e63" },
+          },
+          boxShadow: { soft: "0 18px 50px -30px rgba(15, 23, 42, 0.25)" },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="subvoc-common.js"></script>
+</head>
+<body class="bg-ink-50 text-ink-900 antialiased">
+  <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Harness workflow</p>
+        <h1 class="text-xl font-semibold tracking-tight text-ink-950">하네스 운영 루프</h1>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="harness-index.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">하네스 홈</a>
+        <a href="harness-status.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">상태판</a>
+        <a href="harness-compare.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">비교</a>
+        <a href="harness-checklist.html" class="rounded-full border border-mint-200 bg-mint-50 px-4 py-2 text-sm font-semibold text-mint-800 transition hover:border-mint-300">체크리스트</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <section class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Operate</p>
+      <h2 class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">작업은 작게, 검증은 바로, 기록은 남긴다.</h2>
+      <p class="mt-4 max-w-3xl text-sm leading-7 text-ink-600">
+        이 페이지는 하네스 브랜치에서 반복할 기본 운영 순서를 보여준다. 목적은 편집과 검증을 분리하고, 다음 작업이 무엇인지 즉시 결정할 수 있게 하는 것이다.
+      </p>
+    </section>
+
+    <section class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-500">1. Inspect</p>
+        <h3 class="mt-2 text-lg font-semibold text-ink-950">어떤 파일을 바꿀지 정한다</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-600">`harness-status.html`와 `harness-manifest.json`을 먼저 본다.</p>
+      </div>
+      <div class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-500">2. Edit</p>
+        <h3 class="mt-2 text-lg font-semibold text-ink-950">한 번에 한 주제만 고친다</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-600">링크, 문구, 구조를 섞지 말고 하나씩 바꾼다.</p>
+      </div>
+      <div class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-500">3. Validate</p>
+        <h3 class="mt-2 text-lg font-semibold text-ink-950">즉시 검증한다</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-600">`node harness-validate.mjs`를 실행해 링크와 구조를 확인한다.</p>
+      </div>
+      <div class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-500">4. Record</p>
+        <h3 class="mt-2 text-lg font-semibold text-ink-950">판단 이유를 적는다</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-600">`plan.md`와 `note.md`에 상태와 이유를 남긴다.</p>
+      </div>
+    </section>
+
+    <section class="mt-6 grid gap-4 lg:grid-cols-2">
+      <article class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Before edit</p>
+        <h3 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">바꾸기 전 체크</h3>
+        <ul class="mt-4 space-y-2 text-sm leading-6 text-ink-600">
+          <li>• 이 변경이 어느 페이지에 속하는지 적는다.</li>
+          <li>• 매니페스트에 새 링크가 필요한지 본다.</li>
+          <li>• 안전 문구나 과장 표현이 늘지 않는지 본다.</li>
+          <li>• 기존 링크가 깨질 가능성을 먼저 본다.</li>
+        </ul>
+      </article>
+      <article class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">After edit</p>
+        <h3 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">바꾼 뒤 체크</h3>
+        <ul class="mt-4 space-y-2 text-sm leading-6 text-ink-600">
+          <li>• `node harness-validate.mjs` 통과 여부를 본다.</li>
+          <li>• `harness-status.html`에서 새 내용이 보이는지 확인한다.</li>
+          <li>• `harness-compare.html`에서 main 대비 의도가 맞는지 본다.</li>
+          <li>• `note.md`에 결정이나 보류 사유를 적는다.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Routine</p>
+          <h3 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">반복 순서</h3>
+        </div>
+        <a href="harness-manifest.json" class="text-sm font-semibold text-mint-700 underline decoration-mint-300 underline-offset-4 hover:decoration-mint-500">매니페스트 열기</a>
+      </div>
+      <div class="mt-5 grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">A. Plan</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">작업 범위를 정한다.</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">B. Change</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">파일을 최소 단위로 고친다.</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">C. Check</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">검증 스크립트와 상태판으로 확인한다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

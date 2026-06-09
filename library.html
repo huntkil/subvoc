@@ -28,6 +28,7 @@
     .doc-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     iframe { background: #fff; }
   </style>
+  <script src="subvoc-common.js"></script>
 </head>
 <body class="bg-ink-50 text-ink-900 antialiased">
   <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur">
@@ -38,7 +39,7 @@
         </div>
         <div>
           <p class="text-sm font-semibold tracking-tight">Subvocalization Reading Toolkit Library</p>
-          <p class="text-xs text-ink-500">모든 문서를 HTML 페이지로 읽는 전용 뷰</p>
+          <p class="text-xs text-ink-500">학습자 시작을 먼저 보여주는 문서 뷰</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -51,20 +52,36 @@
 
   <main class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:px-8">
     <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+      <section class="rounded-3xl border border-accent-200 bg-accent-50 p-5 shadow-soft">
+        <p class="text-sm font-semibold text-accent-900">우선 보기</p>
+        <div class="mt-3 grid gap-2 text-sm font-semibold">
+          <a href="basic-training.html" class="rounded-2xl border border-accent-200 bg-white px-4 py-3 text-accent-900 transition hover:border-accent-300 hover:bg-accent-100">기본 훈련</a>
+          <a href="guide.html" class="rounded-2xl border border-accent-200 bg-white px-4 py-3 text-accent-900 transition hover:border-accent-300 hover:bg-accent-100">시작 가이드</a>
+          <a href="assessment.html" class="rounded-2xl border border-accent-200 bg-white px-4 py-3 text-accent-900 transition hover:border-accent-300 hover:bg-accent-100">평가 기록</a>
+        </div>
+      </section>
+      <section class="rounded-3xl border border-accent-200 bg-accent-50 p-5 shadow-soft">
+        <p class="text-sm font-semibold text-accent-900">Resume</p>
+        <a id="resumeLink" href="README.html" class="mt-3 block rounded-2xl border border-accent-200 bg-white px-4 py-3 text-sm font-semibold text-accent-900 transition hover:border-accent-300 hover:bg-accent-100">
+          이어하기
+          <span id="resumeText" class="mt-1 block text-xs font-medium text-accent-800/75"></span>
+        </a>
+      </section>
       <section class="rounded-3xl border border-ink-200 bg-white p-5 shadow-soft">
         <p class="text-sm font-semibold text-ink-900">Search</p>
         <input id="search" type="search" placeholder="문서 검색" class="mt-3 w-full rounded-2xl border border-ink-200 bg-ink-50 px-4 py-3 text-sm outline-none transition placeholder:text-ink-400 focus:border-accent-400 focus:bg-white focus:ring-4 focus:ring-accent-100" />
       </section>
       <section class="rounded-3xl border border-ink-200 bg-white p-5 shadow-soft">
-        <p class="text-sm font-semibold text-ink-900">Documents</p>
-        <div id="docList" class="mt-4 grid gap-2"></div>
+        <p class="text-sm font-semibold text-ink-900">문서 목록</p>
+        <div id="docList" class="mt-4 space-y-3"></div>
       </section>
       <section class="rounded-3xl border border-accent-200 bg-accent-50 p-5 shadow-soft">
         <p class="text-sm font-semibold text-accent-900">Use</p>
         <ul class="mt-3 space-y-2 text-sm leading-6 text-accent-900/90">
-          <li>• 왼쪽에서 문서를 고른다.</li>
-          <li>• 오른쪽에서 HTML 본문을 읽는다.</li>
-          <li>• 필요하면 새 창으로 바로 연다.</li>
+          <li>• 먼저 `학습자 시작` 그룹을 연다.</li>
+          <li>• 다음에 `보조 훈련`을 필요한 만큼만 본다.</li>
+          <li>• `관리 / 실험`은 필요할 때만 연다.</li>
+          <li>• 오른쪽에서 HTML 본문을 읽고, 필요하면 새 창으로 연다.</li>
         </ul>
       </section>
     </aside>
@@ -86,22 +103,36 @@
   </main>
 
   <script>
+    const STORAGE_KEY = 'subvoc-library-state-v1';
     const docs = [
-      { id: 'README.html', file: 'README.html', title: 'README.html', meta: '진입점과 사용 순서' },
-      { id: 'guide.html', file: 'guide.html', title: 'guide.html', meta: '7일 시작 가이드' },
-      { id: 'basic-training.html', file: 'basic-training.html', title: 'basic-training.html', meta: '가장 기본 훈련' },
-      { id: 'training-materials.html', file: 'training-materials.html', title: 'training-materials.html', meta: '모바일 훈련 자료' },
-      { id: 'assessment.html', file: 'assessment.html', title: 'assessment.html', meta: '기준선 평가와 판정' },
-      { id: 'sample-materials.html', file: 'sample-materials.html', title: 'sample-materials.html', meta: '샘플 글과 문항' },
-      { id: 'worksheet-pack.html', file: 'worksheet-pack.html', title: 'worksheet-pack.html', meta: '인쇄용 워크시트 팩' },
-      { id: 'first-week-flow.html', file: 'first-week-flow.html', title: 'first-week-flow.html', meta: '첫 7일 흐름' },
-      { id: 'genre-practice.html', file: 'genre-practice.html', title: 'genre-practice.html', meta: '장르 전이 연습' },
-      { id: 'interventions.html', file: 'interventions.html', title: 'interventions.html', meta: '훈련 카드 라이브러리' },
-      { id: 'evidence.html', file: 'evidence.html', title: 'evidence.html', meta: '근거 요약과 검증 필요 항목' },
-      { id: 'release-checklist.html', file: 'release-checklist.html', title: 'release-checklist.html', meta: '외부 공유 전 점검' },
-      { id: 'plan.html', file: 'plan.html', title: 'plan.html', meta: '마일스톤과 다음 작업' },
-      { id: 'agents.html', file: 'agents.html', title: 'agents.html', meta: '장기 작업과 subagent 운영' },
-      { id: 'note.html', file: 'note.html', title: 'note.html', meta: '연구 메모리와 결정 로그' },
+      { id: 'README.html', file: 'README.html', title: 'README.html', meta: '진입점과 사용 순서', group: '학습자 시작' },
+      { id: 'guide.html', file: 'guide.html', title: 'guide.html', meta: '7일 시작 가이드', group: '학습자 시작' },
+      { id: 'basic-training.html', file: 'basic-training.html', title: 'basic-training.html', meta: '가장 기본 훈련', group: '학습자 시작' },
+      { id: 'training-materials.html', file: 'training-materials.html', title: 'training-materials.html', meta: '모바일 훈련 자료', group: '학습자 시작' },
+      { id: 'assessment.html', file: 'assessment.html', title: 'assessment.html', meta: '기준선 평가와 판정', group: '학습자 시작' },
+      { id: 'first-week-flow.html', file: 'first-week-flow.html', title: 'first-week-flow.html', meta: '첫 7일 흐름', group: '학습자 시작' },
+      { id: 'genre-practice.html', file: 'genre-practice.html', title: 'genre-practice.html', meta: '장르 전이 연습', group: '학습자 시작' },
+      { id: 'sample-materials.html', file: 'sample-materials.html', title: 'sample-materials.html', meta: '샘플 글과 문항', group: '학습자 시작' },
+      { id: 'worksheet-pack.html', file: 'worksheet-pack.html', title: 'worksheet-pack.html', meta: '인쇄용 워크시트 팩', group: '보조 훈련' },
+      { id: 'interventions.html', file: 'interventions.html', title: 'interventions.html', meta: '훈련 카드 라이브러리', group: '보조 훈련' },
+      { id: 'evidence.html', file: 'evidence.html', title: 'evidence.html', meta: '근거 요약과 검증 필요 항목', group: '보조 훈련' },
+      { id: 'word-drills.html', file: 'word-drills.html', title: 'word-drills.html', meta: '단어 드릴 100', group: '보조 훈련' },
+      { id: 'harness-index.html', file: 'harness-index.html', title: 'harness-index.html', meta: '하네스 버전 진입점', group: '관리 / 실험' },
+      { id: 'harness-design.html', file: 'harness-design.html', title: 'harness-design.html', meta: '하네스 설계 문서', group: '관리 / 실험' },
+      { id: 'harness-manifest.json', file: 'harness-manifest.json', title: 'harness-manifest.json', meta: '하네스 매니페스트', group: '관리 / 실험' },
+      { id: 'harness-checklist.html', file: 'harness-checklist.html', title: 'harness-checklist.html', meta: '하네스 검증 체크리스트', group: '관리 / 실험' },
+      { id: 'harness-compare.html', file: 'harness-compare.html', title: 'harness-compare.html', meta: 'main과 하네스 비교', group: '관리 / 실험' },
+      { id: 'harness-status.html', file: 'harness-status.html', title: 'harness-status.html', meta: '하네스 상태판', group: '관리 / 실험' },
+      { id: 'harness-workflow.html', file: 'harness-workflow.html', title: 'harness-workflow.html', meta: '하네스 운영 루프', group: '관리 / 실험' },
+      { id: 'harness-history.html', file: 'harness-history.html', title: 'harness-history.html', meta: '하네스 변경 이력', group: '관리 / 실험' },
+      { id: 'harness-release-compare.html', file: 'harness-release-compare.html', title: 'harness-release-compare.html', meta: '최신 릴리스 비교', group: '관리 / 실험' },
+      { id: 'harness-smoke.html', file: 'harness-smoke.html', title: 'harness-smoke.html', meta: '하네스 스모크 테스트', group: '관리 / 실험' },
+      { id: 'harness-mini.html', file: 'harness-mini.html', title: 'harness-mini.html', meta: '하네스 초간단 체크', group: '관리 / 실험' },
+      { id: 'release-gate.html', file: 'release-gate.html', title: 'release-gate.html', meta: '최종 공유 관문', group: '관리 / 실험' },
+      { id: 'release-checklist.html', file: 'release-checklist.html', title: 'release-checklist.html', meta: '외부 공유 전 점검', group: '관리 / 실험' },
+      { id: 'plan.html', file: 'plan.html', title: 'plan.html', meta: '마일스톤과 다음 작업', group: '관리 / 실험' },
+      { id: 'agents.html', file: 'agents.html', title: 'agents.html', meta: '장기 작업과 subagent 운영', group: '관리 / 실험' },
+      { id: 'note.html', file: 'note.html', title: 'note.html', meta: '연구 메모리와 결정 로그', group: '관리 / 실험' },
     ];
 
     const docList = document.getElementById('docList');
@@ -112,28 +143,62 @@
     const frame = document.getElementById('frame');
     let activeDoc = docs[0];
 
+    const groupOrder = ['학습자 시작', '보조 훈련', '관리 / 실험'];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        // ignore storage failures
+      }
+    }
+
     function renderNavItem(doc) {
       const button = document.createElement('button');
       button.className = 'doc-btn rounded-2xl border border-ink-200 bg-white px-4 py-3 text-left transition hover:border-ink-400 hover:bg-ink-50';
       button.dataset.doc = doc.id;
+      button.dataset.group = doc.group;
       button.innerHTML = `<div class="text-sm font-semibold">${doc.title}</div><div class="mt-1 text-xs text-ink-500">${doc.meta}</div>`;
       button.addEventListener('click', () => selectDoc(doc.id));
       return button;
     }
 
     function setActiveNav() {
-      Array.from(docList.children).forEach((el) => {
+      Array.from(docList.querySelectorAll('.doc-btn')).forEach((el) => {
         const active = el.dataset.doc === activeDoc.id;
         el.classList.toggle('active', active);
+      });
+      saveState({
+        doc: activeDoc.id,
+        search: search.value,
+        groups: Array.from(docList.querySelectorAll('[data-group-block]')).map((el) => ({
+          group: el.dataset.groupBlock,
+          open: el.open,
+        })),
       });
     }
 
     function filterList(query) {
       const q = query.trim().toLowerCase();
-      Array.from(docList.children).forEach((el) => {
+      Array.from(docList.querySelectorAll('.doc-btn')).forEach((el) => {
         const doc = docs.find((d) => d.id === el.dataset.doc);
         const match = !q || (doc.title + ' ' + doc.meta + ' ' + doc.file).toLowerCase().includes(q);
         el.style.display = match ? '' : 'none';
+      });
+      Array.from(docList.querySelectorAll('[data-group-block]')).forEach((el) => {
+        const group = el.dataset.groupBlock;
+        const anyVisible = Array.from(docList.querySelectorAll(`.doc-btn[data-group="${group}"]`)).some((btn) => btn.style.display !== 'none');
+        el.style.display = anyVisible ? '' : 'none';
+        if (q && anyVisible) el.open = true;
       });
     }
 
@@ -148,9 +213,62 @@
       frame.src = doc.file;
     }
 
-    docs.forEach((doc) => docList.appendChild(renderNavItem(doc)));
-    search.addEventListener('input', (e) => filterList(e.target.value));
-    selectDoc(activeDoc.id);
+    function setGroupStates(savedGroups) {
+      const states = new Map((savedGroups || []).map((item) => [item.group, Boolean(item.open)]));
+      Array.from(docList.querySelectorAll('[data-group-block]')).forEach((el) => {
+        const shouldOpen = states.has(el.dataset.groupBlock)
+          ? states.get(el.dataset.groupBlock)
+          : el.dataset.groupBlock === '학습자 시작';
+        el.open = shouldOpen;
+      });
+    }
+
+    groupOrder.forEach((group, index) => {
+      const items = docs.filter((doc) => doc.group === group);
+      if (!items.length) return;
+      const block = document.createElement('details');
+      block.className = 'group-block rounded-2xl border border-ink-200 bg-white p-3 shadow-soft';
+      block.dataset.groupBlock = group;
+      block.open = index === 0;
+      const summary = document.createElement('summary');
+      summary.className = 'cursor-pointer list-none rounded-xl px-2 py-1 text-sm font-semibold text-ink-900';
+      summary.innerHTML = `<span class="inline-flex items-center gap-2"><span>${group}</span><span class="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-semibold text-ink-500">${items.length}</span></span>`;
+      const list = document.createElement('div');
+      list.className = 'mt-3 grid gap-2';
+      items.forEach((doc) => list.appendChild(renderNavItem(doc)));
+      block.append(summary, list);
+      block.addEventListener('toggle', () => {
+        saveState({
+          doc: activeDoc.id,
+          search: search.value,
+          groups: Array.from(docList.querySelectorAll('[data-group-block]')).map((el) => ({
+            group: el.dataset.groupBlock,
+            open: el.open,
+          })),
+        });
+      });
+      docList.appendChild(block);
+    });
+    search.addEventListener('input', (e) => {
+      filterList(e.target.value);
+      saveState({
+        doc: activeDoc.id,
+        search: search.value,
+        groups: Array.from(docList.querySelectorAll('[data-group-block]')).map((el) => ({
+          group: el.dataset.groupBlock,
+          open: el.open,
+        })),
+      });
+    });
+
+    const saved = loadState();
+    if (saved && typeof saved.search === 'string') {
+      search.value = saved.search;
+    }
+    selectDoc(saved && docs.some((doc) => doc.id === saved.doc) ? saved.doc : activeDoc.id);
+    filterList(search.value);
+    setGroupStates(saved && Array.isArray(saved.groups) ? saved.groups : null);
+    SubvocCommon.wireResumeCard("resumeLink", "resumeText");
   </script>
 </body>
 </html>

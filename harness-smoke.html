@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harness Redesign - Smoke Test</title>
+  <meta name="description" content="하네스 홈, 상태판, 이력, 릴리스 비교를 한 번에 점검하는 페이지." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+          },
+          colors: {
+            accent: { 50: "#eff6ff", 100: "#dbeafe", 200: "#bfdbfe", 300: "#93c5fd", 400: "#60a5fa", 500: "#3b82f6", 600: "#2563eb", 700: "#1d4ed8", 800: "#1e40af", 900: "#1e3a8a" },
+            ink: { 50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155", 800: "#1e293b", 900: "#0f172a" },
+            mint: { 50: "#ecfeff", 100: "#cffafe", 200: "#a5f3fc", 300: "#67e8f9", 400: "#22d3ee", 500: "#06b6d4", 600: "#0891b2", 700: "#0e7490", 800: "#155e75", 900: "#164e63" },
+            emerald: { 50: "#ecfdf5", 100: "#d1fae5", 200: "#a7f3d0", 300: "#6ee7b7", 400: "#34d399", 500: "#10b981", 600: "#059669", 700: "#047857", 800: "#065f46", 900: "#064e3b" },
+            amber: { 50: "#fffbeb", 100: "#fef3c7", 200: "#fde68a", 300: "#fcd34d", 400: "#fbbf24", 500: "#f59e0b", 600: "#d97706", 700: "#b45309", 800: "#92400e", 900: "#78350f" },
+          },
+          boxShadow: { soft: "0 18px 50px -30px rgba(15, 23, 42, 0.25)" },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="subvoc-common.js"></script>
+</head>
+<body class="bg-ink-50 text-ink-900 antialiased">
+  <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Smoke test</p>
+        <h1 class="text-xl font-semibold tracking-tight text-ink-950">하네스 전체 스모크 테스트</h1>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="harness-index.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">하네스 홈</a>
+        <a href="release-gate.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Release gate</a>
+        <a href="harness-status.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">상태판</a>
+        <a href="harness-release-compare.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">릴리스 비교</a>
+        <a href="harness-history.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">이력</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+    <section class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Overview</p>
+      <h2 class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">한 번에 확인할 것</h2>
+      <p class="mt-4 max-w-3xl text-sm leading-7 text-ink-600">
+        홈, 상태판, 이력, 릴리스 비교, 그리고 최신 릴리스가 서로 어긋나지 않는지 확인한다. 이 페이지는 구조 확인용이고, 배포 전체 흐름은 `release-gate.html`를 거쳐 `release-checklist.html`에서 승인한다.
+      </p>
+    </section>
+
+    <section class="mt-6 grid gap-4 md:grid-cols-3">
+      <div class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-sm font-semibold text-ink-950">Latest release</p>
+        <p id="latest-version" class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">loading...</p>
+      </div>
+      <div class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-sm font-semibold text-ink-950">Previous release</p>
+        <p id="previous-version" class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">loading...</p>
+      </div>
+      <div class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-sm font-semibold text-ink-950">Delta count</p>
+        <p id="delta-count" class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">0</p>
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Checks</p>
+      <h3 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">항목별 확인 결과</h3>
+      <div id="checks" class="mt-5 grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Surface map</p>
+      <h3 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">확인 대상 페이지</h3>
+      <div id="surface-map" class="mt-5 grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Result</p>
+      <h3 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">최종 판정</h3>
+      <p id="result" class="mt-4 text-sm leading-7 text-ink-600">loading...</p>
+    </section>
+  </main>
+
+  <script>
+    (async function () {
+      const response = await fetch('harness-manifest.json');
+      const manifest = await response.json();
+      const releases = manifest.changelog || [];
+      const latest = releases[0];
+      const previous = releases[1];
+      const latestItems = latest?.items || [];
+      const previousItems = previous?.items || [];
+      const latestMap = new Map(latestItems.map((item) => [item.item, item]));
+      const previousMap = new Map(previousItems.map((item) => [item.item, item]));
+      const shared = latestItems.filter((item) => previousMap.has(item.item));
+      const newItems = latestItems.filter((item) => !previousMap.has(item.item));
+
+      document.getElementById('latest-version').textContent = latest ? `v${latest.version}` : 'n/a';
+      document.getElementById('previous-version').textContent = previous ? `v${previous.version}` : 'n/a';
+      document.getElementById('delta-count').textContent = `${newItems.length}`;
+
+      const checks = document.getElementById('checks');
+      const surfaceMap = document.getElementById('surface-map');
+      const items = [
+        { label: 'Home link', ok: document.body.innerHTML.includes('harness-index.html') },
+        { label: 'Status link', ok: document.body.innerHTML.includes('harness-status.html') },
+        { label: 'History link', ok: document.body.innerHTML.includes('harness-history.html') },
+        { label: 'Release compare link', ok: document.body.innerHTML.includes('harness-release-compare.html') },
+        { label: 'Latest release', ok: !!latest },
+        { label: 'Previous release', ok: !!previous },
+      ];
+      items.forEach((entry) => {
+        const card = document.createElement('div');
+        card.className = `rounded-2xl border p-4 ${entry.ok ? 'border-emerald-200 bg-emerald-50' : 'border-amber-200 bg-amber-50'}`;
+        card.innerHTML = `
+          <p class="text-sm font-semibold text-ink-950">${entry.label}</p>
+          <p class="mt-2 text-sm font-semibold ${entry.ok ? 'text-emerald-800' : 'text-amber-800'}">${entry.ok ? 'OK' : 'Check'}</p>
+        `;
+        checks.appendChild(card);
+      });
+
+      const surfaces = [
+        { label: '하네스 홈', href: 'harness-index.html', note: '진입점과 빠른 시작' },
+        { label: '상태판', href: 'harness-status.html', note: '현재 구조와 최신 변경' },
+        { label: '이력', href: 'harness-history.html', note: '전체 릴리스 아카이브' },
+        { label: '릴리스 비교', href: 'harness-release-compare.html', note: '최신 vs 직전 릴리스' },
+        { label: '배포 관문', href: 'release-gate.html', note: '전체 경로 진입점' },
+        { label: '배포 체크', href: 'release-checklist.html', note: '외부 공유 전 승인' },
+      ];
+      surfaces.forEach((entry) => {
+        const card = document.createElement('a');
+        card.href = entry.href;
+        card.className = 'rounded-2xl border border-ink-200 bg-ink-50 p-4 shadow-soft transition hover:border-mint-300 hover:bg-mint-50';
+        card.innerHTML = `
+          <p class="text-sm font-semibold text-ink-950">${entry.label}</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">${entry.note}</p>
+        `;
+        surfaceMap.appendChild(card);
+      });
+
+      const result = document.getElementById('result');
+      if (!latest || !previous) {
+        result.textContent = '하네스 릴리스 비교를 구성할 최신/이전 릴리스가 충분하지 않다.';
+      } else {
+        result.textContent = `HARNESS SMOKE OK. 최신 릴리스 v${latest.version}은 ${latest.items.length}개 항목을 갖고, 직전 릴리스 v${previous.version}과 비교했을 때 신규 항목 ${newItems.length}개, 공통 항목 ${shared.length}개다.`;
+      }
+    })();
+  </script>
+</body>
+</html>

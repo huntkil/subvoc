@@ -42,6 +42,7 @@
     .prose-lite pre code { background: transparent; padding: 0; color: inherit; }
     .doc-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
   </style>
+  <script src="subvoc-common.js"></script>
 </head>
 <body class="bg-ink-50 text-ink-900 antialiased">
   <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur">
@@ -86,8 +87,64 @@
   </main>
   <script>
     marked.setOptions({ breaks: false, gfm: true });
+    const STORAGE_KEY = "subvoc-genre-practice-state-v1";
     const source = "# Genre Practice\n\n이 문서는 실전 전이를 확인하기 위한 짧은 장르별 연습 세트다. 비교는 같은 사람 안에서, 같은 장르끼리만 한다.\n같은 세트의 질문을 외워서 맞히는 것은 전이로 보지 않는다. 반복 세션에서는 같은 장르의 새 글을 써서 비교한다.\n\n## Use Rule\n\n- 이메일은 이메일끼리 비교한다.\n- 지시문은 지시문끼리 비교한다.\n- 표가 있는 글은 표가 있는 글끼리 비교한다.\n- 기술 문서는 기술 문서끼리 비교한다.\n\n## Email\n\n### Text\n\n안녕하세요.\n\n이번 주 회의는 수요일 오후 3시에서 3시 30분으로 바뀌었습니다. 회의실은 4층 소회의실입니다. 회의 전에 지난번 안건 정리본을 한 번만 확인해 주세요. 참석이 어려우면 오늘 안으로 답장 부탁드립니다.\n\n감사합니다.\n\n### Questions\n\n1. 회의는 언제인가?\n2. 회의실은 어디인가?\n3. 보내는 사람이 회의 전에 무엇을 확인해 달라고 했는가?\n\n## Instructions\n\n### Text\n\n1. 문서를 열고 이름을 적는다.\n2. 확인 버튼을 누른다.\n3. 업로드가 끝나면 제출 버튼을 누른다.\n4. 오류가 나오면 새로 고침하지 말고 오류 번호를 기록한다.\n\n### Questions\n\n1. 첫 단계는 무엇인가?\n2. 업로드가 끝난 뒤 무엇을 누르는가?\n3. 오류가 나면 무엇을 해야 하는가?\n\n## Table-Heavy Text\n\n### Text\n\n아래 일정에서 월요일은 오전 검토, 화요일은 외부 답변, 수요일은 내부 수정, 목요일은 최종 확인이다. 금요일은 예비일이다. 외부 답변이 늦어지면 수요일 작업을 먼저 처리한다.\n\n### Questions\n\n1. 목요일 일정은 무엇인가?\n2. 금요일은 어떤 역할인가?\n3. 외부 답변이 늦어지면 무엇을 먼저 처리하는가?\n\n## Technical Text\n\n### Text\n\n짧은 문장이라도 기술 문서는 한 번에 두 가지를 요구할 수 있다. 첫째는 정의를 정확히 잡는 일이고, 둘째는 조건을 놓치지 않는 일이다. 그래서 기술 문서는 속도를 높일수록 세부 조건이 빠질 위험이 커진다. 이 경우에는 빠르게 읽는 것보다 조건과 예외를 적어 두는 것이 낫다.\n\n### Questions\n\n1. 기술 문서가 요구하는 두 가지는 무엇인가?\n2. 속도를 높일수록 어떤 위험이 커지는가?\n3. 이 글은 빠르게 읽는 대신 무엇을 하라고 제안하는가?\n\n## How To Use\n\n- 같은 장르에서만 전후 비교를 한다.\n- 이메일이나 지시문에서 좋아졌다고 해서 논증문이 좋아졌다고 보지 않는다.\n- 표가 있는 글과 기술 문서는 짧게, 정확하게 기록한다.\n- 각 장르는 핵심 정보 2개 이상을 정확히 회수하면 최소 성공으로 본다.\n";
-    document.getElementById('content').innerHTML = marked.parse(source);
-  </script>
+    const content = document.getElementById("content");
+    const chips = Array.from(document.querySelectorAll(".doc-chip"));
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        // ignore storage failures
+      }
+    }
+
+    function setActiveChip(href) {
+      chips.forEach((chip) => {
+        const active = chip.getAttribute("href") === href;
+        chip.classList.toggle("active", active);
+      });
+    }
+
+    content.innerHTML = marked.parse(source);
+
+    const saved = loadState();
+    if (saved && typeof saved.activeHref === "string") {
+      setActiveChip(saved.activeHref);
+    }
+    if (saved && Number.isFinite(saved.scrollY)) {
+      window.scrollTo({ top: saved.scrollY, behavior: "auto" });
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        saveState({
+          activeHref: chip.getAttribute("href"),
+          scrollY: window.scrollY,
+        });
+      });
+    });
+
+    let scrollTimer = null;
+    window.addEventListener("scroll", () => {
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        const active = chips.find((chip) => chip.classList.contains("active")) || chips[0];
+        saveState({
+          activeHref: active ? active.getAttribute("href") : "README.html",
+          scrollY: window.scrollY,
+        });
+      }, 120);
+    });  </script>
 </body>
 </html>

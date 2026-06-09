@@ -19,6 +19,15 @@ Codex 장기 작업은 한 번의 큰 지시보다 반복 루프가 핵심이다
 
 작업 중에는 `note.md`를 프로젝트 메모리로 사용한다. 새로운 결정, 출처, 실험 설계, 의문점, 다음 작업은 반드시 `note.md`에 남긴다.
 
+## Harness Branch
+
+이 저장소에는 안정 버전 `main`과 실험 버전 `harness-redesign`가 공존한다.
+
+- 안정 버전은 기존 사용자-facing 문서와 허브를 유지한다.
+- 하네스 버전은 `harness-index.html`과 `harness-design.html`을 중심으로 구조, 검증, 기록 루프를 다시 시험한다.
+- 새 작업을 시작할 때는 먼저 어느 브랜치에서 움직이는지 분명히 적는다.
+- 하네스 버전에서는 문서 구조, 링크 검사, 안전 점검, 메모 기록을 더 자주 갱신한다.
+
 ## Source Discipline
 
 우선순위:
@@ -155,12 +164,24 @@ Current user-facing files:
 - `worksheet-pack.md`
 - `interventions.md`
 - `evidence.md`
+- `harness-index.html`
+- `harness-design.html`
+- `harness-manifest.json`
+- `harness-checklist.html`
+- `harness-compare.html`
+- `harness-status.html`
+- `harness-workflow.html`
+- `harness-mini.html`
+- `harness-history.html`
+- `harness-release-compare.html`
+- `harness-smoke.html`
 
 Current operating files:
 
 - `agents.md`
 - `plan.md`
 - `note.md`
+- `harness-validate.mjs`
 
 Latest safety baseline:
 
@@ -175,6 +196,16 @@ Recommended next milestone:
 
 - Run another `skeptic-reviewer` pass across all user-facing documents before publishing outside this workspace.
 - If adding new claims, ask a `literature-reviewer` to update `evidence.md` first.
+- Use `node harness-validate.mjs` after every harness-side edit.
+- Use `harness-compare.html` when you need the branch difference at a glance.
+- Use `harness-status.html` when you need the live manifest view.
+- Use `harness-workflow.html` when you need the edit/validate/record loop.
+- Use `harness-mini.html` when you need the shortest pre-edit check.
+- Use `harness-history.html` when you need the full release archive.
+- Use `harness-history.html` first when you need the latest-release summary before the full log.
+- Use `harness-release-compare.html` when you need the newest release against the previous one.
+- Use `release-gate.html` to start the final share flow; use `harness-smoke.html` for the structural gate and `release-checklist.html` only after smoke passes.
+- Use `node harness-validate.mjs` after every harness-side edit.
 
 ## Subagent Strategy
 

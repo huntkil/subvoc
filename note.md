@@ -2,7 +2,7 @@
 
 ## Current Status
 
-Date: 2026-06-05
+Date: 2026-06-09
 
 Status:
 
@@ -20,14 +20,18 @@ Status:
 - M11 Printable Worksheet Pack: complete
 - M12 First Week Flow: complete
 - M13 Genre Practice: complete
+- M14 Web Page Split: complete
+- M15 Basic Training Page: complete
+- M16 Word Drill Page: complete
+- M17 Harness Redesign: in progress with live status page, workflow page, mini check, history page, release comparison page, smoke test, validation script, and structured manifest changelog with latest-release summary; `release-gate.html` now sits in front of smoke and release approval
 
 Current objective:
 
-속발음 때문에 독해에 어려움을 겪는 사람을 돕기 위한 장기 연구 프로젝트의 M1-M13 초안을 작성했고, 사용자용/실습용/연구용/운영용 산출물을 별도 파일로 분리했다. `README.html`, `interventions.html`, `sample-materials.html`, `worksheet-pack.html`, `release-checklist.html`, `first-week-flow.html`, `genre-practice.html`, `index.html`, `app.html`, `library.html`도 생성했으며, 사용자-facing 문서의 2차 안전성 리뷰와 최종 패키징을 반영했다. 다음 유용한 작업은 release-checklist를 따라 최종 공개 검토를 하는 것이다.
+속발음 때문에 독해에 어려움을 겪는 사람을 돕기 위한 장기 연구 프로젝트의 M1-M17 초안을 작성했고, 사용자용/실습용/연구용/운영용 산출물을 별도 파일로 분리했다. `README.html`, `interventions.html`, `sample-materials.html`, `worksheet-pack.html`, `release-gate.html`, `release-checklist.html`, `first-week-flow.html`, `genre-practice.html`, `basic-training.html`, `training-materials.html`, `word-drills.html`, `harness-index.html`, `harness-design.html`, `harness-manifest.json`, `harness-checklist.html`, `harness-compare.html`, `harness-status.html`, `harness-workflow.html`, `harness-mini.html`, `harness-history.html`, `harness-release-compare.html`, `harness-smoke.html`, `harness-smoke.mjs`, `harness-validate.mjs`, `index.html`, `app.html`, `library.html`도 생성했으며, 사용자-facing 문서의 2차 안전성 리뷰와 최종 패키징, 최신 이력 요약을 반영했다. 다음 유용한 작업은 `release-gate.html`에서 전체 경로를 보고, `harness-smoke.html`로 구조를 확인한 뒤 `release-checklist.html`로 최종 공개 검토를 하는 것이다.
 
 Current safety baseline:
 
-- 최신 사용자-facing 기준은 `README.html`, `guide.html`, `basic-training.html`, `assessment.html`, `sample-materials.html`, `worksheet-pack.html`, `first-week-flow.html`, `genre-practice.html`, `evidence.html`, `interventions.html`, `index.html`, `app.html`, `library.html`을 우선한다.
+- 최신 사용자-facing 기준은 `README.html`, `guide.html`, `basic-training.html`, `training-materials.html`, `word-drills.html`, `harness-index.html`, `harness-design.html`, `harness-manifest.json`, `harness-checklist.html`, `harness-compare.html`, `harness-status.html`, `harness-workflow.html`, `harness-mini.html`, `harness-history.html`, `harness-release-compare.html`, `harness-smoke.html`, `assessment.html`, `sample-materials.html`, `worksheet-pack.html`, `first-week-flow.html`, `genre-practice.html`, `evidence.html`, `interventions.html`, `index.html`, `app.html`, `library.html`을 우선한다.
 - 아래의 오래된 연구 메모리에 남아 있는 `Type A-E`, `Suppression-Obsessed`, 20%p/10-20%p 같은 수치 중단 기준, 입술/턱/혀/숫자 세기식 억제 기법은 최신 기준으로 대체되었다.
 - 현재 기준은 고정 유형이 아니라 "시작 패턴"이며, 중단 기준은 이해도, 요약 품질, 피로, 불안, 자기감시의 분명한 악화다.
 - 속발음 억제는 일반 훈련이 아니라 쉬운 글에서만 가능한 제한적 안전성 확인 실험이다. 구체적인 방해 과제는 권하지 않는다.
@@ -1406,6 +1410,26 @@ Reason:
 Decision:
 
 M15 Basic Training Page를 `basic-training.html`로 추가한다. 목적 질문을 가장 기본 훈련으로 분리하고, 예제, 기록 템플릿, 중단 기준, 관련 이미지를 함께 제공한다.
+
+### 2026-06-08
+
+Decision:
+
+M16 Word Drill Page를 `word-drills.html`로 추가한다. 단어만 따로 훈련할 수 있도록 100개 단어 카드와 예시 답을 제공한다.
+
+### 2026-06-08
+
+Decision:
+
+M17 Harness Redesign를 추가한다. `harness-index.html`, `harness-design.html`, `harness-manifest.json`, `harness-checklist.html`, `harness-compare.html`, `harness-status.html`, `harness-workflow.html`, `harness-mini.html`을 만들어 하네스 엔지니어링 방식의 대체 버전을 실험한다.
+
+Reason:
+
+문서와 검증 루프를 더 강하게 분리한 다른 버전을 시험해야 한다. 에이전트가 구조 안에서 더 안정적으로 작업할 수 있게 하려면, 지도와 정책과 실행 화면을 분리한 하네스가 필요하다.
+
+Reason:
+
+기본 훈련과 분리된 단어 전용 루틴이 필요했다. 일반어와 읽기 전이용 단어를 함께 묶고, 한 화면에서 바로 답과 예시를 확인할 수 있게 하면 모바일 훈련에 더 적합하다.
 
 Reason:
 

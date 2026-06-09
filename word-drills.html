@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>단어 드릴 100 - Subvocalization Toolkit</title>
+  <meta name="description" content="단어 드릴만 훈련할 수 있는 전용 페이지. 100개 단어와 예시 답을 제공한다." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+          },
+          colors: {
+            accent: { 50: "#f0fdfa", 100: "#ccfbf1", 200: "#99f6e4", 300: "#5eead4", 400: "#2dd4bf", 500: "#14b8a6", 600: "#0f766e", 700: "#115e59", 800: "#134e4a", 900: "#042f2e" },
+            ink: { 50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155", 800: "#1e293b", 900: "#0f172a" },
+          },
+          boxShadow: { soft: "0 18px 50px -30px rgba(15, 23, 42, 0.25)" },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    textarea { resize: vertical; }
+  </style>
+  <script src="subvoc-common.js"></script>
+</head>
+<body class="bg-ink-50 text-ink-900 antialiased">
+  <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <a href="index.html" class="flex min-w-0 items-center gap-3">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent-200 bg-accent-50 text-sm font-bold text-accent-800">W</span>
+        <span class="min-w-0">
+          <span class="block truncate text-sm font-semibold tracking-tight">단어 드릴 100</span>
+          <span class="block truncate text-xs text-ink-500">단어 드릴만 따로 훈련하기</span>
+        </span>
+      </a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="training-materials.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">훈련 자료</a>
+        <a href="assessment.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">평가</a>
+        <a href="library.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">라이브러리</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <section class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Word-only practice</p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">단어 드릴 100</h1>
+      <p class="mt-3 max-w-3xl text-sm leading-7 text-ink-600">단어만 훈련한다. 먼저 답하고, 그다음 확인한다.</p>
+      <div class="mt-5 rounded-2xl border border-accent-200 bg-accent-50 p-4">
+        <p class="text-sm font-semibold text-accent-900">오늘의 방식</p>
+        <p class="mt-2 text-sm leading-6 text-accent-900/90">세션 카드 10장을 먼저 푼다.</p>
+      </div>
+      <details class="mt-4 rounded-2xl border border-ink-200 bg-ink-50 p-4">
+        <summary class="cursor-pointer list-none text-sm font-semibold text-ink-900">사용법</summary>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="rounded-2xl border border-ink-200 bg-white p-4">
+            <p class="text-xs uppercase tracking-[0.16em] text-ink-500">방법</p>
+            <p class="mt-2 text-sm leading-6 text-ink-700">단어를 본다 -> 역할을 말한다 -> 답을 확인한다</p>
+          </div>
+          <div class="rounded-2xl border border-ink-200 bg-white p-4">
+            <p class="text-xs uppercase tracking-[0.16em] text-ink-500">세트</p>
+            <p class="mt-2 text-sm leading-6 text-ink-700">한 번에 10장씩 돌리면 부담이 작다</p>
+          </div>
+          <div class="rounded-2xl border border-ink-200 bg-white p-4">
+            <p class="text-xs uppercase tracking-[0.16em] text-ink-500">기준</p>
+            <p class="mt-2 text-sm leading-6 text-ink-700">사전뜻보다 읽기에서의 기능을 먼저 말한다</p>
+          </div>
+          <div class="rounded-2xl border border-ink-200 bg-white p-4">
+            <p class="text-xs uppercase tracking-[0.16em] text-ink-500">판정</p>
+            <p class="mt-2 text-sm leading-6 text-ink-700">틀리면 바로 정답을 보고 한 번 더 말한다</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Controls</p>
+          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">카드 순서와 난이도</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn rounded-full border border-ink-300 bg-ink-900 px-4 py-2 text-sm font-semibold text-white">전체</button>
+          <button data-filter="easy" class="filter-btn rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700">쉬움</button>
+          <button data-filter="medium" class="filter-btn rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700">보통</button>
+          <button data-filter="hard" class="filter-btn rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700">어려움</button>
+        </div>
+      </div>
+      <details class="mt-4 rounded-2xl border border-ink-200 bg-ink-50 p-4">
+        <summary class="cursor-pointer list-none text-sm font-semibold text-ink-900">상태 보기</summary>
+        <div class="mt-4 grid gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-ink-200 bg-white p-4">
+            <p class="text-xs uppercase tracking-[0.16em] text-ink-500">현재 카드</p>
+            <p id="current-card" class="mt-2 text-lg font-semibold text-ink-950">001 / 100</p>
+          </div>
+          <div class="rounded-2xl border border-ink-200 bg-white p-4">
+            <p class="text-xs uppercase tracking-[0.16em] text-ink-500">현재 난도</p>
+            <p id="current-level" class="mt-2 text-lg font-semibold text-ink-950">쉬움</p>
+          </div>
+          <div class="rounded-2xl border border-ink-200 bg-white p-4">
+            <p class="text-xs uppercase tracking-[0.16em] text-ink-500">카드 수</p>
+            <p id="current-count" class="mt-2 text-lg font-semibold text-ink-950">100장</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-accent-200 bg-accent-50 p-6 shadow-soft">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Today session</p>
+          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">오늘의 10장 자동 세션</h2>
+          <p class="mt-2 max-w-3xl text-sm leading-6 text-ink-600">첫 세션은 10장만 자동으로 돌린다. 답을 적고, 예시를 확인하고, 다음 장으로 넘어간다.</p>
+          <p class="mt-2 text-xs uppercase tracking-[0.18em] text-ink-500">마지막 필터와 세션 순서는 브라우저에 저장된다.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="auto-toggle" class="rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink-800">자동 시작</button>
+          <button id="auto-reset" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">처음부터</button>
+        </div>
+      </div>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        <div class="rounded-2xl border border-ink-200 bg-white p-4">
+          <p class="text-xs uppercase tracking-[0.16em] text-ink-500">현재 진행</p>
+          <p id="auto-progress" class="mt-2 text-lg font-semibold text-ink-950">1 / 10</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-white p-4">
+          <p class="text-xs uppercase tracking-[0.16em] text-ink-500">현재 단어</p>
+          <p id="auto-word" class="mt-2 text-lg font-semibold text-ink-950">배경</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-white p-4">
+          <p class="text-xs uppercase tracking-[0.16em] text-ink-500">현재 난도</p>
+          <p id="auto-level" class="mt-2 text-lg font-semibold text-ink-950">쉬움</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-white p-4">
+          <p class="text-xs uppercase tracking-[0.16em] text-ink-500">진행 상태</p>
+          <p id="auto-state" class="mt-2 text-lg font-semibold text-ink-950">멈춤</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-white p-4">
+          <p class="text-xs uppercase tracking-[0.16em] text-ink-500">다음 전환</p>
+          <p id="auto-next" class="mt-2 text-lg font-semibold text-ink-950">6초 뒤</p>
+        </div>
+      </div>
+      <div class="mt-5 rounded-[1.5rem] border border-ink-200 bg-white p-5">
+        <p id="auto-question" class="text-base leading-7 text-ink-800">질문: 이 단어를 읽을 때 떠올릴 역할은 무엇인가?</p>
+        <div class="mt-4 grid gap-4 lg:grid-cols-[1fr_0.8fr]">
+          <div>
+            <label class="block text-sm font-semibold text-ink-900">내 답</label>
+            <textarea id="auto-answer" class="mt-2 min-h-24 w-full rounded-lg border border-ink-200 bg-ink-50 p-3 text-sm outline-none focus:border-accent-400 focus:ring-4 focus:ring-accent-100" placeholder="한 문장으로 적기"></textarea>
+          </div>
+          <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+            <p class="text-sm font-semibold text-ink-900">예시 답</p>
+            <p id="auto-answer-key" class="mt-2 text-sm leading-7 text-ink-700"></p>
+            <p id="auto-note" class="mt-3 text-xs uppercase tracking-[0.16em] text-ink-500"></p>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button id="auto-show" class="rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink-800">정답 보기</button>
+          <button id="auto-next-btn" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">다음 장</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Session card</p>
+          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">지금 푸는 카드</h2>
+          <p class="mt-2 text-sm leading-6 text-ink-500">먼저 답을 말하고, 그 다음에 예시 답을 확인한다.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="prev-btn" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">이전</button>
+          <button id="show-btn" class="rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink-800">정답 보기</button>
+          <button id="next-btn" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">다음</button>
+          <button id="shuffle-btn" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">섞기</button>
+        </div>
+      </div>
+      <article class="mt-5 rounded-[1.5rem] border border-ink-200 bg-ink-50 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p id="card-meta" class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-500">001 · easy · 일반어</p>
+            <h3 id="card-word" class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">배경</h3>
+          </div>
+          <span id="card-badge" class="rounded-full border border-accent-200 bg-accent-50 px-3 py-1 text-xs font-semibold text-accent-800">쉬움</span>
+        </div>
+        <p id="card-prompt" class="mt-4 text-base leading-7 text-ink-800">질문: 이 단어를 읽을 때 떠올릴 역할은 무엇인가?</p>
+        <div class="mt-4 grid gap-4 lg:grid-cols-[1fr_0.8fr]">
+          <div>
+            <label class="block text-sm font-semibold text-ink-900">내 답</label>
+            <textarea id="answer-input" class="mt-2 min-h-28 w-full rounded-lg border border-ink-200 bg-white p-3 text-sm outline-none focus:border-accent-400 focus:ring-4 focus:ring-accent-100" placeholder="한 문장으로 적기"></textarea>
+          </div>
+          <div class="rounded-2xl border border-ink-200 bg-white p-4">
+            <p class="text-sm font-semibold text-ink-900">예시 답</p>
+            <p id="card-answer" class="mt-2 text-sm leading-7 text-ink-700"></p>
+            <p id="card-note" class="mt-3 text-xs uppercase tracking-[0.16em] text-ink-500"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <details class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <summary class="cursor-pointer list-none">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Card bank</p>
+            <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">100개 단어 드릴</h2>
+          </div>
+          <p class="text-sm text-ink-500">필요할 때만 펼치기</p>
+        </div>
+      </summary>
+      <div id="deck-grid" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+    </details>
+  </main>
+
+  <script>
+    (function () {
+      const words = [
+        { word: "배경", level: "easy", kind: "일반어", answer: "글이나 상황을 이해하기 전에 먼저 알아야 하는 앞사정.", note: "앞사정을 잡아주면 읽는 방향이 선명해진다." },
+        { word: "구조", level: "easy", kind: "일반어", answer: "글의 뼈대와 흐름.", note: "순서와 관계를 보는 데 쓴다." },
+        { word: "예시", level: "easy", kind: "일반어", answer: "설명을 실제 장면으로 보여주는 사례.", note: "추상어를 구체화할 때 쓴다." },
+        { word: "기준", level: "easy", kind: "일반어", answer: "맞고 틀림을 가르는 잣대.", note: "평가나 판단의 출발점." },
+        { word: "목적", level: "easy", kind: "일반어", answer: "무엇을 찾거나 하려는지 먼저 정하게 하는 말.", note: "읽기 전에 방향을 정하게 한다." },
+        { word: "핵심", level: "easy", kind: "일반어", answer: "가장 중요한 정보.", note: "요지 회수에 자주 쓰인다." },
+        { word: "조건", level: "easy", kind: "일반어", answer: "먼저 충족되어야 하는 기준.", note: "행동 전에 확인할 내용." },
+        { word: "순서", level: "easy", kind: "일반어", answer: "어떤 단계부터 진행할지 알려주는 말.", note: "절차를 볼 때 중요하다." },
+        { word: "이유", level: "easy", kind: "일반어", answer: "왜 그런지 설명하는 근거.", note: "주장 뒤를 받쳐준다." },
+        { word: "주의", level: "easy", kind: "일반어", answer: "놓치지 말아야 할 점.", note: "예외나 함정을 잡는다." },
+        { word: "비교", level: "easy", kind: "일반어", answer: "두 대상을 놓고 차이를 보는 것.", note: "선택이나 판정에 쓰인다." },
+        { word: "변화", level: "easy", kind: "일반어", answer: "이전과 달라진 점.", note: "전후 차이를 본다." },
+        { word: "정리", level: "easy", kind: "일반어", answer: "흩어진 내용을 묶어 이해하기 쉽게 만드는 것.", note: "요약과 비슷하지만 더 넓다." },
+        { word: "요약", level: "easy", kind: "일반어", answer: "핵심만 짧게 줄이는 것.", note: "핵심어 회수에 가깝다." },
+        { word: "확인", level: "easy", kind: "일반어", answer: "맞는지 다시 보는 것.", note: "재독 게이트와 연결된다." },
+        { word: "문장", level: "easy", kind: "일반어", answer: "의미가 하나로 이어진 말의 묶음.", note: "끊어 읽기의 기본 단위." },
+        { word: "문단", level: "easy", kind: "일반어", answer: "여러 문장이 모여 하나의 생각을 이룬 묶음.", note: "핵심 주장을 찾을 때 본다." },
+        { word: "단서", level: "easy", kind: "일반어", answer: "답을 찾게 해주는 작은 힌트.", note: "문맥 추론에 중요하다." },
+        { word: "사례", level: "easy", kind: "일반어", answer: "실제 예나 경우.", note: "예시와 비슷하지만 실제성에 가깝다." },
+        { word: "현상", level: "easy", kind: "일반어", answer: "겉으로 드러난 모습이나 상태.", note: "원인과 짝으로 자주 나온다." },
+        { word: "원인", level: "medium", kind: "일반어", answer: "어떤 결과를 만든 이유.", note: "문장 관계를 파악할 때 중요하다." },
+        { word: "결과", level: "medium", kind: "일반어", answer: "원인 뒤에 생긴 변화.", note: "결론이나 효과와 닮았다." },
+        { word: "범위", level: "medium", kind: "일반어", answer: "어디까지 포함되는지의 한계.", note: "적용 대상을 볼 때 쓴다." },
+        { word: "예외", level: "medium", kind: "일반어", answer: "기본 규칙에서 빠지는 경우.", note: "안내문에서 자주 나온다." },
+        { word: "근거", level: "medium", kind: "일반어", answer: "주장을 받치는 이유나 증거.", note: "논증문 핵심." },
+        { word: "단락", level: "medium", kind: "일반어", answer: "글에서 하나의 생각을 담은 구역.", note: "결론과 근거를 나눌 때 쓴다." },
+        { word: "주장", level: "medium", kind: "일반어", answer: "글에서 말하려는 입장이나 결론.", note: "읽기 목표의 중심." },
+        { word: "전환", level: "medium", kind: "일반어", answer: "방향이나 상태가 바뀌는 것.", note: "방식에서 방식으로 바뀔 때 쓴다." },
+        { word: "설명", level: "medium", kind: "일반어", answer: "내용을 알기 쉽게 풀어주는 것.", note: "이해를 돕는 용도." },
+        { word: "비중", level: "medium", kind: "일반어", answer: "전체에서 차지하는 중요도.", note: "무엇을 더 크게 볼지 정한다." },
+        { word: "관계", level: "medium", kind: "일반어", answer: "서로 연결되어 있는 방식.", note: "문단 핵심어 회수에서 중요." },
+        { word: "판정", level: "medium", kind: "일반어", answer: "기준에 따라 결과를 정하는 것.", note: "continue / switch / stop에 해당." },
+        { word: "선택", level: "medium", kind: "일반어", answer: "여럿 중 하나를 고르는 것.", note: "훈련 카드나 우선순위에서 쓴다." },
+        { word: "추적", level: "medium", kind: "일반어", answer: "흐름을 따라가며 살피는 것.", note: "변화량이나 관계를 볼 때 쓴다." },
+        { word: "저장", level: "medium", kind: "일반어", answer: "나중을 위해 남겨 두는 것.", note: "기억이나 캐시 설명에 나온다." },
+        { word: "회수", level: "medium", kind: "일반어", answer: "잊었던 것을 다시 꺼내는 것.", note: "retrieval practice의 핵심 동작." },
+        { word: "기억", level: "medium", kind: "일반어", answer: "한번 본 것을 다시 떠올리는 능력.", note: "반복 학습과 연결된다." },
+        { word: "적용", level: "medium", kind: "일반어", answer: "배운 것을 실제 상황에 쓰는 것.", note: "study 모드와 연결된다." },
+        { word: "대상", level: "medium", kind: "일반어", answer: "무엇을 향해 하거나 보는지의 대상.", note: "분석할 때 범위를 잡는다." },
+        { word: "목표", level: "medium", kind: "일반어", answer: "달성하려는 결과.", note: "목적과 비슷하지만 더 결과 지향적." },
+        { word: "맥락", level: "medium", kind: "일반어", answer: "말이나 글을 이해하는 데 필요한 앞뒤 상황.", note: "단어 뜻을 정할 때 중요하다." },
+        { word: "중단", level: "medium", kind: "일반어", answer: "하던 것을 멈추는 것.", note: "안전 신호가 나오면 필요하다." },
+        { word: "안정", level: "medium", kind: "일반어", answer: "크게 흔들리지 않는 상태.", note: "학습 상태 점검에 쓴다." },
+        { word: "균형", level: "medium", kind: "일반어", answer: "서로 다른 요소가 한쪽으로 치우치지 않는 상태.", note: "속도와 이해도를 함께 볼 때 중요하다." },
+        { word: "분석", level: "hard", kind: "일반어", answer: "복잡한 것을 나누어 자세히 보는 것.", note: "문장 구조와 관계를 볼 때 쓰인다." },
+        { word: "논증", level: "hard", kind: "일반어", answer: "주장을 이유로 뒷받침하는 글쓰기 또는 읽기 방식.", note: "근거 구조를 본다." },
+        { word: "비유", level: "hard", kind: "일반어", answer: "직접 말하지 않고 다른 것으로 설명하는 것.", note: "추상 개념 이해에 도움." },
+        { word: "반론", level: "hard", kind: "일반어", answer: "주장에 반대하는 의견.", note: "주장-근거 구조를 볼 때 중요." },
+        { word: "전제", level: "hard", kind: "일반어", answer: "결론 앞에 깔린 기본 가정.", note: "숨은 조건을 찾을 때 본다." },
+        { word: "가정", level: "hard", kind: "일반어", answer: "사실이라고 먼저 놓고 보는 것.", note: "전제와 비슷하다." },
+        { word: "해석", level: "hard", kind: "일반어", answer: "보이는 내용을 뜻으로 풀어내는 것.", note: "추론이 들어간다." },
+        { word: "추론", level: "hard", kind: "일반어", answer: "직접 쓰지 않은 내용을 논리로 알아내는 것.", note: "문맥 읽기의 핵심." },
+        { word: "우선", level: "hard", kind: "일반어", answer: "다른 것보다 먼저.", note: "순위 결정에서 자주 나온다." },
+        { word: "조건부", level: "hard", kind: "일반어", answer: "조건이 붙어 있는 상태.", note: "예외나 제한과 함께 본다." },
+        { word: "허용", level: "hard", kind: "일반어", answer: "하게 두는 것.", note: "재독 게이트나 규칙에서 중요." },
+        { word: "제한", level: "hard", kind: "일반어", answer: "할 수 있는 범위를 줄이는 것.", note: "권고와 금지를 구분할 때 본다." },
+        { word: "회피", level: "hard", kind: "일반어", answer: "부딪히지 않으려고 피하는 것.", note: "읽기 어려움과 연결될 수 있다." },
+        { word: "압박", level: "hard", kind: "일반어", answer: "심리적으로 누르는 힘.", note: "속도 강제와 관련된다." },
+        { word: "정확", level: "hard", kind: "일반어", answer: "틀리지 않고 맞는 것.", note: "읽기 평가의 핵심 기준." },
+        { word: "선명", level: "hard", kind: "일반어", answer: "분명하고 흐리지 않은 상태.", note: "질문이 선명해야 재독이 줄어든다." },
+        { word: "압축", level: "hard", kind: "일반어", answer: "길거나 큰 것을 짧고 작게 줄이는 것.", note: "요약과 연결된다." },
+        { word: "확장", level: "hard", kind: "일반어", answer: "범위나 내용을 넓히는 것.", note: "작은 카드에서 큰 세트로 갈 때." },
+        { word: "조정", level: "hard", kind: "일반어", answer: "상황에 맞게 바꾸는 것.", note: "훈련 강도와 난도에 쓴다." },
+        { word: "유지", level: "hard", kind: "일반어", answer: "계속 같은 상태로 두는 것.", note: "기준선을 지킬 때 중요." },
+        { word: "전이", level: "hard", kind: "일반어", answer: "한 상황에서 익힌 것이 다른 상황으로 옮겨가는 것.", note: "장르 전이와 연결된다." },
+        { word: "감시", level: "hard", kind: "일반어", answer: "계속 살펴보는 것.", note: "자기감시가 너무 높아지면 문제." },
+        { word: "기능", level: "hard", kind: "일반어", answer: "무엇을 하게 만드는 역할.", note: "단어 드릴에서 역할 질문과 연결." },
+        { word: "요점", level: "hard", kind: "일반어", answer: "핵심 내용의 가장 짧은 표현.", note: "짧은 글 회수에 중요." },
+        { word: "단계", level: "hard", kind: "일반어", answer: "순서의 한 칸.", note: "절차 설명에서 자주 나온다." },
+        { word: "정리", level: "hard", kind: "일반어", answer: "흩어진 내용을 묶어 보기 쉽게 만드는 것.", note: "요약보다 넓은 행동." },
+        { word: "반복", level: "hard", kind: "일반어", answer: "같은 것을 다시 하는 것.", note: "학습과 조절의 핵심 수단." },
+        { word: "비교", level: "hard", kind: "일반어", answer: "둘 이상을 놓고 차이와 공통점을 보는 것.", note: "평가와 전이에서 자주 쓴다." },
+        { word: "질문", level: "hard", kind: "일반어", answer: "알고 싶은 것을 물어보는 말.", note: "모든 드릴의 시작점." },
+        { word: "답변", level: "hard", kind: "일반어", answer: "질문에 대한 회수된 결과.", note: "짧고 정확하게 쓰는 것이 좋다." },
+        { word: "효과", level: "hard", kind: "일반어", answer: "어떤 일의 결과로 나타나는 작용.", note: "훈련이 실제로 도움이 되는지 볼 때." },
+        { word: "기록", level: "hard", kind: "일반어", answer: "일어난 일이나 수치를 남기는 것.", note: "다음 선택을 돕는다." },
+        { word: "패턴", level: "hard", kind: "일반어", answer: "반복되어 보이는 모양이나 흐름.", note: "시작 패턴을 볼 때 쓴다." },
+        { word: "신호", level: "hard", kind: "일반어", answer: "무언가를 알려주는 표시.", note: "중단 신호, 전환 신호가 여기에 해당." },
+        { word: "속도", level: "medium", kind: "일반어", answer: "글을 읽는 빠르기.", note: "이해도와 같이 봐야 한다." },
+        { word: "이해", level: "easy", kind: "일반어", answer: "글의 뜻을 알아차리는 것.", note: "속도보다 먼저 확인한다." },
+        { word: "집중", level: "easy", kind: "일반어", answer: "한 가지에 주의를 모으는 것.", note: "훈련의 안정성에 중요하다." },
+        { word: "부담", level: "medium", kind: "일반어", answer: "마음이나 몸에 느껴지는 무게.", note: "훈련 강도를 조절할 때 쓴다." },
+        { word: "피로", level: "easy", kind: "일반어", answer: "오래 하거나 쓰면 생기는 지침.", note: "중단 기준에서 핵심 신호." },
+        { word: "재독", level: "easy", kind: "일반어", answer: "같은 부분을 다시 읽는 것.", note: "조절 대상이지 무조건 나쁜 것은 아니다." },
+        { word: "모드", level: "medium", kind: "일반어", answer: "읽는 방식의 종류.", note: "scan / skim / read / study와 연결된다." },
+        { word: "전략", level: "medium", kind: "일반어", answer: "목표를 이루기 위한 방법.", note: "글 종류에 따라 바뀐다." },
+        { word: "과정", level: "easy", kind: "일반어", answer: "일이 진행되는 흐름.", note: "결과보다 먼저 본다." },
+        { word: "판단", level: "medium", kind: "일반어", answer: "기준을 따라 생각해 정하는 것.", note: "판정과 가깝다." },
+        { word: "지원", level: "medium", kind: "일반어", answer: "필요한 도움을 주는 것.", note: "읽기 환경 조정에 자주 쓰인다." },
+        { word: "환경", level: "easy", kind: "일반어", answer: "사람이나 일이 놓인 주변 조건.", note: "훈련 효과에 큰 영향을 준다." },
+        { word: "습관", level: "easy", kind: "일반어", answer: "자주 반복되어 굳어진 행동.", note: "읽기 방식에도 적용된다." },
+        { word: "결정", level: "medium", kind: "일반어", answer: "여러 선택지 중 하나를 고르는 일.", note: "continue / switch / stop 같은 판정과 연결." },
+        { word: "목록", level: "easy", kind: "일반어", answer: "항목을 줄지어 적은 것.", note: "카드나 단계 정리에 쓴다." },
+        { word: "개선", level: "medium", kind: "일반어", answer: "더 낫게 바꾸는 것.", note: "기준선과 비교해야 보인다." },
+        { word: "측정", level: "medium", kind: "일반어", answer: "수치나 기록으로 살피는 것.", note: "평가의 출발점." },
+        { word: "비율", level: "medium", kind: "일반어", answer: "전체에 대한 부분의 상대적 크기.", note: "오답률이나 재독률을 볼 때 쓴다." },
+        { word: "반응", level: "medium", kind: "일반어", answer: "자극이나 상황에 대해 보이는 작용.", note: "읽을 때 피로 반응을 본다." },
+        { word: "변수", level: "hard", kind: "일반어", answer: "결과에 영향을 주는 바뀌는 요소.", note: "글 난도, 피로, 시간대가 여기에 해당." },
+        { word: "구분", level: "easy", kind: "일반어", answer: "서로 다른 것을 나누는 것.", note: "정상/문제 상황, 쉬움/어려움 판정에 쓴다." },
+        { word: "형태", level: "medium", kind: "일반어", answer: "겉으로 드러난 모양이나 방식.", note: "읽기 패턴을 볼 때 중요하다." },
+      ];
+
+      const deckGrid = document.getElementById("deck-grid");
+      const currentCard = document.getElementById("current-card");
+      const currentLevel = document.getElementById("current-level");
+      const currentCount = document.getElementById("current-count");
+      const cardMeta = document.getElementById("card-meta");
+      const cardWord = document.getElementById("card-word");
+      const cardPrompt = document.getElementById("card-prompt");
+      const cardAnswer = document.getElementById("card-answer");
+      const cardNote = document.getElementById("card-note");
+      const cardBadge = document.getElementById("card-badge");
+      const answerInput = document.getElementById("answer-input");
+      const showBtn = document.getElementById("show-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const prevBtn = document.getElementById("prev-btn");
+      const shuffleBtn = document.getElementById("shuffle-btn");
+      const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+      const autoToggle = document.getElementById("auto-toggle");
+      const autoReset = document.getElementById("auto-reset");
+      const autoProgress = document.getElementById("auto-progress");
+      const autoWord = document.getElementById("auto-word");
+      const autoLevel = document.getElementById("auto-level");
+      const autoState = document.getElementById("auto-state");
+      const autoNext = document.getElementById("auto-next");
+      const autoQuestion = document.getElementById("auto-question");
+      const autoAnswer = document.getElementById("auto-answer");
+      const autoAnswerKey = document.getElementById("auto-answer-key");
+      const autoNote = document.getElementById("auto-note");
+      const autoShow = document.getElementById("auto-show");
+      const autoNextBtn = document.getElementById("auto-next-btn");
+      const STORAGE_KEY = "subvoc-word-drills-state-v1";
+
+      let currentFilter = "all";
+      let currentIndex = 0;
+      let visibleCards = [];
+      let revealed = false;
+      let autoDeck = [];
+      let autoIndex = 0;
+      let autoRunning = false;
+      let autoTimer = null;
+
+      function badgeText(level) {
+        return level === "easy" ? "쉬움" : level === "medium" ? "보통" : "어려움";
+      }
+
+      function getAutoDeck() {
+        return (visibleCards.length ? visibleCards : words).slice(0, 10);
+      }
+
+      function findWord(word) {
+        return words.find((item) => item.word === word);
+      }
+
+      function restoreOrder(order, fallback) {
+        if (!Array.isArray(order) || order.length === 0) {
+          return fallback.slice();
+        }
+        const mapped = order.map(findWord).filter(Boolean);
+        return mapped.length ? mapped : fallback.slice();
+      }
+
+      function clampIndex(index, length) {
+        if (!length) return 0;
+        const value = Number.isFinite(index) ? index : 0;
+        return ((value % length) + length) % length;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              filter: currentFilter,
+              currentIndex,
+              visibleWords: visibleCards.map((item) => item.word),
+              autoWords: autoDeck.map((item) => item.word),
+              autoIndex,
+              autoRunning,
+            }),
+          );
+        } catch (error) {
+          // storage can fail in private or restricted modes; ignore safely
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function shuffle(items) {
+        const copy = items.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function applyFilter(level) {
+        currentFilter = level;
+        syncFilterButtons(level);
+        visibleCards = currentFilter === "all" ? words.slice() : words.filter((word) => word.level === currentFilter);
+        currentCount.textContent = `${visibleCards.length}장`;
+        currentIndex = 0;
+        renderSessionCard();
+        renderDeck();
+        resetAutoDeck();
+        saveState();
+      }
+
+      function syncFilterButtons(level) {
+        filterButtons.forEach((btn) => {
+          const active = btn.dataset.filter === level;
+          btn.classList.toggle("bg-ink-900", active);
+          btn.classList.toggle("text-white", active);
+          btn.classList.toggle("bg-white", !active);
+          btn.classList.toggle("text-ink-700", !active);
+        });
+      }
+
+      function renderSessionCard() {
+        if (!visibleCards.length) {
+          visibleCards = words.slice();
+        }
+        const item = visibleCards[currentIndex % visibleCards.length];
+        currentCard.textContent = `${String(currentIndex + 1).padStart(3, "0")} / ${String(visibleCards.length).padStart(3, "0")}`;
+        currentLevel.textContent = badgeText(item.level);
+        cardMeta.textContent = `${String(currentIndex + 1).padStart(3, "0")} · ${item.level} · ${item.kind}`;
+        cardWord.textContent = item.word;
+        cardPrompt.textContent = `질문: 이 단어를 읽을 때 떠올릴 역할은 무엇인가?`;
+        cardAnswer.textContent = item.answer;
+        cardNote.textContent = item.note;
+        cardBadge.textContent = badgeText(item.level);
+        revealed = false;
+        answerInput.value = "";
+        answerInput.placeholder = `예: ${item.word}의 역할을 한 문장으로 적기`;
+      }
+
+      function renderDeck() {
+        const items = visibleCards.slice(0, 100);
+        deckGrid.innerHTML = "";
+        items.forEach((item, index) => {
+          const details = document.createElement("details");
+          details.className = "rounded-2xl border border-ink-200 bg-ink-50 p-4";
+          details.innerHTML = `
+            <summary class="cursor-pointer list-none">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-500">${String(index + 1).padStart(3, "0")} · ${item.level}</p>
+                  <p class="mt-2 text-xl font-semibold text-ink-950">${item.word}</p>
+                  <p class="mt-2 text-sm leading-6 text-ink-700">질문: 이 단어의 역할은 무엇인가?</p>
+                </div>
+                <span class="rounded-full border border-ink-200 bg-white px-3 py-1 text-xs font-semibold text-ink-600">열기</span>
+              </div>
+            </summary>
+            <div class="mt-4 rounded-2xl border border-ink-200 bg-white p-4">
+              <p class="text-sm font-semibold text-ink-900">예시 답</p>
+              <p class="mt-2 text-sm leading-6 text-ink-700">${item.answer}</p>
+              <p class="mt-3 text-xs uppercase tracking-[0.16em] text-ink-500">${item.note}</p>
+            </div>
+          `;
+          deckGrid.appendChild(details);
+        });
+      }
+
+      function renderAutoSession() {
+        if (!autoDeck.length) {
+          autoDeck = getAutoDeck();
+        }
+        const item = autoDeck[autoIndex % autoDeck.length];
+        autoProgress.textContent = `${String(autoIndex + 1).padStart(2, "0")} / ${String(autoDeck.length).padStart(2, "0")}`;
+        autoWord.textContent = item.word;
+        autoLevel.textContent = badgeText(item.level);
+        autoState.textContent = autoRunning ? "자동" : "멈춤";
+        autoNext.textContent = autoRunning ? "6초마다" : "멈춤";
+        autoQuestion.textContent = "질문: 이 단어를 읽을 때 떠올릴 역할은 무엇인가?";
+        autoAnswer.value = "";
+        autoAnswer.placeholder = `예: ${item.word}의 역할을 한 문장으로 적기`;
+        autoAnswerKey.textContent = item.answer;
+        autoNote.textContent = item.note;
+        saveState();
+      }
+
+      function resetAutoDeck() {
+        autoDeck = getAutoDeck();
+        autoIndex = 0;
+        renderAutoSession();
+        saveState();
+      }
+
+      function clearAutoTimer() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function setAutoRunning(running) {
+        autoRunning = running;
+        autoToggle.textContent = running ? "자동 멈춤" : "자동 시작";
+        autoState.textContent = running ? "자동" : "멈춤";
+        autoNext.textContent = running ? "6초마다" : "멈춤";
+        clearAutoTimer();
+        if (running) {
+          autoTimer = setInterval(() => {
+            autoIndex = (autoIndex + 1) % autoDeck.length;
+            renderAutoSession();
+          }, 6000);
+        }
+        saveState();
+      }
+
+      function advanceAuto() {
+        autoIndex = (autoIndex + 1) % autoDeck.length;
+        renderAutoSession();
+      }
+
+      showBtn.addEventListener("click", () => {
+        if (!revealed) {
+          revealCurrent();
+        }
+      });
+
+      function revealCurrent() {
+        if (revealed) return;
+        revealed = true;
+        const current = visibleCards[currentIndex % visibleCards.length];
+        answerInput.value = current.answer;
+      }
+
+      nextBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % visibleCards.length;
+        renderSessionCard();
+        saveState();
+      });
+
+      prevBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + visibleCards.length) % visibleCards.length;
+        renderSessionCard();
+        saveState();
+      });
+
+      shuffleBtn.addEventListener("click", () => {
+        visibleCards = shuffle(visibleCards);
+        currentIndex = 0;
+        renderSessionCard();
+        renderDeck();
+        resetAutoDeck();
+        saveState();
+      });
+
+      filterButtons.forEach((button) => button.addEventListener("click", () => applyFilter(button.dataset.filter)));
+
+      answerInput.addEventListener("focus", () => {
+        if (currentFilter === "all") {
+          // keep current card visible
+        }
+      });
+
+      autoShow.addEventListener("click", () => {
+        const current = autoDeck[autoIndex % autoDeck.length];
+        autoAnswer.value = current.answer;
+        saveState();
+      });
+
+      autoNextBtn.addEventListener("click", () => {
+        advanceAuto();
+        saveState();
+      });
+      autoToggle.addEventListener("click", () => setAutoRunning(!autoRunning));
+      autoReset.addEventListener("click", () => {
+        resetAutoDeck();
+        setAutoRunning(false);
+        saveState();
+      });
+
+      // initial state
+      const savedState = loadState();
+      if (savedState && typeof savedState === "object") {
+        currentFilter = ["all", "easy", "medium", "hard"].includes(savedState.filter) ? savedState.filter : "all";
+        visibleCards = restoreOrder(savedState.visibleWords, currentFilter === "all" ? words : words.filter((word) => word.level === currentFilter));
+        currentIndex = clampIndex(savedState.currentIndex, visibleCards.length);
+        autoDeck = restoreOrder(savedState.autoWords, getAutoDeck());
+        autoIndex = clampIndex(savedState.autoIndex, autoDeck.length);
+        autoRunning = Boolean(savedState.autoRunning);
+      } else {
+        visibleCards = words.slice();
+        currentIndex = 0;
+        autoDeck = getAutoDeck();
+        autoIndex = 0;
+        autoRunning = false;
+      }
+      syncFilterButtons(currentFilter);
+      currentCount.textContent = `${visibleCards.length}장`;
+      renderSessionCard();
+      renderDeck();
+      renderAutoSession();
+      setAutoRunning(autoRunning);
+      saveState();
+    })();  </script>
+</body>
+</html>

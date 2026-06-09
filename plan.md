@@ -2,7 +2,7 @@
 
 ## Current State
 
-Date: 2026-06-05
+Date: 2026-06-09
 
 Completed drafts:
 
@@ -22,6 +22,8 @@ Completed drafts:
 - M13 Genre Practice: complete
 - M14 Web Page Split: complete
 - M15 Basic Training Page: complete
+- M16 Word Drill Page: complete
+- M17 Harness Redesign: in progress
 
 Primary files:
 
@@ -33,6 +35,22 @@ Primary files:
 - `note.html`: full research memory and decision log
 - `guide.html`: user-facing 7-day practical guide
 - `basic-training.html`: foundational training page
+- `training-materials.html`: mobile training materials
+- `word-drills.html`: word-only drill page with 100 cards
+- `harness-index.html`: harness engineering experimental entry point
+- `harness-design.html`: harness architecture notes
+- `harness-manifest.json`: machine-readable branch manifest
+- `harness-checklist.html`: internal harness validation checklist
+- `harness-compare.html`: main vs harness comparison view
+- `harness-status.html`: live manifest status view
+- `harness-workflow.html`: harness edit/validate/record loop
+- `harness-mini.html`: harness shortest pre-edit check
+- `harness-validate.mjs`: executable harness validation script
+- `harness-manifest.json`: version 7 with reason/impact changelog and release comparison
+- `harness-smoke.html`: full harness smoke test page, structural gate before release approval
+- `release-gate.html`: final shared entry point that links smoke and release approval
+- `harness-history.html`: full release archive with latest-release summary
+- `harness-release-compare.html`: latest-vs-previous release comparison
 - `assessment.html`: baseline and tracking forms
 - `evidence.html`: research summary and claims
 - `interventions.html`: standalone intervention card library
@@ -302,4 +320,4 @@ Do not edit files.
 
 ## Immediate Next Action
 
-Next useful milestone: use `release-checklist.html` for a final release pass, then share only after one last human review of medical/educational caveats.
+Next useful milestone: use `release-gate.html` as the shared entry point, then `harness-smoke.html` as the structural gate, then `release-checklist.html` for the final release pass, then share only after one last human review of medical/educational caveats.

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harness Redesign - Design</title>
+  <meta name="description" content="하네스 엔지니어링으로 다시 설계한 속발음 독해 툴킷의 구조 문서." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+          },
+          colors: {
+            accent: { 50: "#eff6ff", 100: "#dbeafe", 200: "#bfdbfe", 300: "#93c5fd", 400: "#60a5fa", 500: "#3b82f6", 600: "#2563eb", 700: "#1d4ed8", 800: "#1e40af", 900: "#1e3a8a" },
+            ink: { 50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155", 800: "#1e293b", 900: "#0f172a" },
+            mint: { 50: "#ecfeff", 100: "#cffafe", 200: "#a5f3fc", 300: "#67e8f9", 400: "#22d3ee", 500: "#06b6d4", 600: "#0891b2", 700: "#0e7490", 800: "#155e75", 900: "#164e63" },
+          },
+          boxShadow: { soft: "0 18px 50px -30px rgba(15, 23, 42, 0.25)" },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+  <script src="subvoc-common.js"></script>
+</head>
+<body class="bg-ink-50 text-ink-900 antialiased">
+  <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Harness design</p>
+        <h1 class="text-xl font-semibold tracking-tight text-ink-950">하네스 재설계 문서</h1>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="harness-index.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">하네스 홈</a>
+        <a href="README.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">README</a>
+        <a href="library.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">Library</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <section class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Purpose</p>
+      <h2 class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">문서는 작게, 검증은 단단하게</h2>
+      <p class="mt-4 text-sm leading-7 text-ink-600">
+        하네스 버전은 기존 툴킷을 유지하되, 에이전트가 더 잘 움직이도록 구조를 다시 세운 실험판이다.
+        핵심은 지도, 검증, 기록을 분리해서 각 역할이 서로를 덜 방해하게 만드는 것이다.
+      </p>
+    </section>
+
+    <section class="mt-6 grid gap-4 md:grid-cols-2">
+      <div class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-sm font-semibold text-ink-900">Entry</p>
+        <p class="mt-2 text-sm leading-6 text-ink-600">하네스 홈은 전체 구조를 보여주고, 본문은 각 문서로 분리한다.</p>
+      </div>
+      <div class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-sm font-semibold text-ink-900">Learning</p>
+        <p class="mt-2 text-sm leading-6 text-ink-600">가이드, 기본훈련, 훈련자료, 단어드릴을 별개 표면으로 둔다.</p>
+      </div>
+      <div class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-sm font-semibold text-ink-900">Measurement</p>
+        <p class="mt-2 text-sm leading-6 text-ink-600">평가, 샘플, 워크시트, 첫 주 흐름, 장르 전이를 모은다.</p>
+      </div>
+      <div class="rounded-2xl border border-ink-200 bg-white p-5 shadow-soft">
+        <p class="text-sm font-semibold text-ink-900">Policy</p>
+        <p class="mt-2 text-sm leading-6 text-ink-600">훈련 카드, 근거, 배포 체크리스트를 묶어 위험을 관리한다.</p>
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <h3 class="text-lg font-semibold text-ink-950">어디를 고칠지</h3>
+      <div class="mt-4 grid gap-3 md:grid-cols-2">
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">구조를 바꿀 때</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">`harness-design.html`과 `harness-manifest.json`을 먼저 고친다.</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">검증을 바꿀 때</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">`harness-checklist.html`과 `harness-validate.mjs`를 고친다.</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">현재 상태를 볼 때</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">`harness-status.html`을 연다.</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">편집 루프를 돌릴 때</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">`harness-workflow.html`를 따른다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <h3 class="text-lg font-semibold text-ink-950">운영 원칙</h3>
+      <ul class="mt-3 space-y-2 text-sm leading-6 text-ink-600">
+        <li>• 계획은 `plan.md`, 결정은 `note.md`에 남긴다.</li>
+        <li>• 새 페이지는 링크 검사와 안전 점검을 통과해야 한다.</li>
+        <li>• 브랜치 간 역할은 분리하고, 안정 버전과 실험 버전을 섞지 않는다.</li>
+        <li>• 에이전트는 초안을 만들고, 사람은 기준과 최종 판단을 맡는다.</li>
+        <li>• 하네스에서 고친 뒤에는 `node harness-validate.mjs`를 먼저 돌린다.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

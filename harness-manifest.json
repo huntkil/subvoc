@@ -1,0 +1,163 @@
+{
+  "branch": "harness-redesign",
+  "version": "7",
+  "purpose": "Agent-first redesign of the subvocalization toolkit",
+  "principles": [
+    "Keep the map short",
+    "Separate user, measurement, policy, and operating layers",
+    "Make verification mechanical",
+    "Record decisions in note.md",
+    "Keep main stable and harness-redesign experimental"
+  ],
+  "layers": {
+    "entry": [
+      "harness-index.html",
+      "library.html"
+    ],
+    "learning": [
+      "guide.html",
+      "basic-training.html",
+      "training-materials.html",
+      "word-drills.html"
+    ],
+    "measurement": [
+      "assessment.html",
+      "sample-materials.html",
+      "worksheet-pack.html",
+      "first-week-flow.html",
+      "genre-practice.html"
+    ],
+    "policy": [
+      "interventions.html",
+      "evidence.html",
+      "release-checklist.html"
+    ],
+    "operating": [
+      "agents.md",
+      "plan.md",
+      "note.md"
+    ]
+  },
+  "validation": [
+    "Verify links between pages",
+    "Check safety language for overclaiming",
+    "Confirm note.md and plan.md capture the current state",
+    "Ensure new pages have a single obvious use",
+    "Keep harness pages separate from main branch entry points"
+  ],
+  "changelog": [
+    {
+      "version": "7",
+      "items": [
+        {
+          "item": "Add harness-smoke.mjs as a full harness smoke test",
+          "reason": "The harness needs one higher-level check that ties home, status, history, and release compare together.",
+          "impact": "The branch can be checked as a whole instead of only page by page."
+        },
+        {
+          "item": "Expose the smoke test from the harness home and status pages",
+          "reason": "The quickest operational check should be visible from the two most used surfaces.",
+          "impact": "Users can launch the smoke test without hunting for the script path."
+        },
+        {
+          "item": "Teach the smoke test to compare the latest two release snapshots",
+          "reason": "The newest release view should be checked against the manifest, not just against static labels.",
+          "impact": "The comparison surface now has an automated consistency check."
+        },
+        {
+          "item": "Keep the smoke test separate from the page-level validator",
+          "reason": "Validation and smoke testing answer different questions and should stay decoupled.",
+          "impact": "The harness has both a structural check and a release-level check."
+        }
+      ]
+    },
+    {
+      "version": "6",
+      "items": [
+        {
+          "item": "Add harness-release-compare.html as a latest-vs-previous release view",
+          "reason": "The archive should surface the practical difference between the newest two releases.",
+          "impact": "Readers can compare the latest changes with the prior release without opening each history block."
+        },
+        {
+          "item": "Link the status page to the release comparison view",
+          "reason": "Current state should lead directly to the most decision-relevant comparison.",
+          "impact": "The live status page now points to both chronology and delta comparison."
+        },
+        {
+          "item": "Expose the compare view from the harness home page",
+          "reason": "The new comparison is a first-class navigation target.",
+          "impact": "The harness entry point can route readers into archive comparison immediately."
+        },
+        {
+          "item": "Teach the validation script to check the new comparison view",
+          "reason": "New surfaces need the same mechanical checks as the rest of the harness.",
+          "impact": "The compare page becomes part of the automated harness contract."
+        }
+      ]
+    },
+    {
+      "version": "5",
+      "items": [
+        {
+          "item": "Add a latest-release summary panel to harness-history.html",
+          "reason": "The archive should surface the newest release before the full expansion list.",
+          "impact": "Readers can see the current change theme without opening every release block."
+        },
+        {
+          "item": "Expose the newest release snapshot in harness-status.html",
+          "reason": "The live status page should mirror the archive at a glance.",
+          "impact": "Readers can move from current state to archive context without hunting for the latest version."
+        },
+        {
+          "item": "Show a compact what-changed-most callout above the archive",
+          "reason": "The first few deltas matter more than a long flat list.",
+          "impact": "The archive now highlights the most consequential changes before the detailed cards."
+        },
+        {
+          "item": "Link current state and archive as a two-way navigation pair",
+          "reason": "Status and history should reinforce each other instead of acting as separate dead ends.",
+          "impact": "The harness can move between snapshot and chronology with one click."
+        }
+      ]
+    },
+    {
+      "version": "4",
+      "items": [
+        {
+          "item": "Add harness-history.html as a full changelog viewer",
+          "reason": "The status page needs a dedicated archive for version history and release details.",
+          "impact": "Users can inspect the full manifest history without reading the status page."
+        },
+        {
+          "item": "Render changelog reason and impact as structured data",
+          "reason": "Historical edits need explicit rationale, not only a summary line.",
+          "impact": "The manifest now records why a change happened and what it changed."
+        },
+        {
+          "item": "Keep the mini-check and workflow split from the status page",
+          "reason": "Entry surfaces should stay short and specialized.",
+          "impact": "The harness keeps a smaller decision surface while preserving a full archive."
+        },
+        {
+          "item": "Link the status page to the history page",
+          "reason": "Current state should point directly to the archive when deeper context is needed.",
+          "impact": "The status view becomes a hub instead of a dead-end summary."
+        }
+      ]
+    }
+  ],
+  "entry_points": {
+    "home": "harness-index.html",
+    "design": "harness-design.html",
+    "manifest": "harness-manifest.json",
+    "compare": "harness-compare.html",
+    "checklist": "harness-checklist.html",
+    "status": "harness-status.html",
+    "workflow": "harness-workflow.html",
+    "mini": "harness-mini.html",
+    "history": "harness-history.html",
+    "release_compare": "harness-release-compare.html",
+    "smoke": "harness-smoke.html"
+  }
+}

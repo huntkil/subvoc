@@ -56,6 +56,7 @@
     [data-section].is-active { display: block; }
     .card-hidden { display: none !important; }
   </style>
+  <script src="subvoc-common.js"></script>
 </head>
 <body id="top" class="bg-ink-50 text-ink-900 antialiased">
   <div class="min-h-screen">
@@ -67,109 +68,120 @@
               <span class="text-sm font-bold">A</span>
             </div>
             <div>
-              <p class="text-sm font-semibold tracking-tight">Subvocalization Reading Toolkit App</p>
-              <p class="text-xs text-ink-500">필터 · 섹션 전환 · 체크리스트 · 카드 탐색</p>
+            <p class="text-sm font-semibold tracking-tight">Subvocalization Reading Toolkit App</p>
+            <p class="text-xs text-ink-500">한 세션만 진행</p>
             </div>
-            <span class="hidden rounded-full border border-ink-200 bg-ink-50 px-3 py-1 text-xs font-semibold text-ink-600 md:inline-flex">대시보드</span>
+            <span class="hidden rounded-full border border-ink-200 bg-ink-50 px-3 py-1 text-xs font-semibold text-ink-600 md:inline-flex">세션</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button data-nav="assessment" class="nav-btn rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">평가</button>
-            <button data-nav="images" class="nav-btn rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">이미지</button>
-            <button data-nav="cards" class="nav-btn rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">카드</button>
-            <button data-nav="content" class="nav-btn rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">본문 읽기</button>
-            <button data-nav="transfer" class="nav-btn rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">전이</button>
-            <button data-nav="safety" class="nav-btn rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">안전</button>
-            <a href="library.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">전체 본문</a>
-            <a href="index.html" class="rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink-800">문서 허브</a>
+            <button data-nav="dashboard" class="nav-btn rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">세션</button>
+            <details class="relative">
+              <summary class="list-none cursor-pointer rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">더 보기</summary>
+              <div class="absolute right-0 z-20 mt-2 w-52 rounded-2xl border border-ink-200 bg-white p-2 shadow-soft">
+                <button data-nav="content" class="nav-btn w-full rounded-xl px-3 py-2 text-left text-sm font-semibold text-ink-700 transition hover:bg-ink-50">본문</button>
+                <button data-nav="cards" class="nav-btn w-full rounded-xl px-3 py-2 text-left text-sm font-semibold text-ink-700 transition hover:bg-ink-50">카드</button>
+                <a href="library.html" class="block rounded-xl px-3 py-2 text-sm font-semibold text-ink-700 transition hover:bg-ink-50">전체 본문</a>
+                <a href="index.html" class="block rounded-xl px-3 py-2 text-sm font-semibold text-ink-700 transition hover:bg-ink-50">문서 허브</a>
+              </div>
+            </details>
           </div>
         </div>
       </div>
     </header>
 
     <main class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[18rem_minmax(0,1fr)_18rem] lg:px-8">
-      <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+      <aside class="order-2 space-y-4 lg:order-1 lg:sticky lg:top-24 lg:self-start">
         <section class="rounded-3xl border border-ink-200 bg-white p-5 shadow-soft">
-          <p class="text-sm font-semibold text-ink-900">Quick Search</p>
-          <label class="mt-3 block">
-            <span class="sr-only">카드 검색</span>
-            <input id="search" type="search" placeholder="카드/섹션 검색" class="w-full rounded-2xl border border-ink-200 bg-ink-50 px-4 py-3 text-sm text-ink-800 outline-none transition placeholder:text-ink-400 focus:border-accent-400 focus:bg-white focus:ring-4 focus:ring-accent-100" />
-          </label>
-          <p class="mt-3 text-xs leading-5 text-ink-500">검색은 카드 이름, 패턴, 장르, 안전 신호를 필터링한다.</p>
-        </section>
-
-        <section class="rounded-3xl border border-ink-200 bg-white p-5 shadow-soft">
-          <p class="text-sm font-semibold text-ink-900">Starting Patterns</p>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <button class="pattern-chip rounded-full border border-accent-200 bg-accent-50 px-3 py-2 text-xs font-semibold text-accent-800" data-pattern="all">전체</button>
-            <button class="pattern-chip rounded-full border border-ink-200 bg-white px-3 py-2 text-xs font-semibold text-ink-700" data-pattern="accurate-slow">느리지만 정확함</button>
-            <button class="pattern-chip rounded-full border border-ink-200 bg-white px-3 py-2 text-xs font-semibold text-ink-700" data-pattern="word-by-word">단어별 처리</button>
-            <button class="pattern-chip rounded-full border border-ink-200 bg-white px-3 py-2 text-xs font-semibold text-ink-700" data-pattern="reread">재독 과다</button>
-            <button class="pattern-chip rounded-full border border-ink-200 bg-white px-3 py-2 text-xs font-semibold text-ink-700" data-pattern="l2">외국어</button>
+          <p class="text-sm font-semibold text-ink-900">다음 한 걸음</p>
+          <div class="mt-4 rounded-2xl border border-accent-200 bg-accent-50 p-4">
+            <p class="text-xs uppercase tracking-[0.2em] text-accent-700">Start here</p>
+            <p class="mt-2 text-sm font-semibold text-ink-950">기본 훈련 한 세트</p>
+            <p class="mt-1 text-sm leading-6 text-ink-600">한 장 보고 답하고, 짧게 기록한다.</p>
+            <a href="basic-training.html" class="mt-4 inline-flex rounded-xl bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink-800">기본 훈련 열기</a>
           </div>
-        </section>
-
-        <section class="rounded-3xl border border-ink-200 bg-white p-5 shadow-soft">
-          <p class="text-sm font-semibold text-ink-900">Session Checklist</p>
-          <div class="mt-3 space-y-3 text-sm text-ink-700">
-            <label class="flex items-start gap-3">
-              <input type="checkbox" class="mt-1 h-4 w-4 rounded border-ink-300 text-accent-600 focus:ring-accent-300" />
-              <span>기준선을 기록했다.</span>
-            </label>
-            <label class="flex items-start gap-3">
-              <input type="checkbox" class="mt-1 h-4 w-4 rounded border-ink-300 text-accent-600 focus:ring-accent-300" />
-              <span>쉬운 글부터 시작했다.</span>
-            </label>
-            <label class="flex items-start gap-3">
-              <input type="checkbox" class="mt-1 h-4 w-4 rounded border-ink-300 text-accent-600 focus:ring-accent-300" />
-              <span>이해도와 비용을 함께 봤다.</span>
-            </label>
-            <label class="flex items-start gap-3">
-              <input type="checkbox" class="mt-1 h-4 w-4 rounded border-ink-300 text-accent-600 focus:ring-accent-300" />
-              <span>중단 신호를 확인했다.</span>
-            </label>
-          </div>
+          <a id="resumeLink" href="#" class="mt-4 hidden block rounded-2xl border border-accent-200 bg-accent-50 p-4 transition hover:border-accent-300 hover:bg-accent-100">
+            <p class="text-xs uppercase tracking-[0.2em] text-accent-700">Resume</p>
+            <p class="mt-2 text-sm font-semibold text-ink-950">이어하기</p>
+            <p id="resumeText" class="mt-1 text-sm leading-6 text-ink-600"></p>
+          </a>
+          <details class="mt-4 rounded-2xl border border-ink-200 bg-ink-50 p-4">
+            <summary class="cursor-pointer list-none text-sm font-semibold text-ink-900">보조 도구</summary>
+            <div class="mt-3 space-y-2 text-sm text-ink-600">
+              <label class="block">
+                <span class="sr-only">카드 검색</span>
+                <input id="search" type="search" placeholder="카드/섹션 검색" class="w-full rounded-2xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-800 outline-none transition placeholder:text-ink-400 focus:border-accent-400 focus:bg-white focus:ring-4 focus:ring-accent-100" />
+              </label>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button class="pattern-chip rounded-full border border-accent-200 bg-accent-50 px-3 py-2 text-xs font-semibold text-accent-800" data-pattern="all">전체</button>
+                <button class="pattern-chip rounded-full border border-ink-200 bg-white px-3 py-2 text-xs font-semibold text-ink-700" data-pattern="accurate-slow">느리지만 정확함</button>
+                <button class="pattern-chip rounded-full border border-ink-200 bg-white px-3 py-2 text-xs font-semibold text-ink-700" data-pattern="word-by-word">단어별 처리</button>
+                <button class="pattern-chip rounded-full border border-ink-200 bg-white px-3 py-2 text-xs font-semibold text-ink-700" data-pattern="reread">재독 과다</button>
+                <button class="pattern-chip rounded-full border border-ink-200 bg-white px-3 py-2 text-xs font-semibold text-ink-700" data-pattern="l2">외국어</button>
+              </div>
+              <div class="space-y-2 pt-1 text-sm text-ink-700">
+                <label class="flex items-start gap-3">
+                  <input type="checkbox" class="mt-1 h-4 w-4 rounded border-ink-300 text-accent-600 focus:ring-accent-300" />
+                  <span>기준선을 기록했다.</span>
+                </label>
+                <label class="flex items-start gap-3">
+                  <input type="checkbox" class="mt-1 h-4 w-4 rounded border-ink-300 text-accent-600 focus:ring-accent-300" />
+                  <span>이해도와 비용을 함께 봤다.</span>
+                </label>
+                <label class="flex items-start gap-3">
+                  <input type="checkbox" class="mt-1 h-4 w-4 rounded border-ink-300 text-accent-600 focus:ring-accent-300" />
+                  <span>필요한 때만 멈췄다.</span>
+                </label>
+              </div>
+            </div>
+          </details>
         </section>
       </aside>
 
-      <section class="space-y-6">
+      <section class="order-1 space-y-6 lg:order-2">
         <section id="dashboard" data-section class="is-active">
           <div class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
             <div class="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
               <div class="space-y-5">
                 <div class="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-3 py-1 text-xs font-semibold text-accent-800">
                   <span class="h-2 w-2 rounded-full bg-accent-500"></span>
-                  App version
+                  Session runner
                 </div>
                 <div class="space-y-3">
-                  <h1 class="text-4xl font-semibold tracking-tight text-ink-950 sm:text-5xl">속발음 독해 툴킷</h1>
+                  <h1 class="text-4xl font-semibold tracking-tight text-ink-950 sm:text-5xl">한 세션씩 읽는다</h1>
                   <p class="max-w-2xl text-lg leading-8 text-ink-600">
-                    이 버전은 문서를 읽기보다 조작하는 화면이다. 섹션을 바꾸고, 카드를 필터링하고, 안전 기준을 확인하면서
-                    실제 사용 순서를 빠르게 잡는다.
+                    기본 훈련을 열고, 읽고, 짧게 기록한다. 나머지는 필요할 때만 연다.
                   </p>
                 </div>
                 <div class="flex flex-wrap gap-3">
-                  <a href="index.html" class="rounded-2xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-ink-800">문서 허브로 이동</a>
-                  <a href="#assessment" class="rounded-2xl border border-ink-300 bg-white px-4 py-3 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">평가 보기</a>
+                  <a href="basic-training.html" class="rounded-2xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-ink-800">기본 훈련 열기</a>
                 </div>
+                <a href="assessment.html" class="inline-flex text-sm font-semibold text-ink-600 underline decoration-ink-300 decoration-2 underline-offset-4 transition hover:text-ink-900">평가 기록</a>
               </div>
 
-              <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
+              <div class="flex flex-col gap-3">
                 <div class="rounded-3xl border border-ink-200 bg-ink-50 p-4">
-                  <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ink-500">세션 상태</p>
-                  <p class="mt-2 text-2xl font-semibold tracking-tight">ready</p>
-                  <p class="mt-1 text-sm leading-6 text-ink-600">기준선을 잡고 카드 하나만 고른다.</p>
+                  <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ink-500">현재 초점</p>
+                  <p class="mt-2 text-2xl font-semibold tracking-tight">기본 훈련</p>
+                  <p class="mt-1 text-sm leading-6 text-ink-600">한 장 보고 답하고, 필요한 경우만 다음으로 간다.</p>
                 </div>
-                <div class="rounded-3xl border border-ink-200 bg-ink-50 p-4">
-                  <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ink-500">안전 상태</p>
-                  <p class="mt-2 text-2xl font-semibold tracking-tight">watch</p>
-                  <p class="mt-1 text-sm leading-6 text-ink-600">눈 통증, 복시, 두통, 줄 놓침은 즉시 중단 신호다.</p>
-                </div>
+                <p class="text-sm leading-6 text-ink-500">기록은 아래에서 연다.</p>
               </div>
             </div>
           </div>
         </section>
 
+        <details class="rounded-[2rem] border border-ink-200 bg-white p-0 shadow-soft">
+          <summary class="cursor-pointer list-none rounded-[2rem] px-6 py-5">
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">More</p>
+                <h2 class="mt-2 text-2xl font-semibold tracking-tight">평가와 보조 도구</h2>
+              </div>
+              <p class="max-w-xl text-sm leading-6 text-ink-500">필요할 때만 연다.</p>
+            </div>
+          </summary>
+          <div class="px-6 pb-6">
         <section id="assessment" data-section class="space-y-4">
           <div class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
             <div class="flex items-end justify-between gap-4">
@@ -311,11 +323,11 @@
             </div>
 
             <div class="mt-5 flex flex-wrap gap-2">
-              <button class="content-chip rounded-full border border-ink-900 bg-ink-900 px-4 py-2 text-sm font-semibold text-white" data-content="guide">guide.html</button>
+              <button class="content-chip rounded-full border border-ink-900 bg-ink-900 px-4 py-2 text-sm font-semibold text-white" data-content="basic">basic-training.html</button>
+              <button class="content-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700" data-content="guide">guide.html</button>
+              <button class="content-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700" data-content="training">training-materials.html</button>
               <button class="content-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700" data-content="assessment">assessment.html</button>
-              <button class="content-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700" data-content="flow">first-week-flow.html</button>
               <button class="content-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700" data-content="genre">genre-practice.html</button>
-              <button class="content-chip rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700" data-content="evidence">evidence.html</button>
             </div>
 
             <div class="mt-5 grid gap-4 xl:grid-cols-[0.9fr_1.1fr]">
@@ -375,9 +387,11 @@
             </article>
           </div>
         </section>
+          </div>
+        </details>
       </section>
 
-      <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+      <aside class="order-3 space-y-4 lg:sticky lg:top-24 lg:self-start">
         <section class="rounded-3xl border border-ink-200 bg-white p-5 shadow-soft">
           <p class="text-sm font-semibold text-ink-900">Status Board</p>
           <div class="mt-4 grid gap-3">
@@ -389,10 +403,7 @@
               <p class="text-xs uppercase tracking-[0.2em] text-ink-500">current rule</p>
               <p class="mt-2 text-sm font-semibold text-ink-900">이해도와 비용이 같이 움직여야 한다</p>
             </div>
-            <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
-              <p class="text-xs uppercase tracking-[0.2em] text-ink-500">current risk</p>
-              <p class="mt-2 text-sm font-semibold text-ink-900">억제 실험 과잉 해석</p>
-            </div>
+            <p class="px-1 text-xs leading-5 text-ink-500">불편하면 멈춘다. 세션은 다음 날 다시 시작한다.</p>
           </div>
         </section>
 
@@ -409,6 +420,14 @@
     </main>
   </div>
 
+  <nav class="fixed inset-x-0 bottom-0 z-50 border-t border-ink-200 bg-white/95 px-3 py-2 shadow-[0_-12px_30px_-24px_rgba(15,23,42,0.6)] backdrop-blur md:hidden">
+    <div class="mx-auto grid max-w-md grid-cols-3 gap-2 text-center text-xs font-semibold">
+      <a href="basic-training.html" class="rounded-lg bg-accent-50 px-2 py-2 text-accent-800">기본</a>
+      <a href="assessment.html" class="rounded-lg px-2 py-2 text-ink-700">평가</a>
+      <a href="library.html" class="rounded-lg px-2 py-2 text-ink-700">문서</a>
+    </div>
+  </nav>
+
   <script>
     const navButtons = Array.from(document.querySelectorAll("[data-nav]"));
     const sections = Array.from(document.querySelectorAll("[data-section]"));
@@ -420,8 +439,29 @@
     const contentMeta = document.getElementById("contentMeta");
     const contentLink = document.getElementById("contentLink");
     const contentBody = document.getElementById("contentBody");
+    const STORAGE_KEY = "subvoc-app-state-v1";
 
     const contentMap = {
+      basic: {
+        title: "basic-training.html",
+        link: "basic-training.html",
+        meta: "가장 기본 훈련",
+        body: `
+          <p>기본 훈련은 하나의 질문, 한 장의 카드, 짧은 답으로 시작한다. 목표는 빠르게 많이 읽는 것이 아니라, 읽은 뒤 무엇을 잡았는지 바로 말할 수 있게 만드는 것이다.</p>
+          <p>첫 세션에서는 쉬운 단어와 짧은 문장만 다룬다. 답은 길게 쓰지 말고, 한두 문장으로 끝낸다.</p>
+          <p>익숙해지면 그다음에 평가와 전이 연습으로 넘어간다.</p>
+        `,
+      },
+      training: {
+        title: "training-materials.html",
+        link: "training-materials.html",
+        meta: "모바일 훈련 자료",
+        body: `
+          <p>이 문서는 실제 세션용 세트다. 한 번에 한 세트만 열고, 먼저 질문을 읽고, 답한 뒤, 다음 세트로 넘어간다.</p>
+          <p>여기서는 카드와 본문을 한 번에 훑지 않는다. 하나를 고르고, 끝내고, 기록한다.</p>
+          <p>기본 훈련이 끝난 뒤 보조 세션으로 넘어올 때 가장 유용하다.</p>
+        `,
+      },
       guide: {
         title: "guide.html",
         link: "guide.html",
@@ -474,6 +514,23 @@
       },
     };
 
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        // ignore storage failures
+      }
+    }
+
     function setActiveSection(name) {
       sections.forEach((section) => {
         section.classList.toggle("is-active", section.id === name);
@@ -486,6 +543,12 @@
         button.classList.toggle("bg-white", !active);
         button.classList.toggle("text-ink-700", !active);
       });
+      saveState({
+        section: name,
+        contentKey: currentContentKey,
+        pattern: activePattern,
+        search: search.value,
+      });
       if (name !== "dashboard") {
         document.getElementById(name).scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -494,6 +557,7 @@
     function setContent(key) {
       const item = contentMap[key];
       if (!item) return;
+      currentContentKey = key;
       contentTitle.textContent = item.title;
       contentMeta.textContent = item.meta;
       contentLink.href = item.link;
@@ -507,13 +571,41 @@
         button.classList.toggle("text-ink-700", !selected);
         button.classList.toggle("border-ink-300", !selected);
       });
+      saveState({
+        section: activeSection,
+        contentKey: currentContentKey,
+        pattern: activePattern,
+        search: search.value,
+      });
     }
+
+    function setPattern(value) {
+      activePattern = value;
+      patternChips.forEach((chip) => {
+        const selected = chip.dataset.pattern === activePattern;
+        chip.classList.toggle("bg-accent-50", selected);
+        chip.classList.toggle("text-accent-800", selected);
+        chip.classList.toggle("border-accent-200", selected);
+        chip.classList.toggle("bg-white", !selected);
+        chip.classList.toggle("text-ink-700", !selected);
+        chip.classList.toggle("border-ink-200", !selected);
+      });
+      applyFilters();
+      saveState({
+        section: activeSection,
+        contentKey: currentContentKey,
+        pattern: activePattern,
+        search: search.value,
+      });
+    }
+
+    let activeSection = "dashboard";
+    let activePattern = "all";
+    let currentContentKey = "basic";
 
     navButtons.forEach((button) => {
       button.addEventListener("click", () => setActiveSection(button.dataset.nav));
     });
-
-    let activePattern = "all";
 
     function applyFilters() {
       const query = (search.value || "").trim().toLowerCase();
@@ -527,29 +619,42 @@
     }
 
     patternChips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        activePattern = chip.dataset.pattern;
-        patternChips.forEach((btn) => {
-          const selected = btn.dataset.pattern === activePattern;
-          btn.classList.toggle("bg-accent-50", selected);
-          btn.classList.toggle("text-accent-800", selected);
-          btn.classList.toggle("border-accent-200", selected);
-          btn.classList.toggle("bg-white", !selected);
-          btn.classList.toggle("text-ink-700", !selected);
-          btn.classList.toggle("border-ink-200", !selected);
-        });
-        applyFilters();
-      });
+      chip.addEventListener("click", () => setPattern(chip.dataset.pattern));
     });
 
     contentChips.forEach((button) => {
       button.addEventListener("click", () => setContent(button.dataset.content));
     });
 
-    search.addEventListener("input", applyFilters);
+    search.addEventListener("input", () => {
+      applyFilters();
+      saveState({
+        section: activeSection,
+        contentKey: currentContentKey,
+        pattern: activePattern,
+        search: search.value,
+      });
+    });
+
+    const saved = loadState();
+    if (saved && saved.section && document.getElementById(saved.section)) {
+      activeSection = saved.section;
+    }
+    if (saved && saved.pattern && patternChips.some((chip) => chip.dataset.pattern === saved.pattern)) {
+      activePattern = saved.pattern;
+    }
+    if (saved && typeof saved.search === "string") {
+      search.value = saved.search;
+    }
+    if (saved && saved.contentKey && contentMap[saved.contentKey]) {
+      currentContentKey = saved.contentKey;
+    }
+
     applyFilters();
-    setContent("guide");
-    setActiveSection("content");
+    setContent(currentContentKey);
+    setPattern(activePattern);
+    setActiveSection(activeSection);
+    SubvocCommon.wireResumeCard("resumeLink", "resumeText");
   </script>
 </body>
 </html>

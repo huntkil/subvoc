@@ -6,24 +6,36 @@
 
 ## 사용 순서
 
-0. 웹페이지로 볼 때는 `index.html`을 연다.
-0. 앱형 인터랙션이 필요하면 `app.html`을 연다.
-0. 모바일에서 바로 훈련하려면 `training-materials.html`을 연다.
-0. 전체 문서를 웹에서 읽으려면 `library.html`을 연다.
-1. `guide.html`를 먼저 읽는다.
-2. `assessment.html`로 기준선을 기록한다.
-3. 평가용 글이 필요하면 `sample-materials.html`를 사용한다.
-4. 출력해서 쓰려면 `worksheet-pack.html`를 사용한다.
-5. 첫 주 흐름이 필요하면 `first-week-flow.html`를 본다.
-6. 실전 장르 전이를 보려면 `genre-practice.html`를 본다.
-7. 평가 결과에 맞춰 `interventions.html`에서 훈련 카드를 1-2개만 고른다.
-8. 주장 근거나 한계를 확인하려면 `evidence.html`를 본다.
+1. 웹에서 시작하려면 `index.html`을 연다.
+2. 가장 기본 훈련이 필요하면 `basic-training.html`을 연다.
+3. 처음 7일 원칙이 필요하면 `guide.html`를 읽는다.
+4. 기준선을 재려면 `assessment.html`를 쓴다.
+5. 다음 세션 흐름이 필요하면 `first-week-flow.html`를 본다.
+6. 실전 전이가 필요하면 `genre-practice.html`를 본다.
+
+보조 훈련:
+
+- `word-drills.html`: 단어 드릴만 따로 훈련
+- `worksheet-pack.html`: 출력해서 쓰는 기록지
+- `interventions.html`: 훈련 카드 선택
+- `sample-materials.html`: 평가용 글과 정답 기준
+
+운영/실험:
+
+- `library.html`: 전체 문서 보기
+- `app.html`: 앱형 인터랙티브 버전
+- `harness-index.html`: 하네스 실험 버전
+- `release-gate.html`: 최종 공유 관문
+- `release-checklist.html`: 외부 공유 전 점검
 
 ## 파일 안내
 
 | 파일 | 용도 |
 | --- | --- |
 | `guide.html` | 처음 시작하는 사용자를 위한 7일 실행 가이드 |
+| `basic-training.html` | 읽기 전에 목적 질문을 세우는 가장 기본 훈련 |
+| `training-materials.html` | 모바일에서 바로 읽고 답하는 훈련 자료 |
+| `word-drills.html` | 단어 드릴만 따로 훈련하는 100개 카드 페이지 |
 | `assessment.html` | 기준선 평가, 20분 비교 평가, 주간 기록 양식 |
 | `sample-materials.html` | 쉬운 설명문 A/B, 어려운 논증문, 문항, 정답 기준 |
 | `worksheet-pack.html` | 인쇄용 기록지, 글, 문항, 채점 기준 |
@@ -33,9 +45,21 @@
 | `evidence.html` | 속발음, 속독, 억제 실험, 한국어 속도 지표에 대한 근거 요약 |
 | `agents.html` | 장기 작업과 subagent 운영 방식 |
 | `plan.html` | 현재 마일스톤과 다음 작업 |
+| `release-gate.html` | 구조 확인과 공유 점검을 연결하는 준비 페이지 |
 | `release-checklist.html` | 외부 공유 전 마지막 점검 항목 |
 | `index.html` | Tailwind CSS 웹페이지 진입점 |
 | `app.html` | Tailwind CSS 앱형 인터랙티브 버전 |
+| `harness-index.html` | 하네스 엔지니어링 실험용 새 진입점 |
+| `harness-design.html` | 하네스 재설계 구조 문서 |
+| `harness-manifest.json` | 하네스 브랜치의 기계 판독용 구조 매니페스트 |
+| `harness-checklist.html` | 하네스 브랜치 내부 검증 체크리스트 |
+| `harness-compare.html` | main과 harness-redesign의 차이 비교 페이지 |
+| `harness-status.html` | 하네스 브랜치 현재 상태판 |
+| `harness-workflow.html` | 하네스 브랜치 운영 루프 |
+| `harness-mini.html` | 하네스 브랜치 초간단 체크 |
+| `harness-history.html` | 하네스 브랜치 변경 이력 |
+| `harness-release-compare.html` | 하네스 브랜치 최신 릴리스 비교 |
+| `harness-smoke.html` | 하네스 브랜치 전체 스모크 테스트 |
 | `library.html` | 전체 문서를 웹에서 읽는 라이브러리 |
 | `note.html` | 연구 메모리, 결정 로그, 과거 초안 기록 |
 
@@ -71,10 +95,14 @@
 - M11 Printable Worksheet Pack: complete
 - M12 First Week Flow: complete
 - M13 Genre Practice: complete
+- M14 Web Page Split: complete
+- M15 Basic Training Page: complete
+- M16 Word Drill Page: complete
+- M17 Harness Redesign: in progress
 
 ## Handoff
 
-Current user-facing files are `README.html`, `guide.html`, `assessment.html`, `sample-materials.html`, `worksheet-pack.html`, `first-week-flow.html`, `genre-practice.html`, `interventions.html`, `evidence.html`, `index.html`, `app.html`, and `library.html`.
+Current user-facing files are `README.html`, `guide.html`, `basic-training.html`, `training-materials.html`, `word-drills.html`, `harness-index.html`, `harness-design.html`, `harness-manifest.json`, `harness-checklist.html`, `harness-compare.html`, `harness-status.html`, `harness-workflow.html`, `harness-mini.html`, `harness-history.html`, `harness-release-compare.html`, `harness-smoke.html`, `release-gate.html`, `assessment.html`, `sample-materials.html`, `worksheet-pack.html`, `first-week-flow.html`, `genre-practice.html`, `interventions.html`, `evidence.html`, `index.html`, `app.html`, and `library.html`.
 
 Current safety baseline:
 
@@ -88,7 +116,9 @@ Recommended next work:
 - Use `worksheet-pack.html` for paper-based trials.
 - Use `index.html` for the web version.
 - Use `app.html` for the interactive app version.
+- Use `word-drills.html` for word-only drilling.
+- Use `harness-index.html` for the harness redesign branch.
 - Use `library.html` for the full-document web library.
-- Before any external sharing, run `release-checklist.html`.
+- Before any external sharing, open `release-gate.html`, then follow `harness-smoke.html` and `release-checklist.html` as directed.
 - Run a final human review before publishing outside this workspace.
 - Ask a literature-reviewer subagent to update `evidence.html` if adding new claims.

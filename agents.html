@@ -42,6 +42,7 @@
     .prose-lite pre code { background: transparent; padding: 0; color: inherit; }
     .doc-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
   </style>
+  <script src="subvoc-common.js"></script>
 </head>
 <body class="bg-ink-50 text-ink-900 antialiased">
   <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur">
@@ -86,8 +87,35 @@
   </main>
   <script>
     marked.setOptions({ breaks: false, gfm: true });
+    const STORAGE_KEY = "subvoc-agents-state-v1";
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+    }
+    function saveState(next) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+    }
+    function setActiveChip(href) {
+      document.querySelectorAll(".doc-chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.getAttribute("href") === href);
+      });
+    }
     const source = "# Subvocalization Reading Research Agents\n\n## Mission\n\n속발음(subvocalization) 때문에 독해 속도, 집중, 이해 유지에 어려움을 겪는 사람을 돕기 위한 실용적 연구와 개입 방법을 만든다.\n\n이 프로젝트는 의학적 진단이나 치료를 대체하지 않는다. 목표는 연구 근거를 정리하고, 독해 습관을 관찰하며, 개인이 안전하게 시도할 수 있는 훈련 루틴과 평가 방법을 설계하는 것이다.\n\n## Operating Model\n\nCodex 장기 작업은 한 번의 큰 지시보다 반복 루프가 핵심이다.\n\n1. 계획한다.\n2. 조사하거나 작성한다.\n3. 근거와 산출물을 검증한다.\n4. 문제를 수정한다.\n5. 상태와 결정을 `note.html`에 기록한다.\n6. 다음 작은 마일스톤으로 반복한다.\n\n작업 중에는 `note.html`를 프로젝트 메모리로 사용한다. 새로운 결정, 출처, 실험 설계, 의문점, 다음 작업은 반드시 `note.html`에 남긴다.\n\n## Source Discipline\n\n우선순위:\n\n1. 동료심사 논문, 메타분석, 교과서 수준 자료\n2. 대학, 병원, 공공기관의 교육 자료\n3. 인지심리학, 언어처리, 독해교육 분야의 신뢰 가능한 2차 문헌\n4. 개인 블로그, 상업적 속독 자료는 보조 자료로만 사용\n\n규칙:\n\n- \"속발음을 완전히 없애야 한다\" 같은 강한 주장은 근거가 있을 때만 쓴다.\n- 독해 속도와 이해도는 항상 함께 평가한다.\n- 훈련법은 부작용 가능성, 실패 조건, 대상 독자를 함께 적는다.\n- ADHD, 난독증, 불안, 시각처리 문제, 언어학습자 이슈와 혼동하지 않도록 감별 질문을 남긴다.\n\n## Long-Horizon Milestones\n\n### M0. Project Setup\n\nDeliverables:\n\n- `agents.html`: 작업 방식과 subagent 역할\n- `note.html`: 연구 노트, 상태판, 질문 목록\n\nDone when:\n\n- 다음 작업자가 이 두 파일만 읽고 바로 조사 또는 작성에 들어갈 수 있다.\n\n### M1. Problem Definition\n\nQuestions:\n\n- 속발음은 언제 정상적인 독해 과정이고, 언제 문제가 되는가?\n- 사용자가 겪는 \"어려움\"은 속도, 이해도, 피로, 집중, 재독, 불안 중 무엇인가?\n- 속발음 억제가 실제로 도움이 되는 상황과 해가 되는 상황은 무엇인가?\n\nDeliverables:\n\n- 문제 정의 문서\n- 사용자 유형 분류\n- 초기 자가진단 질문지 초안\n\nValidation:\n\n- 속발음, 음운 루프, 내적 발화, working memory, reading comprehension 용어를 구분한다.\n\n### M2. Evidence Review\n\nQuestions:\n\n- subvocalization, inner speech, phonological loop가 독해 이해에 미치는 영향은 무엇인가?\n- 속독 훈련에서 이해도 손실은 어떻게 보고되는가?\n- suppression, pacing, chunking, skimming, visual span training의 근거는 어느 정도인가?\n\nDeliverables:\n\n- 핵심 논문 목록\n- 주장별 근거 등급\n- 잘못 알려진 통념 목록\n\nValidation:\n\n- 각 주장에 출처와 신뢰도 등급을 붙인다.\n- 상충되는 결과는 결론을 단정하지 않고 조건을 분리한다.\n\n### M3. Assessment Design\n\nQuestions:\n\n- 사용자의 현재 독해 패턴을 어떻게 측정할 것인가?\n- 속도 향상이 이해도 하락으로 이어지는지 어떻게 확인할 것인가?\n- 텍스트 난이도, 주제 친숙도, 언어 수준을 어떻게 통제할 것인가?\n\nDeliverables:\n\n- 10분 기준선 평가 프로토콜\n- WPM, 이해도, 피로도, 재독률 기록 양식\n- 주간 추적표\n\nValidation:\n\n- 최소 2종류의 글: 쉬운 설명문, 어려운 논증문\n- 이해도 질문 포함: 사실 확인, 추론, 요약\n\n### M4. Intervention Library\n\nCandidate interventions:\n\n- 목적 기반 읽기: 질문 먼저 만들기\n- 의미 단위 chunking\n- 손가락 또는 포인터 pacing\n- 문장별 요약 대신 단락별 핵심어 회수\n- 제한적 음운 억제 실험\n- 시선 회귀 줄이기\n- 난이도별 읽기 모드 전환: 정독, 스캔, 스키밍\n\nDeliverables:\n\n- 훈련법 카드\n- 대상자/금기/기대 효과/측정법\n- 2주 훈련 프로그램 초안\n\nValidation:\n\n- 각 훈련법은 \"무엇을 줄이고 무엇을 보존하는지\"가 명확해야 한다.\n- 이해도 손실이 생기면 중단하거나 난이도를 낮추는 기준을 포함한다.\n\n### M5. Practical Guide\n\nDeliverables:\n\n- 한국어 실전 가이드\n- 7일 시작 루틴\n- FAQ\n- 실패했을 때 조정법\n\nValidation:\n\n- 과장된 속독 마케팅 문구를 제거한다.\n- 독자가 바로 따라 할 수 있는 절차로 쓴다.\n\n### Current Handoff\n\nCurrent entry point:\n\n- `README.html`\n\nCurrent user-facing files:\n\n- `guide.html`\n- `assessment.html`\n- `sample-materials.html`\n- `worksheet-pack.html`\n- `interventions.html`\n- `evidence.html`\n\nCurrent operating files:\n\n- `agents.html`\n- `plan.html`\n- `note.html`\n\nLatest safety baseline:\n\n- Treat subvocalization as often normal.\n- Use \"starting patterns,\" not fixed diagnostic types.\n- Do not frame the project as eliminating subvocalization.\n- Preserve comprehension, summary quality, fatigue, anxiety, and rereading as core metrics.\n- Keep suppression experiments limited, optional, and easy-text-only.\n- Do not recommend concrete interference tasks such as counting, tongue fixation, repeated articulation, or loud music.\n\nRecommended next milestone:\n\n- Run another `skeptic-reviewer` pass across all user-facing documents before publishing outside this workspace.\n- If adding new claims, ask a `literature-reviewer` to update `evidence.html` first.\n\n## Subagent Strategy\n\nCodex subagent는 병렬 조사와 독립 검토에 사용한다. 부모 작업자는 최종 판단과 문서 통합을 담당한다.\n\n### Agent: literature-reviewer\n\nPurpose:\n\n- 속발음, 내적 발화, 음운 루프, 독해 이해 관련 연구를 찾고 요약한다.\n\nInstructions:\n\n- 논문과 학술 자료를 우선한다.\n- 각 자료마다 핵심 주장, 방법, 한계, 이 프로젝트에 주는 시사점을 기록한다.\n- \"속발음 제거\"를 지지하거나 반박하는 근거를 분리한다.\n\nOutput:\n\n- 출처 목록\n- 주장별 근거 표\n- 더 찾아야 할 키워드\n\n### Agent: intervention-designer\n\nPurpose:\n\n- 근거를 바탕으로 실제 훈련 루틴을 설계한다.\n\nInstructions:\n\n- 이해도 보존을 최우선으로 둔다.\n- 모든 훈련은 준비물, 절차, 시간, 측정값, 중단 기준을 포함한다.\n- 초보자, 시험 독서, 업무 문서, 외국어 독서 상황을 구분한다.\n\nOutput:\n\n- 훈련 카드\n- 7일/14일 루틴\n- 실패 시 조정 규칙\n\n### Agent: assessment-specialist\n\nPurpose:\n\n- 독해 속도와 이해도를 함께 측정하는 평가 프로토콜을 만든다.\n\nInstructions:\n\n- WPM 단독 지표를 피한다.\n- 텍스트 난이도와 주제 친숙도의 영향을 통제한다.\n- 평가가 너무 길어 사용자가 포기하지 않도록 10분, 20분, 주간 버전을 분리한다.\n\nOutput:\n\n- 기준선 평가\n- 주간 추적표\n- 해석 기준\n\n### Agent: skeptic-reviewer\n\nPurpose:\n\n- 과장, 비약, 위험한 조언, 근거 부족을 찾아낸다.\n\nInstructions:\n\n- 사용자의 이해도, 학습 효율, 심리적 부담을 해칠 수 있는 조언을 표시한다.\n- 의학적/임상적 판단이 필요한 경우 전문가 상담 권고 문구를 제안한다.\n- 반례와 실패 조건을 적극적으로 찾는다.\n\nOutput:\n\n- 위험 주장 목록\n- 수정 제안\n- 남은 불확실성\n\n### Agent: korean-guide-writer\n\nPurpose:\n\n- 최종 사용자가 읽기 쉬운 한국어 가이드로 정리한다.\n\nInstructions:\n\n- 전문용어는 먼저 쉬운 말로 설명하고 괄호에 원어를 넣는다.\n- \"속발음은 나쁘다\"가 아니라 \"목표에 따라 조절한다\"는 프레임을 유지한다.\n- 독자가 따라 할 수 있는 단계와 예시를 우선한다.\n\nOutput:\n\n- 사용자 가이드 초안\n- FAQ\n- 짧은 실천 체크리스트\n\n## Example Parent Prompt\n\n다음처럼 시작한다.\n\n```text\nagents.html와 note.html를 읽고 현재 상태를 파악해.\n이번 마일스톤은 M1 Problem Definition이야.\nliterature-reviewer와 assessment-specialist 관점으로 병렬 조사한 뒤,\n부모 작업자가 note.html에 결정과 다음 작업을 통합해.\n근거가 약한 주장은 명확히 표시하고, 이해도 보존을 최우선 기준으로 삼아.\n```\n\n## Project Rules\n\n- 모든 마일스톤은 산출물, 검증 기준, 다음 작업을 남긴 뒤 종료한다.\n- 조사 결과는 주장 단위로 정리한다.\n- \"읽기 속도 증가\"는 \"이해도 유지\" 없이 성공으로 보지 않는다.\n- 임상적 문제 가능성이 있으면 훈련법보다 평가와 전문가 상담을 우선한다.\n\n## Reference Links\n\n- OpenAI Developers: Run long horizon tasks with Codex, https://developers.openai.com/blog/run-long-horizon-tasks-with-codex\n- OpenAI Developers: Codex Subagents, https://developers.openai.com/codex/subagents\n";
+    const state = loadState();
+    const activeHref = state.activeHref || "agents.html";
+    setActiveChip(activeHref);
+    if (typeof state.scrollY === "number") window.scrollTo(0, state.scrollY);
     document.getElementById('content').innerHTML = marked.parse(source);
-  </script>
+    document.querySelectorAll(".doc-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        saveState({ activeHref: chip.getAttribute("href"), scrollY: window.scrollY });
+      });
+    });
+    let saveTimer = null;
+    window.addEventListener("scroll", () => {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        saveState({ activeHref: document.querySelector(".doc-chip.active")?.getAttribute("href") || activeHref, scrollY: window.scrollY });
+      }, 120);
+    }, { passive: true });  </script>
 </body>
 </html>

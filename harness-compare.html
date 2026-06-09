@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harness Redesign - Compare</title>
+  <meta name="description" content="main과 harness-redesign의 구조 차이를 한 화면에서 비교하는 페이지." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+          },
+          colors: {
+            accent: { 50: "#eff6ff", 100: "#dbeafe", 200: "#bfdbfe", 300: "#93c5fd", 400: "#60a5fa", 500: "#3b82f6", 600: "#2563eb", 700: "#1d4ed8", 800: "#1e40af", 900: "#1e3a8a" },
+            ink: { 50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155", 800: "#1e293b", 900: "#0f172a" },
+            mint: { 50: "#ecfeff", 100: "#cffafe", 200: "#a5f3fc", 300: "#67e8f9", 400: "#22d3ee", 500: "#06b6d4", 600: "#0891b2", 700: "#0e7490", 800: "#155e75", 900: "#164e63" },
+          },
+          boxShadow: { soft: "0 18px 50px -30px rgba(15, 23, 42, 0.25)" },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="subvoc-common.js"></script>
+</head>
+<body class="bg-ink-50 text-ink-900 antialiased">
+  <header class="sticky top-0 z-50 border-b border-ink-200/80 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Harness compare</p>
+        <h1 class="text-xl font-semibold tracking-tight text-ink-950">main vs harness-redesign</h1>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="harness-index.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">하네스 홈</a>
+        <a href="harness-design.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">설계</a>
+        <a href="harness-release-compare.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">릴리스 비교</a>
+        <a href="harness-smoke.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">스모크</a>
+        <a href="harness-checklist.html" class="rounded-full border border-mint-200 bg-mint-50 px-4 py-2 text-sm font-semibold text-mint-800 transition hover:border-mint-300">체크리스트</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <section class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Comparison</p>
+      <h2 class="mt-2 text-3xl font-semibold tracking-tight text-ink-950">같은 프로젝트, 다른 작업 표면</h2>
+      <p class="mt-4 max-w-3xl text-sm leading-7 text-ink-600">
+        이 페이지는 `main`과 `harness-redesign`가 무엇이 다른지 빠르게 보여준다. 하네스 버전은 내용을 더 많이 담는 게 아니라, 에이전트가 움직이기 쉬운 구조를 시험한다.
+      </p>
+    </section>
+
+    <section class="mt-6 grid gap-4 lg:grid-cols-2">
+      <article class="rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ink-500">main</p>
+        <h3 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">안정 버전</h3>
+        <ul class="mt-4 space-y-2 text-sm leading-6 text-ink-600">
+          <li>• 사용자-facing 문서 묶음이 기준이다.</li>
+          <li>• `README.md`와 `README.html`이 진입점이다.</li>
+          <li>• `word-drills.html`과 `training-materials.html` 같은 실전 페이지가 포함된다.</li>
+          <li>• 목적은 현재 툴킷을 안정적으로 쓰는 것이다.</li>
+        </ul>
+      </article>
+      <article class="rounded-[2rem] border border-mint-200 bg-mint-50 p-6 shadow-soft">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">harness-redesign</p>
+        <h3 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">실험 버전</h3>
+        <ul class="mt-4 space-y-2 text-sm leading-6 text-ink-700">
+          <li>• `harness-index.html`이 별도 진입점이다.</li>
+          <li>• `harness-design.html`이 구조 문서다.</li>
+          <li>• `harness-manifest.json`이 기계 판독용 지도다.</li>
+          <li>• `harness-checklist.html`과 `harness-validate.mjs`로 검증 루프를 돌린다.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <h3 class="text-lg font-semibold text-ink-950">핵심 차이</h3>
+      <div class="mt-4 grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">표면</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">main은 사용자 표면 중심, harness는 구조 표면 중심.</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">검증</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">main은 배포 전 점검, harness는 매 편집 뒤 기계 검증.</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">전환</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">main은 실사용, harness는 분해와 재조합 실험.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Decision</p>
+          <h3 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">언제 어느 브랜치를 쓸지</h3>
+        </div>
+        <a href="harness-mini.html" class="text-sm font-semibold text-mint-700 underline decoration-mint-300 underline-offset-4 hover:decoration-mint-500">미니 체크</a>
+      </div>
+      <div class="mt-5 grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">main</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">사용자에게 보여줄 문서와 훈련 페이지를 다듬을 때.</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">harness-redesign</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">구조, 검증, 상태판, 작업 루프를 바꿀 때.</p>
+        </div>
+        <div class="rounded-2xl border border-ink-200 bg-ink-50 p-4">
+          <p class="text-sm font-semibold text-ink-950">mini-check</p>
+          <p class="mt-2 text-sm leading-6 text-ink-600">편집 전에 범위와 주제와 검증 도구만 확인할 때.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <h3 class="text-lg font-semibold text-ink-950">한 줄 판정</h3>
+      <p class="mt-3 text-sm leading-7 text-ink-600">
+        지금 문서가 사용자에게 직접 보이면 <span class="font-semibold text-ink-900">main</span>,
+        구조와 검증을 바꾸려면 <span class="font-semibold text-ink-900">harness-redesign</span>,
+        손을 대기 전 확인만 하면 <span class="font-semibold text-ink-900">harness-mini</span>를 쓴다.
+      </p>
+    </section>
+
+    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint-700">Next action</p>
+          <h3 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">이 페이지를 기준으로 어떤 브랜치를 고를지 정한다</h3>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="harness-release-compare.html" class="text-sm font-semibold text-mint-700 underline decoration-mint-300 underline-offset-4 hover:decoration-mint-500">릴리스 비교 보기</a>
+          <a href="harness-smoke.html" class="text-sm font-semibold text-mint-700 underline decoration-mint-300 underline-offset-4 hover:decoration-mint-500">스모크 열기</a>
+          <a href="harness-validate.mjs" class="text-sm font-semibold text-mint-700 underline decoration-mint-300 underline-offset-4 hover:decoration-mint-500">검증 스크립트 보기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

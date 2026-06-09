@@ -6,24 +6,26 @@
 
 ## 사용 순서
 
-0. 웹페이지로 볼 때는 `index.html`을 연다.
-0. 앱형 인터랙션이 필요하면 `app.html`을 연다.
-0. 모바일에서 바로 훈련하려면 `training-materials.html`을 연다.
-0. 전체 문서를 웹에서 읽으려면 `library.html`을 연다.
-1. `guide.html`를 먼저 읽는다.
-2. `assessment.html`로 기준선을 기록한다.
-3. 평가용 글이 필요하면 `sample-materials.html`를 사용한다.
-4. 출력해서 쓰려면 `worksheet-pack.html`를 사용한다.
-5. 첫 주 흐름이 필요하면 `first-week-flow.html`를 본다.
-6. 실전 장르 전이를 보려면 `genre-practice.html`를 본다.
-7. 평가 결과에 맞춰 `interventions.html`에서 훈련 카드를 1-2개만 고른다.
-8. 주장 근거나 한계를 확인하려면 `evidence.html`를 본다.
+0. 웹페이지로 볼 때는 `index.html`을 연다. 가이드, 훈련, 카드, 전체 문서가 여기에 통합되어 있다.
+1. 처음이면 `guide.html`를 먼저 읽는다.
+2. 단어 드릴부터 시작하려면 `basic-training.html#word-drill`을 사용한다.
+3. 모바일에서 바로 읽고 답하려면 `training-materials.html`에서 한 세트만 실행한다.
+4. `assessment.html`로 기준선이나 훈련 결과를 기록한다.
+5. 평가용 글이 필요하면 `sample-materials.html`를 사용한다.
+6. 출력해서 쓰려면 `worksheet-pack.html`를 사용한다.
+7. 첫 주 흐름이 필요하면 `first-week-flow.html`를 본다.
+8. 실전 장르 전이를 보려면 `genre-practice.html`를 본다.
+9. 평가 결과에 맞춰 `interventions.html`에서 훈련 카드를 1-2개만 고른다.
+10. 주장 근거나 한계를 확인하려면 `evidence.html`를 본다.
 
 ## 파일 안내
 
 | 파일 | 용도 |
 | --- | --- |
+| `index.html` | Galaxy S22 Ultra 기준 통합 홈. 오늘, 훈련, 카드, 전체 문서 탭 포함 |
 | `guide.html` | 처음 시작하는 사용자를 위한 7일 실행 가이드 |
+| `basic-training.html` | 단어 드릴, 문장 드릴, 짧은 글 드릴, 섞이는 단어 카드 |
+| `training-materials.html` | 모바일에서 바로 읽고 답하는 훈련 자료 |
 | `assessment.html` | 기준선 평가, 20분 비교 평가, 주간 기록 양식 |
 | `sample-materials.html` | 쉬운 설명문 A/B, 어려운 논증문, 문항, 정답 기준 |
 | `worksheet-pack.html` | 인쇄용 기록지, 글, 문항, 채점 기준 |
@@ -34,9 +36,8 @@
 | `agents.html` | 장기 작업과 subagent 운영 방식 |
 | `plan.html` | 현재 마일스톤과 다음 작업 |
 | `release-checklist.html` | 외부 공유 전 마지막 점검 항목 |
-| `index.html` | Tailwind CSS 웹페이지 진입점 |
-| `app.html` | Tailwind CSS 앱형 인터랙티브 버전 |
-| `library.html` | 전체 문서를 웹에서 읽는 라이브러리 |
+| `app.html` | 기존 주소 호환용. `index.html`로 이동 |
+| `library.html` | 기존 주소 호환용. `index.html#docs`로 이동 |
 | `note.html` | 연구 메모리, 결정 로그, 과거 초안 기록 |
 
 ## 빠른 시작
@@ -74,7 +75,7 @@
 
 ## Handoff
 
-Current user-facing files are `README.html`, `guide.html`, `assessment.html`, `sample-materials.html`, `worksheet-pack.html`, `first-week-flow.html`, `genre-practice.html`, `interventions.html`, `evidence.html`, `index.html`, `app.html`, and `library.html`.
+Current user-facing entry point is `index.html`. Supporting files are `README.html`, `guide.html`, `basic-training.html`, `training-materials.html`, `assessment.html`, `sample-materials.html`, `worksheet-pack.html`, `first-week-flow.html`, `genre-practice.html`, `interventions.html`, and `evidence.html`. `app.html` and `library.html` only redirect to the integrated home for old links.
 
 Current safety baseline:
 
@@ -86,9 +87,8 @@ Current safety baseline:
 Recommended next work:
 
 - Use `worksheet-pack.html` for paper-based trials.
-- Use `index.html` for the web version.
-- Use `app.html` for the interactive app version.
-- Use `library.html` for the full-document web library.
+- Use `index.html` as the single web/mobile entry point.
+- Use `basic-training.html#word-drill` when the user wants the word drill directly.
 - Before any external sharing, run `release-checklist.html`.
 - Run a final human review before publishing outside this workspace.
 - Ask a literature-reviewer subagent to update `evidence.html` if adding new claims.

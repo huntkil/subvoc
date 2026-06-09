@@ -44,7 +44,7 @@
           <a href="index.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">허브</a>
           <a href="guide.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">가이드</a>
           <a href="interventions.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">훈련 카드</a>
-          <a href="library.html" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">라이브러리</a>
+          <a href="index.html#docs" class="rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-ink-400 hover:text-ink-900">문서</a>
         </div>
       </div>
     </div>
@@ -67,7 +67,7 @@
       </div>
     </section>
 
-    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+    <section id="training-gallery" class="mt-6 scroll-mt-24 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
       <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Training set</p>
       <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">지금 바로 보는 훈련 이미지</h2>
       <p class="mt-2 max-w-3xl text-sm leading-6 text-ink-500">
@@ -135,7 +135,7 @@
         아래 내용은 바로 연습할 수 있게 만든 기본 세트다. 한 번에 다 하지 말고, 한 세트씩 반복한다.
       </p>
       <div class="mt-5 grid gap-4 xl:grid-cols-3">
-        <article class="rounded-[1.5rem] border border-ink-200 bg-ink-50 p-5">
+        <article id="word-drill" class="scroll-mt-24 rounded-[1.5rem] border border-ink-200 bg-ink-50 p-5">
           <p class="text-sm font-semibold uppercase tracking-[0.15em] text-accent-700">Set A</p>
           <h3 class="mt-2 text-xl font-semibold text-ink-950">단어 카드 8개</h3>
           <div class="mt-4 grid gap-3 sm:grid-cols-2">
@@ -174,7 +174,7 @@
           </div>
         </article>
 
-        <article class="rounded-[1.5rem] border border-ink-200 bg-ink-50 p-5">
+        <article id="sentence-drill" class="scroll-mt-24 rounded-[1.5rem] border border-ink-200 bg-ink-50 p-5">
           <p class="text-sm font-semibold uppercase tracking-[0.15em] text-accent-700">Set B</p>
           <h3 class="mt-2 text-xl font-semibold text-ink-950">문장 카드 6개</h3>
           <div class="mt-4 space-y-3">
@@ -211,7 +211,7 @@
           </div>
         </article>
 
-        <article class="rounded-[1.5rem] border border-ink-200 bg-ink-50 p-5">
+        <article id="paragraph-drill" class="scroll-mt-24 rounded-[1.5rem] border border-ink-200 bg-ink-50 p-5">
           <p class="text-sm font-semibold uppercase tracking-[0.15em] text-accent-700">Set C</p>
           <h3 class="mt-2 text-xl font-semibold text-ink-950">짧은 글 카드 4개</h3>
           <div class="mt-4 space-y-3">
@@ -240,7 +240,7 @@
       </div>
     </section>
 
-    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+    <section id="shuffle-drill" class="mt-6 scroll-mt-24 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
       <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Actual cards</p>
       <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">바로 훈련하는 실제 카드</h2>
       <p class="mt-2 max-w-3xl text-sm leading-6 text-ink-500">
@@ -420,7 +420,7 @@
       </div>
     </section>
 
-    <section class="mt-6 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
+    <section id="quick-sessions" class="mt-6 scroll-mt-24 rounded-[2rem] border border-ink-200 bg-white p-6 shadow-soft">
       <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-700">Card bank</p>
       <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink-950">추가 카드 묶음</h2>
       <p class="mt-2 max-w-3xl text-sm leading-6 text-ink-500">
@@ -872,6 +872,20 @@
 
       render();
       start();
+
+      function scrollToHashTarget() {
+        const id = decodeURIComponent(window.location.hash || "").replace("#", "");
+        if (!id) return;
+        const target = document.getElementById(id);
+        if (!target) return;
+        target.scrollIntoView({ block: "start" });
+      }
+
+      window.addEventListener("load", () => {
+        [50, 250, 700, 1200].forEach((delay) => {
+          window.setTimeout(scrollToHashTarget, delay);
+        });
+      });
     })();
   </script>
 </body>
